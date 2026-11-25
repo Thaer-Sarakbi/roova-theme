@@ -868,6 +868,98 @@ function roova_room_rate( $room_id ) {
 }
 
 /**
+ * The room names that are always listed last on a hotel page.
+ *
+ * Matched on the *start of a word*, case-insensitively, so "Quad room",
+ * "Quad Suite" and "Quadruple room" all count and "Squad" does not. A word
+ * rather than an exact title, because a client who renames "Quad room" to
+ * "Quad Room (4 pax)" has not changed what it is — an exact match would
+ * silently stop working there.
+ *
+ * @return string[] Lowercase words.
+ */
+function roova_rooms_last_keywords() {
+	/**
+	 * Filter the room-name words that sort to the bottom of a hotel page.
+	 *
+	 * @param string[] $keywords Lowercase words, matched at a word boundary.
+	 */
+	return apply_filters( 'roova_rooms_last_keywords', array( 'quad' ) );
+}
+
+/**
+ * Is this room one of the ones that belongs at the end of the list?
+ *
+ * @param string $name Room name.
+ * @return bool
+ */
+function roova_room_sorts_last( $name ) {
+	$name = trim( (string) $name );
+
+	if ( '' === $name ) {
+		return false;
+	}
+
+	foreach ( roova_rooms_last_keywords() as $keyword ) {
+		$keyword = trim( (string) $keyword );
+
+		if ( '' === $keyword ) {
+			continue;
+		}
+
+		if ( preg_match( '/\b' . preg_quote( $keyword, '/' ) . '/iu', $name ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * The order rooms are listed in on a hotel page.
+ *
+ * Everything keeps the order it already had — the menu order the client
+ * dragged them into under Products, then title — and the quad rooms are moved
+ * to the bottom (asked for directly). A stable partition rather than a sort, so
+ * nothing else shifts as a side effect of one room moving.
+ *
+ * Display only. Roova_Availability decides what is bookable and says nothing
+ * about the order it is read in, which is why this lives here and is applied by
+ * single-hotel.php rather than inside get_bookable_rooms().
+ *
+ * @param array $rooms room_id => data, from Roova_Availability::get_bookable_rooms().
+ * @return array The same array, reordered, with its keys intact.
+ */
+function roova_sort_hotel_rooms( $rooms ) {
+	$rest = array();
+	$last = array();
+
+	foreach ( $rooms as $room_id => $room ) {
+		$name = ( isset( $room['product'] ) && $room['product'] ) ? $room['product']->get_name() : get_the_title( $room_id );
+
+		if ( roova_room_sorts_last( $name ) ) {
+			$last[ $room_id ] = $room;
+		} else {
+			$rest[ $room_id ] = $room;
+		}
+	}
+
+	// Appended one at a time rather than with array_merge(), which renumbers
+	// integer keys — and these keys are room IDs the template reads back.
+	foreach ( $last as $room_id => $room ) {
+		$rest[ $room_id ] = $room;
+	}
+
+	/**
+	 * Filter the order rooms are listed in on a hotel page.
+	 *
+	 * @param array $ordered  room_id => data, in the order they will be drawn.
+	 * @param array $original room_id => data, as the availability class returned it.
+	 */
+	return apply_filters( 'roova_hotel_rooms_order', $rest, $rooms );
+}
+
+/**
  * Destination terms attached to a hotel.
  *
  * @param int $hotel_id Hotel product ID.

@@ -63,6 +63,55 @@ function roova_enqueue_search_assets() {
 add_action( 'wp_enqueue_scripts', 'roova_enqueue_search_assets', 20 );
 
 /**
+ * The destination page's own stylesheet and script.
+ *
+ * search.css comes with it, and that is deliberate rather than an oversight of
+ * the "one stylesheet per page" convention: the hotels on a destination page
+ * are drawn with roova_search_result_card(), the results page's own card. A
+ * third copy of those rules is a third thing to keep in step, and the whole
+ * point of reusing the card is that a hotel reads the same on both pages.
+ *
+ * The script draws the pins on "On the map" and does nothing else. Every row in
+ * that list is already a link to Google Maps, so a blocked script costs the
+ * map, never the addresses.
+ */
+function roova_enqueue_destination_assets() {
+	if ( ! function_exists( 'roova_is_destination_page' ) || ! roova_is_destination_page() ) {
+		return;
+	}
+
+	wp_enqueue_style( 'roova-search', ROOVA_URI . 'assets/css/search.css', array( 'roova-style' ), ROOVA_VERSION );
+	wp_enqueue_style( 'roova-destination', ROOVA_URI . 'assets/css/destination.css', array( 'roova-search' ), ROOVA_VERSION );
+
+	// No Maps key, no map: the section falls back to the list alone and the
+	// script would have nothing to draw. Same rule the hotel page's map and the
+	// admin address picker follow.
+	if ( ! roova_option( 'maps_api_key', '' ) ) {
+		return;
+	}
+
+	// roova-theme is the dependency for roovaData alone — the key is printed
+	// with that handle, and an undeclared dependency is an ordering that
+	// happens to work rather than one that is guaranteed.
+	wp_enqueue_script( 'roova-destination', ROOVA_URI . 'assets/js/destination.js', array( 'roova-theme' ), ROOVA_VERSION, true );
+}
+add_action( 'wp_enqueue_scripts', 'roova_enqueue_destination_assets', 20 );
+
+/**
+ * The landmark cards and section head the hotel page's "Discover" section
+ * borrows from the destination page. The stylesheet alone — no search.css, no
+ * map script — because only the cards are drawn here.
+ */
+function roova_enqueue_hotel_discover_assets() {
+	if ( ! function_exists( 'roova_is_hotel_page' ) || ! roova_is_hotel_page() ) {
+		return;
+	}
+
+	wp_enqueue_style( 'roova-destination', ROOVA_URI . 'assets/css/destination.css', array( 'roova-style' ), ROOVA_VERSION );
+}
+add_action( 'wp_enqueue_scripts', 'roova_enqueue_hotel_discover_assets', 20 );
+
+/**
  * The contact page's own stylesheet and script.
  *
  * Loaded only there. The page prints its own document, so the styles are a

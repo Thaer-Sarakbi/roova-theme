@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOVA_VERSION', '1.11.10' );
+define( 'ROOVA_VERSION', '1.12.1' );
 define( 'ROOVA_DIR', trailingslashit( get_template_directory() ) );
 define( 'ROOVA_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -60,6 +60,12 @@ if ( roova_has_woocommerce() ) {
 	roova_require( 'inc/booking/class-roova-blocks.php' );
 
 	roova_require( 'inc/search.php' );
+
+	// The destination page lists a town's hotels through roova_search_hotels()
+	// and its landmarks through inc/attributes.php, both at call time — it
+	// loads after the search so the file order reads the way the page does.
+	roova_require( 'inc/destination.php' );
+
 	roova_require( 'inc/ajax.php' );
 	roova_require( 'inc/woocommerce.php' );
 	roova_require( 'inc/checkout.php' );

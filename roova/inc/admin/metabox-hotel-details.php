@@ -298,17 +298,36 @@ function roova_hotel_details_panel() {
 add_action( 'woocommerce_product_data_panels', 'roova_hotel_details_panel' );
 
 /**
- * The map that fills in the address: search a place or drag the pin, and the
- * Address, Latitude, Longitude and Map zoom fields below write themselves.
+ * The map picker itself: a search box, a map with a draggable pin, and the ids
+ * of the fields it fills in.
+ *
+ * Shared, because two screens want one — Hotel Details → Location and the
+ * Landmark term screen. It lives beside the hotel's caller rather than in a
+ * file of its own because this is where the picker started and where its
+ * `.roova-mappick` styles are documented; assets/js/admin-map.js reads the
+ * field ids off the element, so a screen that keeps no address or no zoom
+ * simply names none.
  *
  * It needs the same Google Maps key the hotel pages use (Appearance →
  * Customize → Google Maps). Without one there is no map to draw, so the fields
  * stay as they were — typed by hand — and this says where the key goes rather
  * than leaving an empty grey box on the screen.
  *
- * @param array $details roova_get_hotel_details().
+ * @param array $args lat, lng, zoom, fields (role => input id, '' for none),
+ *                    label, placeholder, help, missing.
  */
-function roova_hotel_map_picker( $details ) {
+function roova_admin_map_picker( $args ) {
+	$args = wp_parse_args( $args, array(
+		'lat'         => '',
+		'lng'         => '',
+		'zoom'        => 0,
+		'fields'      => array(),
+		'label'       => __( 'Find on Google Maps', 'roova' ),
+		'placeholder' => __( 'Name, street or landmark…', 'roova' ),
+		'help'        => '',
+		'missing'     => '',
+	) );
+
 	$key = function_exists( 'roova_option' ) ? roova_option( 'maps_api_key', '' ) : '';
 
 	if ( ! $key ) {
@@ -316,8 +335,9 @@ function roova_hotel_map_picker( $details ) {
 		<p class="roova-panel-note roova-mappick__missing">
 			<?php
 			printf(
-				/* translators: %s: link to the Customizer's Google Maps section */
-				esc_html__( 'Add a Google Maps API key under %s to pick a hotel\'s address on a map instead of typing it.', 'roova' ),
+				/* translators: 1: what the map would do here, 2: link to the Customizer's Google Maps section */
+				esc_html__( '%1$s Add a Google Maps API key under %2$s.', 'roova' ),
+				esc_html( $args['missing'] ),
 				'<a href="' . esc_url( admin_url( 'customize.php?autofocus[section]=roova_maps' ) ) . '">' . esc_html__( 'Customize → Google Maps', 'roova' ) . '</a>'
 			);
 			?>
@@ -325,20 +345,26 @@ function roova_hotel_map_picker( $details ) {
 		<?php
 		return;
 	}
+
+	$attributes = '';
+	foreach ( $args['fields'] as $role => $id ) {
+		$attributes .= sprintf( ' data-field-%s="%s"', esc_attr( $role ), esc_attr( $id ) );
+	}
 	?>
 	<div class="roova-mappick"
 		data-roova-map-picker
-		data-lat="<?php echo esc_attr( $details['lat'] ); ?>"
-		data-lng="<?php echo esc_attr( $details['lng'] ); ?>"
-		data-zoom="<?php echo esc_attr( (int) $details['map_zoom'] ); ?>">
+		data-lat="<?php echo esc_attr( $args['lat'] ); ?>"
+		data-lng="<?php echo esc_attr( $args['lng'] ); ?>"
+		data-zoom="<?php echo esc_attr( (int) $args['zoom'] ); ?>"
+		<?php echo $attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 
 		<p class="form-field roova-mappick__search">
-			<label for="roova_map_search"><?php esc_html_e( 'Find on Google Maps', 'roova' ); ?></label>
+			<label for="roova_map_search"><?php echo esc_html( $args['label'] ); ?></label>
 			<span class="roova-mappick__search-row">
 				<input type="text"
 					id="roova_map_search"
 					class="short"
-					placeholder="<?php esc_attr_e( 'Hotel name, street or landmark…', 'roova' ); ?>"
+					placeholder="<?php echo esc_attr( $args['placeholder'] ); ?>"
 					autocomplete="off"
 					data-roova-map-search />
 				<button type="button" class="button" data-roova-map-go><?php esc_html_e( 'Search', 'roova' ); ?></button>
@@ -349,11 +375,35 @@ function roova_hotel_map_picker( $details ) {
 
 		<p class="roova-mappick__status" data-roova-map-status role="status"></p>
 
-		<p class="roova-panel-note">
-			<?php esc_html_e( 'Search for the hotel, then drag the pin to the entrance. The address and coordinates below follow the pin, and the zoom follows the map. Every field can still be edited by hand afterwards.', 'roova' ); ?>
-		</p>
+		<?php if ( $args['help'] ) : ?>
+			<p class="roova-panel-note"><?php echo esc_html( $args['help'] ); ?></p>
+		<?php endif; ?>
 	</div>
 	<?php
+}
+
+/**
+ * The map that fills in the address: search a place or drag the pin, and the
+ * Address, Latitude, Longitude and Map zoom fields below write themselves.
+ *
+ * @param array $details roova_get_hotel_details().
+ */
+function roova_hotel_map_picker( $details ) {
+	roova_admin_map_picker( array(
+		'lat'         => $details['lat'],
+		'lng'         => $details['lng'],
+		'zoom'        => (int) $details['map_zoom'],
+		'fields'      => array(
+			'address' => '_roova_address',
+			'lat'     => '_roova_lat',
+			'lng'     => '_roova_lng',
+			'zoom'    => '_roova_map_zoom',
+			'place'   => '_roova_map_place_id',
+		),
+		'placeholder' => __( 'Hotel name, street or landmark…', 'roova' ),
+		'help'        => __( 'Search for the hotel, then drag the pin to the entrance. The address and coordinates below follow the pin, and the zoom follows the map. Every field can still be edited by hand afterwards.', 'roova' ),
+		'missing'     => __( 'A hotel\'s address can be picked on a map instead of typed.', 'roova' ),
+	) );
 }
 
 /**

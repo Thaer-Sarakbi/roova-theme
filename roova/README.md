@@ -65,11 +65,42 @@ A destination with no coordinates is simply left off the map — never guessed a
 
 Put a hotel in a destination from **Product data → Hotel Details → Destination** (start typing to
 search). That one choice does three jobs: it is the hotel's location line, it decides which searches
-the hotel appears in, and it becomes a link — in the breadcrumb and under the hotel name — that shows
-every other hotel in the same destination, keeping the dates and guests the guest already chose.
+the hotel appears in, and it becomes a link — in the breadcrumb and under the hotel name — that opens
+that destination's own page, keeping the dates and guests the guest already chose.
 
 A hotel can sit in more than one destination if that is useful; the first one is shown as its
 location.
+
+### The destination page
+
+Every destination name on the site — the homepage mosaic, the pins and rows on the coverage map, the
+popular searches under the hero, the breadcrumb on a hotel page — opens **the town's own page**. It
+is created for you at `/destination/` and shows one destination at a time, chosen by the link that
+was followed.
+
+It has three parts, and everything on all three is your own content:
+
+1. **A header with the destination's photograph**, its name and its description. The photograph is
+   the **tile image** you already chose for the homepage mosaic — one picture per town, not two to
+   keep in step — and the words under the name are the term's own **Description**. With no photo the
+   band falls back to the destination's colour, and with neither it is plain navy.
+2. **"Where we put our guests in …"** — every hotel in that destination, on the same card the search
+   results page uses, priced and checked for availability against the guest's own dates. **See all
+   availability** opens the full results page filtered to the town.
+3. **"What guests go out for"** — the landmarks you have put in that destination (see *Landmarks*
+   below), with buttons along the top to narrow them to one category.
+4. **"On the map"** — every hotel and every landmark in that destination on one map, with a list
+   beside it. This one always shows the whole town: narrowing the landmark cards above to *Cafés*
+   does not empty the map underneath. Clicking a row in the list moves the map to that place and
+   names it in the card in the corner; **clicking a marker on the map opens that hotel or landmark
+   in Google Maps**, in a new tab, so the page a guest was reading stays where it was. The map
+   itself can still be dragged and zoomed.
+   A place needs its **pin** filled in to get a marker; one without is still shown on its card
+   above, it just has no marker here.
+
+A destination with no hotels shows the sections it can fill and leaves the rest off; a destination
+with no landmarks simply has no landmarks section. Opening `/destination/` with no town chosen shows
+the whole mosaic instead, so the link is never a dead end.
 
 ## 4. Add your amenities
 
@@ -115,10 +146,20 @@ Each landmark carries:
 |---|---|
 | **Name** | What it is called — the words a guest reads |
 | **Description** | A sentence about the place |
+| **Destination** | The town it is in — picked from your own destinations |
 | **Category** | What kind of place it is — *Cafe*, *Shopping mall*, *Restaurant*… |
 | **Title image** | A photo of the landmark itself |
 | **Distance** | How far away it is: a number, and whether that number is **km** or **m** |
 | **Location (Google Maps link)** | Open the landmark in Google Maps, press **Share**, copy the link and paste it here |
+| **Pin on the map** | Search for the place and drag the pin to it — this is where its marker goes on the destination page's map |
+| **Pin (latitude, longitude)** | The two numbers the pin above writes. You can type or tidy them by hand |
+
+**The destinations in that dropdown are your own**, the ones under *Products → Attributes →
+Destination*. Every destination is offered, including one with no hotels in it yet — a landmark is
+often the first thing written about a town. A landmark can be left on *— None —*, and one whose
+destination is later deleted simply goes back to showing nothing rather than a town that no longer
+exists. The destination is listed in its own column on the Landmark screen, beside the category and
+the distance.
 
 **The categories are yours to edit: Products → Attributes → Landmark category → Configure terms.**
 *Cafe*, *Shopping mall* and *Restaurant* are created for you to start with — add *Night market*,
@@ -133,8 +174,15 @@ Notes worth knowing:
   Anything that is not a distance (a word, a negative number) is cleared when you save.
 * **Only a Google Maps link is kept.** Anything else is dropped when you save, and the landmark is
   then searched for by name instead — so the link never opens somewhere unexpected.
-* **A landmark is not yet shown on the site.** This release adds the attribute and its fields so you
-  can build the list; the landmarks printed on hotel pages and results cards still come from the
+* **The pin is optional, and it is separate from the link.** The link is where "View on map" takes a
+  guest; the pin is where the marker sits on the destination page's map. A landmark with no pin is
+  still listed with its picture, description and distance — it simply has no marker. Half a
+  coordinate is cleared when you save rather than dropping the pin somewhere nobody meant.
+  **The map needs a Google Maps API key** (*Appearance → Customize → Google Maps*); without one the
+  section on the destination page is the list alone, and every row still opens in Google Maps.
+* **Where a landmark shows up.** Landmarks are printed on **the destination page** of the town they
+  are in — the "What guests go out for" cards and the map beneath them, filtered by category. The
+  landmarks on hotel pages and results cards are a different list: they still come from the
   **Popular landmarks** and **Nearby landmarks** boxes on *Product data → Hotel Details* (section 7).
 
 ## 6. Badges and the search results page
@@ -270,6 +318,19 @@ hotel leaves the row off.
   * **Minimum nights**, **max adults / children per room**, size, beds, view.
 * Room photos come from the product image and gallery, shown in the "Room photos and details" modal.
 * Rooms do not appear in the shop catalogue — they are booked from their hotel page.
+
+### The order rooms are listed in
+
+Under **Select your room** on a hotel page, rooms are listed in the order you set them in — the
+drag order under **Products**, and then alphabetically for any that share it — with one rule on
+top: **a quad room is always listed last**.
+
+Any room whose name has *Quad* in it counts — *Quad room*, *Quad Room (4 pax)*, *Deluxe Quad
+Suite*, *Quadruple room* — so renaming it does not quietly stop the rule working. A name that
+merely contains those letters inside another word (*Squad bunk room*) is left where it is. If a
+hotel has two quad rooms they both go to the bottom, keeping their order relative to each other.
+
+Everything else stays exactly where you put it; only the quad moves.
 
 ## 9. How the booking system prevents conflicts
 
@@ -449,14 +510,17 @@ order shows as **Payment due**.
 
 * Activating the theme creates a **Home** page and sets it as your site's front page under
   **Settings → Reading**. It shows up under **Pages** alongside Checkout, My account, Sign in,
-  Sign up, Find a room and Contact, so every page the theme relies on is listed in one place — but what a
+  Sign up, Find a room, Destination and Contact, so every page the theme relies on is listed in one place — but what a
   visitor sees at your homepage is still drawn entirely by the theme; the Home page's own content
   is never shown. If you already had a static front page configured, the theme leaves it exactly
   as it was.
 * Create a menu and assign it to **Primary**; a good set is Hotels, Destinations, Why book direct.
   It is drawn in the site header on every page, and in the navy bar at the top of the **Find a room**
-  results page and the **Contact us** page. On a narrow screen all three collapse behind the ☰
-  button. Assign no menu and none of those headers shows one.
+  results page, the **Contact us** page, every hotel page and every **destination** page. On a narrow
+  screen they all collapse behind the ☰ button. Assign no menu and none of those headers shows one.
+* The **Destination** page is one page that draws whichever town was linked to — you never need a
+  page per destination. Leave it where it is; if you delete it, the theme puts it back on the next
+  release, and while it is missing every destination link falls back to the filtered results page.
 * The footer has three link columns, each its own menu location — **Footer column 1 / 2 / 3**. The
   design fills them with Stay (Our hotels, Destinations, Long stays), Guests (Manage booking, Contact
   us, FAQ) and Company (About, Careers, Privacy). A column with no menu assigned is left out, and the

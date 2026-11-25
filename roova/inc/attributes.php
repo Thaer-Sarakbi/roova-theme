@@ -304,12 +304,45 @@ function roova_map_places() {
 }
 
 /**
- * Search results filtered to one destination, keeping the visitor's stay.
+ * Where a destination's name links to, everywhere on the site.
+ *
+ * The destination's own page — the mosaic tile, the coverage map, the popular
+ * searches under the hero and the breadcrumb on a hotel page all land there,
+ * because the town is worth a page of its own before it is worth a filtered
+ * list. The stay travels with the link, so the hotels on that page are priced
+ * for the dates the guest already chose.
+ *
+ * Falls back to the filtered results when there is no destination page to send
+ * them to — a template a client un-assigned should cost a nicer page, never a
+ * dead link.
  *
  * @param WP_Term|string $term Destination term, or a term slug.
  * @return string
  */
 function roova_destination_url( $term ) {
+	$slug = is_object( $term ) ? $term->slug : (string) $term;
+	$page = function_exists( 'roova_destination_page_url' ) ? roova_destination_page_url() : '';
+
+	if ( ! $page ) {
+		return roova_destination_search_url( $term );
+	}
+
+	return roova_criteria_url(
+		$page,
+		array_merge( roova_get_criteria(), array( 'destination' => $slug ) )
+	);
+}
+
+/**
+ * Search results filtered to one destination, keeping the visitor's stay.
+ *
+ * This is what "See all availability" on the destination page opens, and what
+ * every destination link was before that page existed.
+ *
+ * @param WP_Term|string $term Destination term, or a term slug.
+ * @return string
+ */
+function roova_destination_search_url( $term ) {
 	$slug = is_object( $term ) ? $term->slug : (string) $term;
 	$url  = roova_criteria_url(
 		roova_search_url(),
@@ -649,7 +682,8 @@ function roova_landmark_distance_label( $distance, $unit = 'km' ) {
  *
  * @param int|WP_Term $term Term or term ID.
  * @return array|null term, name, description, image_id, distance, unit, distance_label,
- *                    category, category_name, map_url.
+ *                    category, category_name, destination, destination_name, lat, lng,
+ *                    map_url.
  */
 function roova_landmark_details( $term ) {
 	$term = is_object( $term ) ? $term : get_term( absint( $term ), roova_landmark_taxonomy() );
@@ -658,21 +692,33 @@ function roova_landmark_details( $term ) {
 		return null;
 	}
 
-	$distance = (string) get_term_meta( $term->term_id, 'roova_distance', true );
-	$unit     = (string) get_term_meta( $term->term_id, 'roova_distance_unit', true );
-	$category = roova_landmark_category( $term );
+	$distance    = (string) get_term_meta( $term->term_id, 'roova_distance', true );
+	$unit        = (string) get_term_meta( $term->term_id, 'roova_distance_unit', true );
+	$category    = roova_landmark_category( $term );
+	$destination = roova_landmark_destination( $term );
+	$lat         = trim( (string) get_term_meta( $term->term_id, 'roova_lat', true ) );
+	$lng         = trim( (string) get_term_meta( $term->term_id, 'roova_lng', true ) );
+
+	// Both or neither. A landmark carrying one coordinate is a landmark nobody
+	// can place, and it is left off the map rather than dropped on the equator
+	// — the rule roova_map_places() already follows for a destination.
+	$placed = is_numeric( $lat ) && is_numeric( $lng );
 
 	return array(
-		'term'           => $term,
-		'name'           => $term->name,
-		'description'    => $term->description,
-		'image_id'       => (int) get_term_meta( $term->term_id, 'roova_image_id', true ),
-		'distance'       => $distance,
-		'unit'           => $unit ? $unit : 'km',
-		'distance_label' => roova_landmark_distance_label( $distance, $unit ),
-		'category'       => $category,
-		'category_name'  => $category ? $category->name : '',
-		'map_url'        => roova_landmark_map_url( $term ),
+		'term'             => $term,
+		'name'             => $term->name,
+		'description'      => $term->description,
+		'image_id'         => (int) get_term_meta( $term->term_id, 'roova_image_id', true ),
+		'distance'         => $distance,
+		'unit'             => $unit ? $unit : 'km',
+		'distance_label'   => roova_landmark_distance_label( $distance, $unit ),
+		'category'         => $category,
+		'category_name'    => $category ? $category->name : '',
+		'destination'      => $destination,
+		'destination_name' => $destination ? $destination->name : '',
+		'lat'              => $placed ? $lat : '',
+		'lng'              => $placed ? $lng : '',
+		'map_url'          => roova_landmark_map_url( $term ),
 	);
 }
 
@@ -816,4 +862,99 @@ function roova_landmark_category( $term ) {
 	$category = get_term( $category_id, roova_landmark_category_taxonomy() );
 
 	return ( $category instanceof WP_Term ) ? $category : null;
+}
+
+/**
+ * Every destination a landmark can be put in, in the client's own order.
+ *
+ * Deliberately not roova_get_destinations(): that one is the front end's list
+ * and hides a destination with no hotels in it yet. A landmark is often the
+ * first thing written about a town, so the picker has to offer every term,
+ * empty ones included.
+ *
+ * @return WP_Term[]
+ */
+function roova_landmark_destination_terms() {
+	$taxonomy = roova_destination_taxonomy();
+
+	if ( ! taxonomy_exists( $taxonomy ) ) {
+		return array();
+	}
+
+	$terms = get_terms( array(
+		'taxonomy'   => $taxonomy,
+		'hide_empty' => false,
+	) );
+
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return array();
+	}
+
+	return roova_sort_terms_by_attribute_order( $terms, $taxonomy );
+}
+
+/**
+ * The destination a landmark was put in, if it still exists.
+ *
+ * Stored as the destination term's ID on the landmark term, the same shape the
+ * category uses — and for the same reason: a destination renamed keeps the
+ * landmark, and a destination deleted reads as no destination rather than
+ * leaving the landmark pointing at a name nobody can see.
+ *
+ * @param int|WP_Term $term Landmark term or term ID.
+ * @return WP_Term|null
+ */
+function roova_landmark_destination( $term ) {
+	$term = is_object( $term ) ? $term : get_term( absint( $term ), roova_landmark_taxonomy() );
+
+	if ( ! $term instanceof WP_Term ) {
+		return null;
+	}
+
+	$destination_id = (int) get_term_meta( $term->term_id, 'roova_destination', true );
+	if ( ! $destination_id ) {
+		return null;
+	}
+
+	$destination = get_term( $destination_id, roova_destination_taxonomy() );
+
+	return ( $destination instanceof WP_Term ) ? $destination : null;
+}
+
+/**
+ * Every landmark put in one destination, in the client's own order.
+ *
+ * A meta query rather than a term relationship, because that is how a landmark
+ * carries its destination: the destination term's ID in `roova_destination`.
+ * Sorted by the attribute's own ordering for the reason roova_get_badges() is —
+ * get_terms() does nothing with it, so anything that shows the client's order
+ * has to sort for itself.
+ *
+ * @param int $destination_id Destination term ID.
+ * @return WP_Term[]
+ */
+function roova_landmark_terms_for_destination( $destination_id ) {
+	$destination_id = absint( $destination_id );
+	$taxonomy       = roova_landmark_taxonomy();
+
+	if ( ! $destination_id || ! taxonomy_exists( $taxonomy ) ) {
+		return array();
+	}
+
+	$terms = get_terms( array(
+		'taxonomy'   => $taxonomy,
+		'hide_empty' => false,
+		'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- a term meta lookup over a handful of landmarks.
+			array(
+				'key'   => 'roova_destination',
+				'value' => $destination_id,
+			),
+		),
+	) );
+
+	if ( is_wp_error( $terms ) || ! $terms ) {
+		return array();
+	}
+
+	return roova_sort_terms_by_attribute_order( $terms, $taxonomy );
 }

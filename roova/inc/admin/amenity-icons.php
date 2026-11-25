@@ -1,7 +1,7 @@
 <?php
 /**
  * Term extras: an icon for every amenity, an image and colour for every destination,
- * and a category, picture, distance and Google Maps link for every landmark.
+ * and a destination, category, picture, distance and Google Maps link for every landmark.
  *
  * @package Roova
  */
@@ -285,6 +285,32 @@ function roova_save_destination_fields( $term_id ) {
  * ---------------------------------------------------------------------- */
 
 /**
+ * The coordinate pair: where the landmark's pin goes.
+ *
+ * The same two meta keys a destination term uses, so a pin is a pin whatever
+ * carries it. They are what puts the landmark on the destination page's map —
+ * a landmark with neither is still listed and still opens in Google Maps, it
+ * simply has no marker, the rule roova_map_places() follows for a town.
+ *
+ * One function rather than two copies, so the "add landmark" form and the
+ * "edit landmark" form cannot drift apart.
+ *
+ * @param string $lat Stored latitude.
+ * @param string $lng Stored longitude.
+ */
+function roova_landmark_coordinate_inputs( $lat = '', $lng = '' ) {
+	?>
+	<span class="roova-coord-field">
+		<label class="screen-reader-text" for="roova_lat"><?php esc_html_e( 'Latitude', 'roova' ); ?></label>
+		<input type="text" name="roova_lat" id="roova_lat" value="<?php echo esc_attr( $lat ); ?>" placeholder="<?php esc_attr_e( 'Latitude', 'roova' ); ?>" />
+
+		<label class="screen-reader-text" for="roova_lng"><?php esc_html_e( 'Longitude', 'roova' ); ?></label>
+		<input type="text" name="roova_lng" id="roova_lng" value="<?php echo esc_attr( $lng ); ?>" placeholder="<?php esc_attr_e( 'Longitude', 'roova' ); ?>" />
+	</span>
+	<?php
+}
+
+/**
  * The distance pair: a number and the unit it is in.
  *
  * One function rather than two copies, so the "add landmark" form and the
@@ -348,11 +374,51 @@ function roova_landmark_category_select( $selected = 0 ) {
 }
 
 /**
+ * The destination select: every term in the Destination attribute.
+ *
+ * Which town the landmark is in, picked from the destinations the site already
+ * has rather than typed again — the same shape the category select takes, and
+ * for the same reason. Every destination is offered, including one with no
+ * hotels in it yet: a landmark is often the first thing written about a town.
+ *
+ * @param int $selected Chosen destination term ID.
+ */
+function roova_landmark_destination_select( $selected = 0 ) {
+	$destinations = roova_landmark_destination_terms();
+
+	if ( ! $destinations ) {
+		printf(
+			'<span class="roova-panel-note">%s <a href="%s">%s</a></span>',
+			esc_html__( 'No destinations yet.', 'roova' ),
+			esc_url( admin_url( 'edit-tags.php?taxonomy=' . rawurlencode( roova_destination_taxonomy() ) . '&post_type=product' ) ),
+			esc_html__( 'Add some first.', 'roova' )
+		);
+		return;
+	}
+	?>
+	<select name="roova_destination" id="roova_destination">
+		<option value="0"><?php esc_html_e( '— None —', 'roova' ); ?></option>
+		<?php foreach ( $destinations as $destination ) : ?>
+			<option value="<?php echo esc_attr( $destination->term_id ); ?>" <?php selected( (int) $destination->term_id, (int) $selected ); ?>>
+				<?php echo esc_html( $destination->name ); ?>
+			</option>
+		<?php endforeach; ?>
+	</select>
+	<?php
+}
+
+/**
  * Fields on the "add landmark" form.
  */
 function roova_landmark_add_fields() {
 	wp_nonce_field( 'roova_term_fields', 'roova_term_nonce' );
 	?>
+	<div class="form-field">
+		<label for="roova_destination"><?php esc_html_e( 'Destination', 'roova' ); ?></label>
+		<?php roova_landmark_destination_select(); ?>
+		<p class="description"><?php esc_html_e( 'The town this landmark is in. The list is your own destinations, edited under Products → Attributes → Destination.', 'roova' ); ?></p>
+	</div>
+
 	<div class="form-field">
 		<label for="roova_category"><?php esc_html_e( 'Category', 'roova' ); ?></label>
 		<?php roova_landmark_category_select(); ?>
@@ -376,7 +442,54 @@ function roova_landmark_add_fields() {
 		<input type="url" name="roova_map_link" id="roova_map_link" value="" placeholder="https://maps.app.goo.gl/…" />
 		<p class="description"><?php esc_html_e( 'Open the landmark in Google Maps, press Share and paste the link here. Anything that is not a Google Maps link is dropped, and the landmark is then searched for by name instead.', 'roova' ); ?></p>
 	</div>
+
+	<div class="form-field">
+		<?php roova_landmark_map_picker(); ?>
+	</div>
+
+	<div class="form-field">
+		<label for="roova_lat"><?php esc_html_e( 'Pin (latitude, longitude)', 'roova' ); ?></label>
+		<?php roova_landmark_coordinate_inputs(); ?>
+		<p class="description"><?php esc_html_e( 'Where the marker goes on a destination page\'s map. Leave both empty and the landmark is still listed — it simply has no pin.', 'roova' ); ?></p>
+	</div>
 	<?php
+}
+
+/**
+ * The map on the landmark term screen.
+ *
+ * It writes the two coordinate fields and nothing else: a landmark keeps no
+ * address and no zoom of its own, and its way out to Google Maps is the link
+ * the client pastes above — searching here is how the pin is found, not how
+ * the link is made.
+ *
+ * @param string $lat Stored latitude.
+ * @param string $lng Stored longitude.
+ */
+function roova_landmark_map_picker( $lat = '', $lng = '' ) {
+	if ( ! function_exists( 'roova_admin_map_picker' ) ) {
+		return;
+	}
+
+	roova_admin_map_picker( array(
+		'lat'         => $lat,
+		'lng'         => $lng,
+		'zoom'        => 15,
+
+		// Named empty on purpose: this screen has no address, zoom or place
+		// field, and admin-map.js writes only what it is given.
+		'fields'      => array(
+			'address' => '',
+			'lat'     => 'roova_lat',
+			'lng'     => 'roova_lng',
+			'zoom'    => '',
+			'place'   => '',
+		),
+		'label'       => __( 'Find the landmark on Google Maps', 'roova' ),
+		'placeholder' => __( 'Landmark name or street…', 'roova' ),
+		'help'        => __( 'Search for the place, then drag the pin to it. The two coordinates below follow the pin, and can still be edited by hand.', 'roova' ),
+		'missing'     => __( 'A landmark\'s pin can be dropped on a map instead of typed.', 'roova' ),
+	) );
 }
 
 /**
@@ -385,14 +498,24 @@ function roova_landmark_add_fields() {
  * @param WP_Term $term Term.
  */
 function roova_landmark_edit_fields( $term ) {
-	$image    = (int) get_term_meta( $term->term_id, 'roova_image_id', true );
-	$distance = (string) get_term_meta( $term->term_id, 'roova_distance', true );
-	$unit     = (string) get_term_meta( $term->term_id, 'roova_distance_unit', true );
-	$link     = (string) get_term_meta( $term->term_id, 'roova_map_link', true );
-	$category = roova_landmark_category( $term );
+	$image       = (int) get_term_meta( $term->term_id, 'roova_image_id', true );
+	$distance    = (string) get_term_meta( $term->term_id, 'roova_distance', true );
+	$unit        = (string) get_term_meta( $term->term_id, 'roova_distance_unit', true );
+	$link        = (string) get_term_meta( $term->term_id, 'roova_map_link', true );
+	$category    = roova_landmark_category( $term );
+	$destination = roova_landmark_destination( $term );
+	$lat         = (string) get_term_meta( $term->term_id, 'roova_lat', true );
+	$lng         = (string) get_term_meta( $term->term_id, 'roova_lng', true );
 
 	wp_nonce_field( 'roova_term_fields', 'roova_term_nonce' );
 	?>
+	<tr class="form-field">
+		<th scope="row"><label for="roova_destination"><?php esc_html_e( 'Destination', 'roova' ); ?></label></th>
+		<td>
+			<?php roova_landmark_destination_select( $destination ? $destination->term_id : 0 ); ?>
+			<p class="description"><?php esc_html_e( 'The town this landmark is in. The list is your own destinations, edited under Products → Attributes → Destination.', 'roova' ); ?></p>
+		</td>
+	</tr>
 	<tr class="form-field">
 		<th scope="row"><label for="roova_category"><?php esc_html_e( 'Category', 'roova' ); ?></label></th>
 		<td>
@@ -421,6 +544,17 @@ function roova_landmark_edit_fields( $term ) {
 			<p class="description"><?php esc_html_e( 'Open the landmark in Google Maps, press Share and paste the link here. Anything that is not a Google Maps link is dropped, and the landmark is then searched for by name instead.', 'roova' ); ?></p>
 		</td>
 	</tr>
+	<tr class="form-field">
+		<th scope="row"><label for="roova_map_search"><?php esc_html_e( 'Pin on the map', 'roova' ); ?></label></th>
+		<td><?php roova_landmark_map_picker( $lat, $lng ); ?></td>
+	</tr>
+	<tr class="form-field">
+		<th scope="row"><label for="roova_lat"><?php esc_html_e( 'Pin (latitude, longitude)', 'roova' ); ?></label></th>
+		<td>
+			<?php roova_landmark_coordinate_inputs( $lat, $lng ); ?>
+			<p class="description"><?php esc_html_e( 'Where the marker goes on a destination page\'s map. Leave both empty and the landmark is still listed — it simply has no pin.', 'roova' ); ?></p>
+		</td>
+	</tr>
 	<?php
 }
 
@@ -442,6 +576,15 @@ function roova_save_landmark_fields( $term_id ) {
 	if ( isset( $_POST['roova_category'] ) ) {
 		$category = get_term( absint( $_POST['roova_category'] ), roova_landmark_category_taxonomy() );
 		update_term_meta( $term_id, 'roova_category', ( $category instanceof WP_Term ) ? $category->term_id : 0 );
+	}
+
+	/*
+	 * The destination is held to the same rule: the chosen term's ID, and only
+	 * when that term really is a destination.
+	 */
+	if ( isset( $_POST['roova_destination'] ) ) {
+		$destination = get_term( absint( $_POST['roova_destination'] ), roova_destination_taxonomy() );
+		update_term_meta( $term_id, 'roova_destination', ( $destination instanceof WP_Term ) ? $destination->term_id : 0 );
 	}
 
 	if ( isset( $_POST['roova_image_id'] ) ) {
@@ -471,10 +614,22 @@ function roova_save_landmark_fields( $term_id ) {
 	if ( isset( $_POST['roova_map_link'] ) ) {
 		update_term_meta( $term_id, 'roova_map_link', roova_maps_link( wp_unslash( $_POST['roova_map_link'] ) ) );
 	}
+
+	// The pin, held to the rule a destination's own coordinates are: a field
+	// holding anything but a number is cleared rather than stored, so a
+	// half-typed coordinate leaves the landmark off the map instead of
+	// dropping it somewhere nobody meant.
+	foreach ( array( 'roova_lat', 'roova_lng' ) as $key ) {
+		if ( ! isset( $_POST[ $key ] ) ) {
+			continue;
+		}
+		$value = trim( sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) );
+		update_term_meta( $term_id, $key, is_numeric( $value ) ? $value : '' );
+	}
 }
 
 /**
- * Add image, category and distance columns to the landmark list table.
+ * Add image, destination, category and distance columns to the landmark list table.
  *
  * @param array $columns Columns.
  * @return array
@@ -487,8 +642,9 @@ function roova_landmark_columns( $columns ) {
 			$new['roova_image'] = __( 'Image', 'roova' );
 		}
 		if ( 'name' === $key ) {
-			$new['roova_category'] = __( 'Category', 'roova' );
-			$new['roova_distance'] = __( 'Distance', 'roova' );
+			$new['roova_destination'] = __( 'Destination', 'roova' );
+			$new['roova_category']    = __( 'Category', 'roova' );
+			$new['roova_distance']    = __( 'Distance', 'roova' );
 		}
 	}
 	return $new;
@@ -506,6 +662,11 @@ function roova_landmark_column_content( $content, $column, $term_id ) {
 	if ( 'roova_image' === $column ) {
 		$image = (int) get_term_meta( $term_id, 'roova_image_id', true );
 		return $image ? wp_get_attachment_image( $image, array( 40, 40 ), false, array( 'style' => 'border-radius:4px;' ) ) : '';
+	}
+
+	if ( 'roova_destination' === $column ) {
+		$destination = roova_landmark_destination( $term_id );
+		return $destination ? esc_html( $destination->name ) : '—';
 	}
 
 	if ( 'roova_category' === $column ) {

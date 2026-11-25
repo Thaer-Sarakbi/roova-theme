@@ -15,7 +15,10 @@ $roova_hotel_id = get_the_ID();
 $roova_product  = wc_get_product( $roova_hotel_id );
 $roova_details  = roova_get_hotel_details( $roova_hotel_id );
 $roova_criteria = roova_get_criteria();
-$roova_rooms    = Roova_Availability::get_bookable_rooms( $roova_hotel_id, $roova_criteria );
+
+// The quad rooms are listed last; everything above them keeps the order the
+// client dragged it into. See roova_sort_hotel_rooms().
+$roova_rooms    = roova_sort_hotel_rooms( Roova_Availability::get_bookable_rooms( $roova_hotel_id, $roova_criteria ) );
 $roova_lowest   = Roova_Availability::hotel_lowest_rate( $roova_hotel_id, $roova_criteria );
 
 // Gallery images: featured first, then the product gallery.
@@ -221,6 +224,12 @@ $roova_image_ids = array_values( array_unique( array_filter( array_map( 'absint'
 					<?php roova_landmarks( $roova_hotel_id ); ?>
 				</section>
 			<?php endif; ?>
+
+			<?php
+			if ( function_exists( 'roova_hotel_discover' ) ) {
+				roova_hotel_discover( $roova_hotel_id );
+			}
+			?>
 
 			<?php roova_hotel_reviews_section( $roova_hotel_id ); ?>
 		</div>

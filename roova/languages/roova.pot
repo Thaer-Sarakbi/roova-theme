@@ -22,7 +22,7 @@ msgstr ""
 msgid "Back to the homepage"
 msgstr ""
 
-#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-contact.php:33 template-signin.php:30 template-signup.php:33 view-order.php:45
+#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-contact.php:33 template-destination.php:53 template-signin.php:30 template-signup.php:33 view-order.php:45
 msgid "Skip to content"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgstr ""
 msgid "The collection"
 msgstr ""
 
-#: front-page.php:40 single-hotel.php:31 inc/customizer.php:133
+#: front-page.php:40 single-hotel.php:34 inc/customizer.php:133 inc/destination.php:607
 msgid "Our hotels"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "View all %d →"
 msgstr ""
 
-#: front-page.php:74 inc/customizer.php:134
+#: front-page.php:74 inc/customizer.php:134 inc/destination.php:856
 msgid "Where we are"
 msgstr ""
 
@@ -98,15 +98,15 @@ msgstr ""
 msgid "Explore our destinations"
 msgstr ""
 
-#: functions.php:117
+#: functions.php:123
 msgid "Roova needs WooCommerce."
 msgstr ""
 
-#: functions.php:120
+#: functions.php:126
 msgid "Hotels, rooms, bookings and checkout all run on WooCommerce. %s to finish setting up the theme."
 msgstr ""
 
-#: functions.php:121
+#: functions.php:127
 msgid "Install WooCommerce"
 msgstr ""
 
@@ -210,66 +210,70 @@ msgstr ""
 msgid "Order notes"
 msgstr ""
 
-#: single-hotel.php:94
+#: single-hotel.php:97 inc/destination.php:685
 msgid "View on map"
 msgstr ""
 
-#: single-hotel.php:130
+#: single-hotel.php:133
 msgid "Previous photo"
 msgstr ""
 
-#: single-hotel.php:133
+#: single-hotel.php:136
 msgid "Next photo"
 msgstr ""
 
-#: single-hotel.php:141
+#: single-hotel.php:144
 msgid "Hotel photos"
 msgstr ""
 
-#: single-hotel.php:148
+#: single-hotel.php:151
 msgid "Photo %1$d of %2$d"
 msgstr ""
 
-#: single-hotel.php:162
+#: single-hotel.php:165
 msgid "Description"
 msgstr ""
 
-#: single-hotel.php:167 single-hotel.php:169
+#: single-hotel.php:170 single-hotel.php:172
 msgid "Read more"
 msgstr ""
 
-#: single-hotel.php:168
+#: single-hotel.php:171
 msgid "Read less"
 msgstr ""
 
-#: single-hotel.php:176 inc/attributes.php:85 inc/admin/metabox-hotel-details.php:239
+#: single-hotel.php:179 inc/attributes.php:85 inc/admin/metabox-hotel-details.php:239
 msgid "Facilities"
 msgstr ""
 
-#: single-hotel.php:182
+#: single-hotel.php:185
 msgid "Select your room"
 msgstr ""
 
-#: single-hotel.php:190 template-search.php:53
+#: single-hotel.php:193 template-search.php:53
 msgid "%1$s — %2$s · %3$s · %4$s"
 msgstr ""
 
-#: single-hotel.php:193 template-search.php:56 inc/checkout.php:885 inc/checkout.php:915 inc/template-tags.php:706 inc/template-tags.php:1529 inc/admin/order-metabox.php:80
+#: single-hotel.php:196 template-search.php:56 inc/checkout.php:885 inc/checkout.php:915 inc/template-tags.php:706 inc/template-tags.php:1529 inc/admin/order-metabox.php:80
 msgid "%d night"
 msgid_plural "%d nights"
 msgstr[0] ""
 msgstr[1] ""
 
-#: single-hotel.php:204
+#: single-hotel.php:207
 msgid "No rooms have been added to this hotel yet."
 msgstr ""
 
-#: single-hotel.php:210 inc/admin/metabox-hotel-details.php:225
+#: single-hotel.php:213 inc/admin/metabox-hotel-details.php:225
 msgid "Amenities"
 msgstr ""
 
-#: single-hotel.php:220 inc/admin/metabox-hotel-details.php:250
+#: single-hotel.php:223 inc/admin/metabox-hotel-details.php:250
 msgid "What's nearby"
+msgstr ""
+
+#: template-destination.php:94
+msgid "Destinations need WooCommerce."
 msgstr ""
 
 #: template-search.php:35
@@ -802,19 +806,19 @@ msgstr ""
 msgid "That form had expired. Please try again."
 msgstr ""
 
-#: inc/account.php:726 inc/assets.php:159 inc/assets.php:206 inc/auth.php:619
+#: inc/account.php:726 inc/assets.php:194 inc/assets.php:241 inc/auth.php:619
 msgid "Enter your first name."
 msgstr ""
 
-#: inc/account.php:730 inc/assets.php:160 inc/assets.php:207 inc/auth.php:623
+#: inc/account.php:730 inc/assets.php:195 inc/assets.php:242 inc/auth.php:623
 msgid "Enter your last name."
 msgstr ""
 
-#: inc/account.php:736 inc/assets.php:128 inc/assets.php:162 inc/assets.php:208 inc/auth.php:633
+#: inc/account.php:736 inc/assets.php:163 inc/assets.php:197 inc/assets.php:243 inc/auth.php:633
 msgid "Enter a valid phone number."
 msgstr ""
 
-#: inc/account.php:750 inc/assets.php:209
+#: inc/account.php:750 inc/assets.php:244
 msgid "Enter your current password."
 msgstr ""
 
@@ -822,11 +826,11 @@ msgstr ""
 msgid "That is not your current password."
 msgstr ""
 
-#: inc/account.php:756 inc/assets.php:210
+#: inc/account.php:756 inc/assets.php:245
 msgid "New password needs 8+ characters with a letter and a number."
 msgstr ""
 
-#: inc/account.php:760 inc/assets.php:211
+#: inc/account.php:760 inc/assets.php:246
 msgid "New passwords don't match."
 msgstr ""
 
@@ -840,127 +844,127 @@ msgid_plural "Max %d adults"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/assets.php:126
+#: inc/assets.php:161
 msgid "Enter the guest's first name."
 msgstr ""
 
-#: inc/assets.php:127
+#: inc/assets.php:162
 msgid "Enter the guest's last name."
 msgstr ""
 
-#: inc/assets.php:129 inc/assets.php:161 inc/auth.php:531 inc/auth.php:627
+#: inc/assets.php:164 inc/assets.php:196 inc/auth.php:531 inc/auth.php:627
 msgid "Enter a valid email address."
 msgstr ""
 
-#: inc/assets.php:130 inc/checkout.php:458
+#: inc/assets.php:165 inc/checkout.php:458
 msgid "Please accept the booking terms to continue."
 msgstr ""
 
-#: inc/assets.php:131
+#: inc/assets.php:166
 msgid "Your hold has run out — refresh to check the rooms are still free."
 msgstr ""
 
-#: inc/assets.php:163 inc/auth.php:637
+#: inc/assets.php:198 inc/auth.php:637
 msgid "Use at least 8 characters, with a letter and a number."
 msgstr ""
 
-#: inc/assets.php:164 inc/auth.php:535
+#: inc/assets.php:199 inc/auth.php:535
 msgid "Enter your password."
 msgstr ""
 
-#: inc/assets.php:165 inc/auth.php:641
+#: inc/assets.php:200 inc/auth.php:641
 msgid "Passwords do not match."
 msgstr ""
 
-#: inc/assets.php:166 inc/auth.php:645
+#: inc/assets.php:201 inc/auth.php:645
 msgid "Please accept the terms to create your account."
 msgstr ""
 
-#: inc/assets.php:167 inc/assets.php:204 inc/auth.php:983 inc/icons.php:140
+#: inc/assets.php:202 inc/assets.php:239 inc/auth.php:983 inc/icons.php:140
 msgid "Show password"
 msgstr ""
 
-#: inc/assets.php:168 inc/assets.php:205 inc/icons.php:141
+#: inc/assets.php:203 inc/assets.php:240 inc/icons.php:141
 msgid "Hide password"
 msgstr ""
 
-#: inc/assets.php:169 inc/auth.php:1015
+#: inc/assets.php:204 inc/auth.php:1015
 msgid "Password strength"
 msgstr ""
 
-#: inc/assets.php:170
+#: inc/assets.php:205
 msgid "Weak"
 msgstr ""
 
-#: inc/assets.php:171
+#: inc/assets.php:206
 msgid "Fair"
 msgstr ""
 
-#: inc/assets.php:172
+#: inc/assets.php:207
 msgid "Good"
 msgstr ""
 
-#: inc/assets.php:173
+#: inc/assets.php:208
 msgid "Strong"
 msgstr ""
 
-#: inc/assets.php:203
+#: inc/assets.php:238
 msgid "Saved"
 msgstr ""
 
-#: inc/assets.php:212 inc/reviews.php:417
+#: inc/assets.php:247 inc/reviews.php:417
 msgid "Choose a rating from 1 to 5 stars."
 msgstr ""
 
-#: inc/assets.php:213 inc/reviews.php:422
+#: inc/assets.php:248 inc/reviews.php:422
 msgid "Tell other guests a little more — at least a sentence."
 msgstr ""
 
-#: inc/assets.php:363
+#: inc/assets.php:398
 msgid "room"
 msgstr ""
 
-#: inc/assets.php:364
+#: inc/assets.php:399
 msgid "rooms"
 msgstr ""
 
-#: inc/assets.php:365
+#: inc/assets.php:400
 msgid "guest"
 msgstr ""
 
-#: inc/assets.php:366
+#: inc/assets.php:401
 msgid "guests"
 msgstr ""
 
-#: inc/assets.php:367
+#: inc/assets.php:402
 msgid "night"
 msgstr ""
 
-#: inc/assets.php:368
+#: inc/assets.php:403
 msgid "nights"
 msgstr ""
 
-#: inc/assets.php:369
+#: inc/assets.php:404
 msgid "Select dates"
 msgstr ""
 
-#: inc/assets.php:370
+#: inc/assets.php:405
 msgid "Nothing matched that search."
 msgstr ""
 
-#: inc/assets.php:371
+#: inc/assets.php:406
 msgid "Loading…"
 msgstr ""
 
-#: inc/assets.php:372
+#: inc/assets.php:407
 msgid "Sold out"
 msgstr ""
 
-#: inc/assets.php:373 inc/icons.php:110 inc/template-tags.php:1121
+#: inc/assets.php:408 inc/icons.php:110 inc/template-tags.php:1121
 msgid "Close"
 msgstr ""
 
-#: inc/attributes.php:83 inc/admin/metabox-hotel-details.php:108
+#: inc/attributes.php:83 inc/destination.php:76 inc/admin/amenity-icons.php:417 inc/admin/amenity-icons.php:513 inc/admin/amenity-icons.php:645 inc/admin/metabox-hotel-details.php:108
 msgid "Destination"
 msgstr ""
 
@@ -972,7 +976,7 @@ msgstr ""
 msgid "Badge"
 msgstr ""
 
-#: inc/attributes.php:87
+#: inc/attributes.php:87 inc/destination.php:474
 msgid "Landmark"
 msgstr ""
 
@@ -980,43 +984,43 @@ msgstr ""
 msgid "Landmark category"
 msgstr ""
 
-#: inc/attributes.php:488
+#: inc/attributes.php:521
 msgid "Popular"
 msgstr ""
 
-#: inc/attributes.php:489
+#: inc/attributes.php:522
 msgid "Best sale"
 msgstr ""
 
-#: inc/attributes.php:490
+#: inc/attributes.php:523
 msgid "Best value"
 msgstr ""
 
-#: inc/attributes.php:491
+#: inc/attributes.php:524
 msgid "Top rated"
 msgstr ""
 
-#: inc/attributes.php:492
+#: inc/attributes.php:525
 msgid "New"
 msgstr ""
 
-#: inc/attributes.php:611
+#: inc/attributes.php:644
 msgid "km"
 msgstr ""
 
-#: inc/attributes.php:612
+#: inc/attributes.php:645
 msgid "m"
 msgstr ""
 
-#: inc/attributes.php:729
+#: inc/attributes.php:775
 msgid "Cafe"
 msgstr ""
 
-#: inc/attributes.php:730
+#: inc/attributes.php:776
 msgid "Shopping mall"
 msgstr ""
 
-#: inc/attributes.php:731 inc/icons.php:56
+#: inc/attributes.php:777 inc/icons.php:56
 msgid "Restaurant"
 msgstr ""
 
@@ -1287,7 +1291,7 @@ msgstr ""
 msgid "Copy address"
 msgstr ""
 
-#: inc/contact.php:786 inc/contact.php:827 inc/template-tags.php:1010 inc/template-tags.php:1018
+#: inc/contact.php:786 inc/contact.php:827 inc/destination.php:769 inc/template-tags.php:1010 inc/template-tags.php:1018
 msgid "Open in Google Maps"
 msgstr ""
 
@@ -1311,7 +1315,7 @@ msgstr ""
 msgid "Company name, street or landmark…"
 msgstr ""
 
-#: inc/customize-map-control.php:68 inc/icons.php:106 inc/template-tags.php:406 inc/admin/metabox-hotel-details.php:344
+#: inc/customize-map-control.php:68 inc/icons.php:106 inc/template-tags.php:406 inc/admin/metabox-hotel-details.php:370
 msgid "Search"
 msgstr ""
 
@@ -1775,7 +1779,7 @@ msgstr ""
 msgid "Bottom-right note"
 msgstr ""
 
-#: inc/customizer.php:648 inc/products/register.php:160
+#: inc/customizer.php:648 inc/products/register.php:164
 msgid "Searching…"
 msgstr ""
 
@@ -1783,7 +1787,7 @@ msgstr ""
 msgid "Address, pin and zoom updated below."
 msgstr ""
 
-#: inc/customizer.php:650 inc/products/register.php:162
+#: inc/customizer.php:650 inc/products/register.php:166
 msgid "Google Maps found nothing for that. Try the street address, or drag the pin instead."
 msgstr ""
 
@@ -1791,8 +1795,82 @@ msgstr ""
 msgid "No address at that point — the pin was still moved."
 msgstr ""
 
-#: inc/customizer.php:652 inc/products/register.php:164
+#: inc/customizer.php:652 inc/products/register.php:168
 msgid "The map could not load. Check the Google Maps API key and that Maps JavaScript and Geocoding are enabled for it."
+msgstr ""
+
+#: inc/destination.php:361
+msgid "All"
+msgstr ""
+
+#: inc/destination.php:447
+msgid "%1$s · from %2$s"
+msgstr ""
+
+#: inc/destination.php:449
+msgid "From %s"
+msgstr ""
+
+#: inc/destination.php:454
+msgid "Our hotel"
+msgstr ""
+
+#: inc/destination.php:525
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/destination.php:526 inc/setup.php:111
+msgid "Home"
+msgstr ""
+
+#: inc/destination.php:543
+msgid "%1$s hotel in %2$s"
+msgid_plural "%1$s hotels in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/destination.php:609
+msgid "Where we put our guests in %s"
+msgstr ""
+
+#: inc/destination.php:612
+msgid "See all availability"
+msgstr ""
+
+#: inc/destination.php:628
+msgid "No hotels in %s yet. Try another destination."
+msgstr ""
+
+#: inc/destination.php:655
+msgid "Open %s in Google Maps"
+msgstr ""
+
+#: inc/destination.php:715 inc/template-tags.php:862 inc/admin/metabox-hotel-details.php:255
+msgid "Popular landmarks"
+msgstr ""
+
+#: inc/destination.php:716
+msgid "What guests go out for"
+msgstr ""
+
+#: inc/destination.php:765
+msgid "On the map"
+msgstr ""
+
+#: inc/destination.php:766
+msgid "Our hotels and the landmarks around them"
+msgstr ""
+
+#: inc/destination.php:836
+msgid "Each place above opens in Google Maps."
+msgstr ""
+
+#: inc/destination.php:857
+msgid "Choose a destination"
+msgstr ""
+
+#: inc/destination.php:868 inc/admin/amenity-icons.php:392
+msgid "No destinations yet."
 msgstr ""
 
 #: inc/helpers.php:36
@@ -2579,10 +2657,6 @@ msgstr ""
 msgid "Footer column 3"
 msgstr ""
 
-#: inc/setup.php:111
-msgid "Home"
-msgstr ""
-
 #: inc/setup.php:197
 msgid "Shown in the footer columns."
 msgstr ""
@@ -2695,10 +2769,6 @@ msgstr[1] ""
 
 #: inc/template-tags.php:815
 msgid "See every hotel in %s"
-msgstr ""
-
-#: inc/template-tags.php:862 inc/admin/metabox-hotel-details.php:255
-msgid "Popular landmarks"
 msgstr ""
 
 #: inc/template-tags.php:863 inc/admin/metabox-hotel-details.php:263
@@ -2955,11 +3025,11 @@ msgstr ""
 msgid "Used when no tile image is set."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:200 inc/admin/amenity-icons.php:240 inc/admin/metabox-hotel-details.php:130
+#: inc/admin/amenity-icons.php:200 inc/admin/amenity-icons.php:240 inc/admin/amenity-icons.php:304 inc/admin/amenity-icons.php:305 inc/admin/metabox-hotel-details.php:130
 msgid "Latitude"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:205 inc/admin/amenity-icons.php:246 inc/admin/metabox-hotel-details.php:139
+#: inc/admin/amenity-icons.php:205 inc/admin/amenity-icons.php:246 inc/admin/amenity-icons.php:307 inc/admin/amenity-icons.php:308 inc/admin/metabox-hotel-details.php:139
 msgid "Longitude"
 msgstr ""
 
@@ -2967,75 +3037,107 @@ msgstr ""
 msgid "Where this destination is pinned on the homepage map. Malaysian towns the theme already knows can be left blank."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:308
+#: inc/admin/amenity-icons.php:334
 msgid "Distance unit"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:332
+#: inc/admin/amenity-icons.php:358
 msgid "No landmark categories yet."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:334 inc/admin/amenity-icons.php:559
+#: inc/admin/amenity-icons.php:360 inc/admin/amenity-icons.php:394 inc/admin/amenity-icons.php:720
 msgid "Add some first."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:340
+#: inc/admin/amenity-icons.php:366 inc/admin/amenity-icons.php:400
 msgid "— None —"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:357 inc/admin/amenity-icons.php:397 inc/admin/amenity-icons.php:490
+#: inc/admin/amenity-icons.php:419 inc/admin/amenity-icons.php:516
+msgid "The town this landmark is in. The list is your own destinations, edited under Products → Attributes → Destination."
+msgstr ""
+
+#: inc/admin/amenity-icons.php:423 inc/admin/amenity-icons.php:520 inc/admin/amenity-icons.php:646
 msgid "Category"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:359 inc/admin/amenity-icons.php:400
+#: inc/admin/amenity-icons.php:425 inc/admin/amenity-icons.php:523
 msgid "What kind of place this is — a cafe, a shopping mall, a restaurant. The list is yours to edit under Products → Attributes → Landmark category."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:363 inc/admin/amenity-icons.php:404
+#: inc/admin/amenity-icons.php:429 inc/admin/amenity-icons.php:527
 msgid "Title image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:365 inc/admin/amenity-icons.php:407
+#: inc/admin/amenity-icons.php:431 inc/admin/amenity-icons.php:530
 msgid "A photo of the landmark itself."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:369 inc/admin/amenity-icons.php:411 inc/admin/amenity-icons.php:491
+#: inc/admin/amenity-icons.php:435 inc/admin/amenity-icons.php:534 inc/admin/amenity-icons.php:647
 msgid "Distance"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:371 inc/admin/amenity-icons.php:414
+#: inc/admin/amenity-icons.php:437 inc/admin/amenity-icons.php:537
 msgid "How far this landmark is. Leave it empty if the distance is better left unsaid."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:375 inc/admin/amenity-icons.php:418
+#: inc/admin/amenity-icons.php:441 inc/admin/amenity-icons.php:541
 msgid "Location (Google Maps link)"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:377 inc/admin/amenity-icons.php:421
+#: inc/admin/amenity-icons.php:443 inc/admin/amenity-icons.php:544
 msgid "Open the landmark in Google Maps, press Share and paste the link here. Anything that is not a Google Maps link is dropped, and the landmark is then searched for by name instead."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:487
+#: inc/admin/amenity-icons.php:451 inc/admin/amenity-icons.php:552
+msgid "Pin (latitude, longitude)"
+msgstr ""
+
+#: inc/admin/amenity-icons.php:453 inc/admin/amenity-icons.php:555
+msgid "Where the marker goes on a destination page's map. Leave both empty and the landmark is still listed — it simply has no pin."
+msgstr ""
+
+#: inc/admin/amenity-icons.php:488
+msgid "Find the landmark on Google Maps"
+msgstr ""
+
+#: inc/admin/amenity-icons.php:489
+msgid "Landmark name or street…"
+msgstr ""
+
+#: inc/admin/amenity-icons.php:490
+msgid "Search for the place, then drag the pin to it. The two coordinates below follow the pin, and can still be edited by hand."
+msgstr ""
+
+#: inc/admin/amenity-icons.php:491
+msgid "A landmark's pin can be dropped on a map instead of typed."
+msgstr ""
+
+#: inc/admin/amenity-icons.php:548
+msgid "Pin on the map"
+msgstr ""
+
+#: inc/admin/amenity-icons.php:642
 msgid "Image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:547
+#: inc/admin/amenity-icons.php:708
 msgid "This attribute does not exist yet. Open Products → Attributes to create it."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:557
+#: inc/admin/amenity-icons.php:718
 msgid "No terms yet."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:564
+#: inc/admin/amenity-icons.php:725
 msgid "Type to search…"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:618
+#: inc/admin/amenity-icons.php:779
 msgid "Choose image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:619
+#: inc/admin/amenity-icons.php:780
 msgid "Remove"
 msgstr ""
 
@@ -3367,24 +3469,32 @@ msgstr[1] ""
 msgid "No rooms yet. Create products of type \"Room (bookable)\" and pick this hotel in their Room Details tab."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:320
-msgid "Add a Google Maps API key under %s to pick a hotel's address on a map instead of typing it."
-msgstr ""
-
-#: inc/admin/metabox-hotel-details.php:321
-msgid "Customize → Google Maps"
-msgstr ""
-
-#: inc/admin/metabox-hotel-details.php:336
+#: inc/admin/metabox-hotel-details.php:325
 msgid "Find on Google Maps"
 msgstr ""
 
+#: inc/admin/metabox-hotel-details.php:326
+msgid "Name, street or landmark…"
+msgstr ""
+
+#: inc/admin/metabox-hotel-details.php:339
+msgid "%1$s Add a Google Maps API key under %2$s."
+msgstr ""
+
 #: inc/admin/metabox-hotel-details.php:341
+msgid "Customize → Google Maps"
+msgstr ""
+
+#: inc/admin/metabox-hotel-details.php:403
 msgid "Hotel name, street or landmark…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:353
+#: inc/admin/metabox-hotel-details.php:404
 msgid "Search for the hotel, then drag the pin to the entrance. The address and coordinates below follow the pin, and the zoom follows the map. Every field can still be edited by hand afterwards."
+msgstr ""
+
+#: inc/admin/metabox-hotel-details.php:405
+msgid "A hotel's address can be picked on a map instead of typed."
 msgstr ""
 
 #: inc/admin/metabox-room-details.php:18
@@ -3723,11 +3833,11 @@ msgstr ""
 msgid "Room (bookable)"
 msgstr ""
 
-#: inc/products/register.php:161
+#: inc/products/register.php:165
 msgid "Address and coordinates updated below."
 msgstr ""
 
-#: inc/products/register.php:163
+#: inc/products/register.php:167
 msgid "No address at that point — the coordinates were still updated."
 msgstr ""
 

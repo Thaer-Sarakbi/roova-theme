@@ -219,5 +219,56 @@ check( 'a stay longer than the cap is trimmed to 60 nights', roova_nights( $crit
 check( 'rooms are clamped', $criteria['rooms'], 8 );
 check( 'there is always at least one adult', $criteria['adults'], 1 );
 
+/* --------------------------------------------------- room order on a hotel */
+
+check( 'a quad room sorts last', roova_room_sorts_last( 'Quad room' ), true );
+check( 'whatever its case', roova_room_sorts_last( 'QUAD ROOM' ), true );
+check( 'and however it is dressed up', roova_room_sorts_last( 'Deluxe Quad Suite' ), true );
+check( 'a quadruple room is a quad room', roova_room_sorts_last( 'Quadruple room' ), true );
+check( 'an ordinary room does not', roova_room_sorts_last( 'Standard twin' ), false );
+check( 'and neither does a word that merely contains it', roova_room_sorts_last( 'Squad bunk room' ), false );
+check( 'an unnamed room does not', roova_room_sorts_last( '   ' ), false );
+
+/**
+ * A room as roova_sort_hotel_rooms() reads one: it asks the product for its
+ * name and nothing else.
+ */
+class Roova_Test_Room_Product {
+	private $name;
+
+	public function __construct( $name ) {
+		$this->name = $name;
+	}
+
+	public function get_name() {
+		return $this->name;
+	}
+}
+
+$roova_rooms = array(
+	11 => array( 'product' => new Roova_Test_Room_Product( 'Standard room' ) ),
+	12 => array( 'product' => new Roova_Test_Room_Product( 'Quad room' ) ),
+	13 => array( 'product' => new Roova_Test_Room_Product( 'Twin room' ) ),
+	14 => array( 'product' => new Roova_Test_Room_Product( 'Deluxe Quad' ) ),
+	15 => array( 'product' => new Roova_Test_Room_Product( 'Family room' ) ),
+);
+
+$roova_ordered = roova_sort_hotel_rooms( $roova_rooms );
+
+check( 'the quads are moved to the end', array_keys( $roova_ordered ), array( 11, 13, 15, 12, 14 ) );
+check( 'no room is lost on the way', count( $roova_ordered ), count( $roova_rooms ) );
+check( 'and the room IDs are still the keys', $roova_ordered[12]['product']->get_name(), 'Quad room' );
+
+// The template reads $room_id => $room, so a renumbered key would draw the
+// wrong room's card. array_merge() would have done exactly that.
+check( 'the keys are IDs, not positions', array_keys( $roova_ordered ) === range( 0, 4 ), false );
+
+check(
+	'a hotel with no quad is left exactly as it was',
+	array_keys( roova_sort_hotel_rooms( array( 11 => $roova_rooms[11], 13 => $roova_rooms[13] ) ) ),
+	array( 11, 13 )
+);
+check( 'a hotel with no rooms sorts to nothing', roova_sort_hotel_rooms( array() ), array() );
+
 printf( "\n%d checks, %d failures\n", $checks, $failures );
 exit( $failures > 0 ? 1 : 0 );

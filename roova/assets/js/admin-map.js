@@ -1,10 +1,18 @@
 /**
- * Hotel Details → Location: pick the address on a Google map.
+ * Pick a place on a Google map: Hotel Details → Location, and the Landmark
+ * term screen.
  *
  * Searching a place, dragging the pin or clicking the map writes the Address,
  * Latitude and Longitude fields; zooming writes Map zoom. Everything stays
  * editable by hand afterwards — the fields are the stored values, this only
  * fills them in.
+ *
+ * Which fields it writes are named on the picker element itself
+ * (data-field-lat and friends), so the same script serves a product metabox and
+ * a term screen whose inputs are called different things. A picker that names
+ * none of them gets the hotel's, which is where this started. A field the
+ * screen does not have is simply not written: the landmark screen keeps no
+ * address and no zoom, and the pin is all it is after.
  *
  * Vanilla rather than jQuery, unlike the rest of the admin scripts: it talks to
  * the Google Maps API and a handful of inputs by id, and has no WordPress markup to
@@ -31,11 +39,31 @@
 	var go = picker.querySelector( '[data-roova-map-go]' );
 	var status = picker.querySelector( '[data-roova-map-status]' );
 
-	var address = document.getElementById( '_roova_address' );
-	var latField = document.getElementById( '_roova_lat' );
-	var lngField = document.getElementById( '_roova_lng' );
-	var zoomField = document.getElementById( '_roova_map_zoom' );
-	var placeField = document.getElementById( '_roova_map_place_id' );
+	/**
+	 * The input this picker writes for one role, or null when the screen has
+	 * no such field.
+	 *
+	 * @param {string} role     address | lat | lng | zoom | place.
+	 * @param {string} fallback The hotel metabox's id for it.
+	 * @return {HTMLElement|null} The input.
+	 */
+	function field( role, fallback ) {
+		var id = picker.getAttribute( 'data-field-' + role );
+
+		// An empty attribute means "this screen has no such field", which is
+		// not the same as an absent one meaning "use the hotel's".
+		if ( null === id ) {
+			id = fallback;
+		}
+
+		return id ? document.getElementById( id ) : null;
+	}
+
+	var address = field( 'address', '_roova_address' );
+	var latField = field( 'lat', '_roova_lat' );
+	var lngField = field( 'lng', '_roova_lng' );
+	var zoomField = field( 'zoom', '_roova_map_zoom' );
+	var placeField = field( 'place', '_roova_map_place_id' );
 
 	var i18n = data.i18n || {};
 	var map;

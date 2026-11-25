@@ -1,16 +1,21 @@
 /**
  * Hotel search results.
  *
- * Loaded only on the "Find a room" page (see roova_enqueue_search_assets), on
- * top of theme.css — every colour here is one of its tokens.
+ * Loaded on the "Find a room" page and on the destination page, which draws a
+ * town's hotels with the same roova_search_result_card() — see
+ * roova_enqueue_search_assets() and roova_enqueue_destination_assets(). On top
+ * of theme.css: every colour here is one of its tokens.
  *
  * Its own token header rather than a shared block, like checkout.css, auth.css,
  * account.css, order.css and received.css: each page in this theme that prints
  * its own document ships its own stylesheet, and this one has to stand up when
- * none of the others is loaded.
+ * none of the others is loaded. The destination page is named on the token
+ * block below for that reason — the card's rules and the card's tokens travel
+ * together, so a token added here reaches both pages.
  */
 
-.roova-search-page {
+.roova-search-page,
+.roova-destination-page {
 	--roova-card-line: rgba(13, 58, 82, .1);
 	--roova-card-line-hover: rgba(13, 58, 82, .2);
 	--roova-ok: #0d6b4f;

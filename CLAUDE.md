@@ -29,13 +29,14 @@ downloads a portable PHP to `.testenv/php/php.exe`, which runs the linter and ev
 ```bash
 bin/build.sh                              # lint, then package dist/roova.zip
 bin/lint.sh                               # php -l over every theme file
-php tests/test-availability.php           # booking-logic checks (34 assertions, no WordPress)
+php tests/test-availability.php           # booking logic, and the room order on a hotel page (47 assertions, no WordPress)
 php tests/test-cashback.php               # cashback rules and balances (42 assertions, no WordPress)
 php tests/test-vip.php                    # VIP tiers, free nights and the discount (78 assertions, no WordPress)
 php tests/test-received.php               # confirmation: who may see it, cashback forecast, next steps (52 assertions)
 php tests/test-search.php                 # results page: the featured landmark and the sort order (21 assertions)
-php tests/test-contact.php                # contact channels, address, hours, map query, socials (57 assertions)
+php tests/test-contact.php                # contact channels, address, hours, map query, socials (69 assertions)
 php tests/test-stay-status.php            # upcoming / completed / cancelled / payment due for a booking (12 assertions)
+php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -43,7 +44,7 @@ bin/testenv.sh                            # build a throwaway WP+WooCommerce sit
 ```
 
 `test-availability.php`, `test-cashback.php`, `test-vip.php`, `test-received.php`, `test-search.php`,
-`test-contact.php` and `test-stay-status.php` are single flat scripts with a
+`test-contact.php`, `test-stay-status.php` and `test-destination.php` are single flat scripts with a
 `check( $label, $actual, $expected )` helper — there is no test runner and no per-test filtering. Add
 assertions by calling `check()`; they exit non-zero on any failure. Each stubs the handful of
 WordPress functions the pure logic touches, so they run anywhere PHP does. `test-cashback.php` stubs
@@ -65,6 +66,11 @@ hotel features the same one every time — and the order the list is put in. See
 typed: which channel cards appear and what each one links to, how the address and opening-hours
 textareas are parsed, which query the map embed is built from, and which social links survive. Every
 one of those is a pure function of theme mods. See *Contact us*.
+`test-destination.php` hands in landmarks as `roova_landmark_details()` arrays and hotels as stubbed
+meta, so it covers the whole destination page's reasoning without a term or a product: which town
+`?roova_dest=` opens, what the category filter keeps, what the pills say and link to, where the map
+is framed, and which places get a pin — including that the map carries the whole town rather than the
+filtered list the cards show. See *Destination page*.
 
 `bin/build.sh` refuses to package if the lint fails, if `style.css` has lost its theme header, or if
 `screenshot.png` is missing.
@@ -122,6 +128,10 @@ order page reads the stay status and the review rule, and the confirmation reads
 booking line and the cashback rules. `inc/review-us.php` comes after them; it asks
 `roova_can_review()` at send time.
 
+`inc/destination.php` loads straight after `inc/search.php`: it lists a town's hotels through
+`roova_search_hotels()` and reads its landmarks out of `inc/attributes.php`, both at call time, so
+the order is for the reader rather than the parser.
+
 `inc/auth.php` is in the unconditional group on purpose: `header.php` calls `roova_account_control()`
 on every page, and signing in has to keep working on a site whose WooCommerce is switched off. Its
 WooCommerce calls are each guarded by `function_exists()`.
@@ -147,6 +157,25 @@ to their hotel page, because a room can't be booked without hotel context.
 **Rooms deliberately bypass WooCommerce stock.** Inventory is the `_roova_units` field, because Woo
 stock decrements permanently on order — wrong for date-based inventory. `managing_stock()` returns
 false and the room metabox forces `set_manage_stock( false )`.
+
+**A quad room is always listed last on a hotel page** (asked for directly).
+`roova_sort_hotel_rooms()` in `inc/helpers.php` partitions the list `single-hotel.php` draws:
+everything keeps the order it already had — the client's menu order, then title — and the quads move
+to the bottom, keeping their order relative to each other.
+
+- **It matches a word, not a title.** `roova_room_sorts_last()` tests `/\bquad/iu`, so "Quad room",
+  "Quad Room (4 pax)", "Deluxe Quad Suite" and "Quadruple room" all count and "Squad bunk room" does
+  not. An exact title match would stop working the moment a client renamed the room, which is the one
+  thing they are certain to do. The word list is `roova_rooms_last_keywords`.
+- **A partition, not a sort.** A `usort()` comparator would have to invent an ordering for every
+  other pair of rooms too; this touches only the rooms that move.
+- **The keys are room IDs and have to stay that way** — `single-hotel.php` reads
+  `$room_id => $room`, the card's anchor is `#room-{id}` (where "Order again" lands) and the
+  add-to-cart value is that ID. So the tail is appended one key at a time: `array_merge()`
+  renumbers integer keys and would have drawn every card against the wrong room.
+- **It lives in `inc/helpers.php`, not `Roova_Availability`.** That class decides what is bookable
+  and says nothing about the order it is read in. `roova_hotel_rooms_order` filters the result.
+  `tests/test-availability.php` covers both functions.
 
 ### Availability
 
@@ -327,7 +356,9 @@ hotels unless destination or hotel name submitted by user"). `template-search.ph
 criteria as usual, but `destination` and `hotel_id` **only from `$_GET['roova_dest']` /
 `$_GET['roova_hotel']`**, never from the session. Otherwise a search from last week would narrow the
 list when the guest next opens the page from the menu. What counts as submitted is anything in the
-URL: the search bar, a destination tile (`roova_destination_url()`), a shared link. Two consequences:
+URL: the search bar, a destination page's "See all availability"
+(`roova_destination_search_url()` — since 1.12.0 the mosaic tile itself opens the destination page
+instead, see *Destination page*), a shared link. Two consequences:
 
 - **The sort form must re-send the page's criteria, not the session's.** `roova_search_sort_form()`
   takes them as its second argument and hands them to `roova_criteria_fields()`, so re-sorting a
@@ -400,9 +431,16 @@ that shows the client's own order has to sort for itself.
 
 Landmarks (`roova_landmark_taxonomy()`, added at 1.11.9) are the places a hotel is near, kept as terms
 so a landmark is described once and not retyped on every hotel that is beside it. A term carries its
-own name and description (WordPress's own fields) plus three of the theme's, written on the term
+own name and description (WordPress's own fields) plus five of the theme's, written on the term
 screen in `inc/admin/amenity-icons.php` and read back through `roova_landmark_details()`:
 
+- **Destination** (`roova_destination`) — which town it is in, a dropdown of the site's own
+  `pa_destination` terms. The landmark stores the destination term's **ID**, the rule the category
+  follows, and `roova_landmark_destination()` returns null for one since deleted rather than leaving
+  a landmark pointing at a town nobody can see. The picker is
+  `roova_landmark_destination_terms()`, **not `roova_get_destinations()`** — that one is the front
+  end's list and hides a destination with no hotels, and a landmark is often the first thing written
+  about a town. It has a column on the landmark list table too.
 - **Category** (`roova_category`) — what kind of place it is. **Its own attribute**,
   `pa_landmark-category` (`roova_landmark_category_taxonomy()`), not a list in code: the client adds
   "Night market" under Products → Attributes → Landmark category without a developer, the rule the
@@ -423,12 +461,26 @@ screen in `inc/admin/amenity-icons.php` and read back through `roova_landmark_de
 - **Location** — a pasted Google Maps share link (`roova_map_link`), gated through the same
   `roova_maps_link()` the hotel's own pasted link goes through, so only `google.*` / `goo.gl` URLs
   survive. `roova_landmark_map_url()` is the one door: that link, and otherwise the landmark's **name
-  as a Maps search** — never coordinates, the rule *Where "open in Google Maps" goes* sets out. The
-  term screen has no map picker; this was asked for as a link field.
+  as a Maps search** — never coordinates, the rule *Where "open in Google Maps" goes* sets out. This
+  was asked for as a link field, and it stays one.
+- **Pin** — `roova_lat` / `roova_lng`, the same two meta keys a destination term uses, so a pin is a
+  pin whatever carries it. Added at 1.12.0 for the destination page's map, where they are the
+  marker's position; the *link* above is still where "View on map" goes. `roova_landmark_details()`
+  returns them **both or neither** — a landmark carrying one coordinate is one nobody can place, and
+  it is left off the map rather than dropped on the equator, the rule `roova_map_places()` already
+  follows for a town. The save handler clears a field holding anything but a number, as the
+  destination's own coordinates do.
+  The term screen's map picker writes them: `roova_landmark_map_picker()` calls
+  `roova_admin_map_picker()`, the hotel's own picker generalised at 1.12.0 — `admin-map.js` now
+  reads the field ids off the element (`data-field-lat` and friends) instead of hardcoding
+  `_roova_address` and the rest, and a role named **empty** means "this screen has no such field",
+  which is how the landmark screen keeps no address, zoom or place ID. The shared renderer lives in
+  `inc/admin/metabox-hotel-details.php` beside its first caller, where `.roova-mappick` is
+  documented.
 
-**Nothing on the front end reads these terms yet** (asked for directly: the attribute first). A hotel's
-landmarks still come from the two Popular / Nearby textareas on the Hotel Details tab — see
-`roova_parse_landmarks()` — so the two lists live side by side until the hotel side is moved over.
+**The destination page is what reads these terms** — see *Destination page*. A hotel's own landmarks
+are still the two Popular / Nearby textareas on the Hotel Details tab (`roova_parse_landmarks()`), so
+the two lists live side by side: the terms describe a *town's* landmarks, the textareas a *hotel's*.
 
 Amenities, facilities and badges are also editable from the Hotel Details tab (`roova_attribute_picker()`), as
 type-to-search multi-selects handed to WooCommerce's own select2 via the `wc-enhanced-select` class —
@@ -478,6 +530,15 @@ Hotel Details → Location opens with a Google map (`roova_hotel_map_picker()` i
 Searching a place, dragging the pin or clicking the map writes `_roova_address`, `_roova_lat` and
 `_roova_lng`; zooming writes `_roova_map_zoom`. Asked for directly — "dynamic from Google map, not
 normal static address".
+
+**It is shared with the Landmark term screen since 1.12.0.** `roova_hotel_map_picker()` and
+`roova_landmark_map_picker()` both call `roova_admin_map_picker( $args )`, and `admin-map.js` reads
+which inputs to write off the element (`data-field-address`, `-lat`, `-lng`, `-zoom`, `-place`)
+instead of hardcoding the hotel's ids. An **absent** role attribute means "use the hotel's id", an
+**empty** one means "this screen has no such field" — that distinction is what lets the landmark
+screen keep only a pin. The shared renderer lives in `inc/admin/metabox-hotel-details.php` beside its
+first caller, where `.roova-mappick` is documented, and the screens it is enqueued on are the
+`$map_screens` list in `inc/products/register.php`.
 
 - **The fields are still the stored values**, and still editable. The picker only fills them in, and
   the existing save handler is untouched. An admin can tidy the formatted address Google returns,
@@ -538,6 +599,100 @@ the heart and the "from" price.
   (default 4) sets the size, and 0 turns it off.
 - No `data-roova-reveal`: it sits below a long page, and a script that failed to load would leave
   it at `opacity: 0`.
+
+### Destination page
+
+One town: `inc/destination.php` owns it, `template-destination.php` renders it, and
+`assets/css/destination.css` + `assets/js/destination.js` load only there — with `search.css`
+alongside them, see below. Added at 1.12.0.
+
+**Every destination link on the site lands here.** `roova_destination_url()` — the homepage mosaic
+tile, the coverage map's pins and rows, the popular searches under the hero, the breadcrumb and
+location line on a hotel page — now builds the destination page's URL, carrying the criteria as
+before. The old behaviour is `roova_destination_search_url()`, which is what the page's own
+"See all availability" opens and what `roova_destination_url()` falls back to when there is no
+destination page. Changing the one function moved every link at once, which is the point of there
+being one.
+
+- **A page template on a guaranteed `/destination/` page**, not a term archive: the Destination
+  attribute is registered `has_archives => false`, and turning that on would rewrite the stored
+  attribute, need a permalink flush on every install and hand WooCommerce the base query.
+  `roova_ensure_destination_page()` adopts, untrashes or creates the page on `after_switch_theme`
+  and again once per release behind `roova_destination_version`, the shape the checkout, auth,
+  account and contact pages all take. `roova_is_destination_page()` matches the **template**, the
+  rule `roova_is_search_page()` and `roova_is_contact_page()` follow.
+- **Which town comes from `$_GET['roova_dest']` and nowhere else** (`roova_destination_page_term()`),
+  never the session — the reason `roova_search_page_criteria()` gives: a destination remembered from
+  last week must not decide which town a page opens on today. A slug or the town's name both resolve.
+  No town, or one since deleted, draws `roova_destination_chooser()` — the homepage's own mosaic —
+  rather than an error, because the URL is printed all over the site.
+- **The header is `roova_contact_page_header()`**, the same function the contact page and every hotel
+  page already wear. Not a copy: a fourth navy bar would be a fourth thing to keep in step, and
+  `.roova-cp__bar-inner` is already in `theme.js`'s toggle selector. The **footer is `footer.php`**,
+  unlike the search and contact pages' slim ones — this is a browsing page, and the three menu
+  columns are the way on. `footer.php` opens with `</main>`, so the template must not close it.
+- **The hotels are `roova_search_result_card()`**, the results page's own card, and `search.css`
+  is enqueued here for it. That is a deliberate exception to "one stylesheet per page": a third copy
+  of those rules is a third thing to keep in step, and the whole point of reusing the card is that a
+  hotel reads the same on both pages. `.roova-destination-page` is named on search.css's token block
+  so the card's rules and the card's tokens travel together.
+- **The landmarks are the Landmark terms put in this destination**
+  (`roova_landmark_terms_for_destination()`, a `roova_destination` meta query) — the category,
+  picture, name, description, distance and Maps link the client wrote on each one, each line dropped
+  when its field is empty. Not the hotel's Popular/Nearby textareas, which stay what they were.
+- **The category pills are links (`?roova_lmcat=`), not script**, the rule the search sort and the
+  review list follow. They are built from the landmarks *on the page*, so a town with no cafés is
+  never offered a Cafés pill that leads nowhere; fewer than two categories draws no pills at all,
+  because one pill and "All" say the same thing twice. A slug matching nothing shows everything —
+  an invented value in the address bar should not make the section look empty.
+- **"On the map" carries the whole town** — every hotel in the destination and every landmark in it
+  (asked for directly). It is **not** the filtered list the cards above it show:
+  `template-destination.php` passes `$roova_all_landmarks`, so picking "Cafés" narrows what a guest
+  is reading about and leaves the map alone. (This reverses the first cut, where the map followed the
+  pill; `tests/test-destination.php` asserts both halves so it cannot quietly go back.) The hotels
+  come first with an `R` marker and the landmarks are numbered after them. A place with no
+  coordinates is left out of the pins rather than guessed at — `roova_map_places()`'s rule — so a
+  landmark can be a card up there and no marker down here until someone drops its pin.
+- **Real markers, not the keyless embed** (asked for directly). `destination.js` draws one Google
+  map with a numbered SVG pin per place and the rows drive it. Every row is a real `<a>` to that
+  place in Google Maps first, and the script only steals a row's click *once its marker exists* — so
+  with no Maps key (the script is not even enqueued), with the script blocked, or for a row whose
+  place has no pin, the list still works and still gets out to a map. Inside the map column the pins
+  and the card in the corner are what navigate — see the pin rule below.
+  `google.maps.Marker` stays, for the reason `theme.js` and `admin-map.js` keep it:
+  `AdvancedMarkerElement` needs a Map ID a theme cannot assume.
+- **A pin is the way out; a row is not** (asked for directly). Clicking a marker selects its row and
+  **opens that hotel or landmark in Google Maps** in a new tab — `roova_hotel_map_url()` for a hotel,
+  `roova_landmark_map_url()` for a landmark, the same URL its row already points at. Clicking a row
+  only selects. `window.open( url, '_blank', 'noopener' )` inside the click listener rather than
+  assigning `location`: it is a user gesture so no popup blocker touches it, and the destination page
+  is not thrown away to look at a map. The map around the pins stays draggable and zoomable, the
+  rule the contact page's own map follows.
+  A picture on the card was tried at 1.12.0 and taken out again — the card is the badge, the name
+  and the detail line, and nothing else.
+- **The hero is the destination term's own tile image** (`roova_image_id`) — the picture already
+  chosen for the homepage mosaic, so there are not two per town to keep in step — with the term's
+  **description** as the lede. No image falls back to the term's colour, and neither to navy; no
+  stock photograph is invented for a town nobody has photographed. The scrim is arithmetic rather
+  than a sampled screenshot, and holds for **any** photograph: against pure white the wash composites
+  to `rgb(49,64,72)`, where the cream `<h1>` measures 9.88:1, the `.86` lede 7.79:1, the `.82` hotel
+  count 7.24:1 and the `.72` breadcrumb 6.00:1 — all over AA. Change the wash and redo that sum.
+- **Nothing on the page carries `data-roova-reveal`**, the rule the contact page follows: a script
+  that failed to load must not hide the hotels.
+- Its ruled eyebrow is `.roova-dp__eyebrow`, not `theme.css`'s `.roova-eyebrow--ruled` — that one is
+  for dark bands and paints itself cream, which on this white page is a gold rule in front of
+  nothing. `contact.css` keeps a second one for the same reason.
+
+### Hotel page "Discover" section
+
+`roova_hotel_discover()` (in `inc/destination.php`, called from `single-hotel.php` **just before the
+reviews section**, 1.12.1) prints "Around the hotel / Discover {town}": up to three of the hotel's
+destination's Landmark terms, **shuffled on every load** (`roova_hotel_discover_count` sets the
+number, 0 turns it off), drawn with the destination page's own `roova_destination_landmark_card()`,
+then an "Explore more in {town}" button to `roova_destination_url()`. The destination is the hotel's
+first; none, or a town with no landmarks, draws nothing. `destination.css` is enqueued on hotel pages
+for it (`roova_enqueue_hotel_discover_assets()`, without search.css or the map script); its tokens
+and the tokens are scoped to `.roova-discover`.
 
 ### Contact us
 
@@ -622,7 +777,12 @@ installs it, still reaches the editor content in the middle of the page.
   visitor came for. The homepage can afford to lose an animation; this page cannot afford to lose its
   content.
 - **"Copy address" is rendered `hidden` and unhidden by `contact.js`**, because copying cannot be
-  done without a script and a dead button is worse than none. It tries
+  done without a script and a dead button is worse than none. That needs `.roova-btn[hidden]` in
+  `theme.css`: an author `display` beats the UA stylesheet's `[hidden] { display: none }` whatever
+  the specificity, so `.roova-btn`'s `inline-flex` drew the button anyway and every script-blocked
+  visitor got exactly the dead button this avoids. Fixed at 1.12.0 — anything here given a
+  `display` has to say what `hidden` means for it, as `.roova-panel`, `.roova-modal` and the account
+  panels already do. It tries
   `navigator.clipboard.writeText()` and falls back to a selected textarea plus `document.execCommand`
   — and the fallback has to be chained onto the promise's **rejection**, not just the API's absence:
   `writeText` exists and refuses in an unfocused document, which left the button doing nothing at
@@ -670,6 +830,12 @@ would otherwise claim it first. See *Order received*.
 `template-contact.php` is the eighth, a page template too, and the only one of them that renders the
 page's **own editor content** (in `.roova-prose`) between the sections it draws — a contact page is
 the one a client is most likely to want to add a paragraph to. See *Contact us*.
+
+`template-destination.php` is the ninth, and the only half-exception: it prints its own `<head>` and
+its own navy header (the contact page's, through `roova_contact_page_header()`), then hands the
+bottom of the page to `get_footer()` — this is a browsing page, and `footer.php`'s three menu columns
+are the way on to the rest of the site. Because `footer.php` opens with `</main>`, the template must
+not close it. It renders the page's editor content too, under its sections. See *Destination page*.
 
 `header.php` and `footer.php` are shared by every other page: one header and a cream footer of three
 menu columns — `footer`, `footer-2`, `footer-3` — whose headings are Customizer settings. Both print the
@@ -1439,6 +1605,9 @@ and `assets/js/order.js` on the single-order page with `assets/css/order.css` �
 thing, print the voucher, and the page is otherwise all links, so a blocked script costs one button.
 `assets/js/contact.js` is the same shape on the contact page (`assets/css/contact.css`): one button,
 copying the address, and it is printed `hidden` and unhidden by the script — see *Contact us*.
+`assets/js/destination.js` draws the destination page's map and nothing else; it is enqueued only
+where there is a Maps key to draw one with, takes `roova-theme` as a dependency for `roovaData`
+alone, and only takes a row's click once that row's marker exists — see *Destination page*.
 The saved-stays heart is the exception to that split: it lives in `theme.js`, because the same button
 is on hotel cards site-wide, and account.js only listens for the `roova:like` event it fires.
 Dates are handled as `Y-m-d` strings and only converted to `Date` at local midnight so a stay never
@@ -1470,9 +1639,14 @@ Prefer a token over a literal; the handful of literals left are the multi-stop s
 
 Each page that prints its own document also carries its own stylesheet with its own token header (the navy header bar is the exception: it lives in `theme.css`, because hotel pages wear it too) —
 `checkout.css`, `auth.css`, `account.css`, `order.css`, `received.css`, `search.css`,
-`contact.css`. The repetition is the convention here, not an
+`contact.css`, `destination.css`. The repetition is the convention here, not an
 oversight: the field shell in `account.css` is a deliberate second copy of `auth.css`'s, because the
 two are never loaded together and each page has to stand up alone.
+
+`destination.css` is the one page that loads a *second* page's stylesheet as well, and that is the
+exception the convention allows for: the destination page draws its hotels with the results page's
+own `roova_search_result_card()`, so `search.css` comes with the card rather than a third copy of
+its rules being kept in step by hand. See *Destination page*.
 
 ## Conventions
 
@@ -1489,7 +1663,8 @@ two are never loaded together and each page has to stand up alone.
 - **Releases:** `ROOVA_VERSION` in `functions.php` and `Version:` in `style.css` must match. Bumping it
   also re-runs the once-per-release setup on the next `admin_init` (`roova_setup_version` for the
   checkout page and tax rates, `roova_auth_version` for the two account pages,
-  `roova_home_version` for the front page, `roova_contact_version` for the contact page).
+  `roova_home_version` for the front page, `roova_contact_version` for the contact page,
+  `roova_destination_version` for the destination page).
   **Bump it for any CSS or JS change that ships to a live site.** Every asset is enqueued with
   `?ver=ROOVA_VERSION`, so an unchanged version means an unchanged URL: browsers, host caches and
   caching plugins keep serving the old file while the new PHP prints markup it does not style. The

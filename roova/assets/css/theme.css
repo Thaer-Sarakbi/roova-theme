@@ -195,6 +195,19 @@ p {
 	transition: background .35s ease, border-color .35s ease, color .35s ease, letter-spacing .35s ease;
 }
 
+/*
+ * The `display` above beats the UA stylesheet's `[hidden] { display: none }`
+ * whatever the specificity, so a button printed `hidden` for a script to reveal
+ * was drawn anyway. That is the contact page's "Copy address": printed hidden
+ * precisely so a blocked script leaves no dead button, and visible on every
+ * such page until this rule. Anything given a `display` has to say what
+ * `hidden` means for it — `.roova-panel`, `.roova-modal` and the account
+ * panels already do.
+ */
+.roova-btn[hidden] {
+	display: none;
+}
+
 .roova-btn:hover {
 	background: var(--roova-gold);
 	border-color: var(--roova-gold);
