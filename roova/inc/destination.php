@@ -104,9 +104,137 @@ function roova_maybe_ensure_destination_page() {
 	}
 
 	roova_ensure_destination_page();
+	roova_destination_reset_rewrites();
 	update_option( 'roova_destination_version', ROOVA_VERSION );
 }
 add_action( 'admin_init', 'roova_maybe_ensure_destination_page' );
+
+/* -------------------------------------------------------------------------
+ * One URL per town: /destination/ampang/
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Should destinations get a path of their own rather than ?roova_dest=?
+ *
+ * Only on a site with pretty permalinks — with plain ones there is no path for
+ * a rewrite rule to match, and the query string is the only URL there is.
+ *
+ * @return bool
+ */
+function roova_destination_pretty_urls() {
+	$enabled = '' !== (string) get_option( 'permalink_structure' );
+
+	/**
+	 * Filter whether destination pages use /destination/{town}/ URLs.
+	 *
+	 * @param bool $enabled True on a site with pretty permalinks.
+	 */
+	return (bool) apply_filters( 'roova_destination_pretty_urls', $enabled );
+}
+
+/**
+ * A town's own URL under the destination page: page URL + slug + "/".
+ *
+ * Pure, so the tests can hold it to one shape.
+ *
+ * @param string $page_url The destination page's permalink.
+ * @param string $slug     Destination term slug.
+ * @return string
+ */
+function roova_destination_path_url( $page_url, $slug ) {
+	$slug = trim( (string) $slug, '/' );
+	if ( '' === $slug ) {
+		return (string) $page_url;
+	}
+
+	$parts = explode( '?', (string) $page_url, 2 );
+	$url   = rtrim( $parts[0], '/' ) . '/' . rawurlencode( $slug ) . '/';
+
+	return isset( $parts[1] ) ? $url . '?' . $parts[1] : $url;
+}
+
+/**
+ * The one URL a town is known by — what search engines are told is canonical.
+ *
+ * No dates, no party, no category pill: those are views of this page, not
+ * other pages.
+ *
+ * @param WP_Term|string $term Destination term, or a slug.
+ * @return string '' when there is no destination page.
+ */
+function roova_destination_canonical_url( $term ) {
+	$slug = is_object( $term ) ? $term->slug : (string) $term;
+	$page = roova_destination_page_url();
+
+	if ( ! $page ) {
+		return '';
+	}
+
+	return roova_destination_pretty_urls()
+		? roova_destination_path_url( $page, $slug )
+		: add_query_arg( 'roova_dest', $slug, $page );
+}
+
+/**
+ * Teach WordPress the /destination/{town}/ path.
+ *
+ * `pagename` rather than `page_id`, which is how WordPress routes its own pages
+ * — a page_id request is one redirect_canonical() would happily "correct" back
+ * to the bare page, throwing the town away.
+ */
+function roova_destination_rewrite_rule() {
+	$page_id = roova_destination_page_id();
+	if ( ! $page_id || ! roova_destination_pretty_urls() ) {
+		return;
+	}
+
+	$path = get_page_uri( $page_id );
+	if ( ! $path ) {
+		return;
+	}
+
+	add_rewrite_rule(
+		'^' . preg_quote( $path, '#' ) . '/([^/]+)/?$',
+		'index.php?pagename=' . $path . '&roova_town=$matches[1]',
+		'top'
+	);
+}
+add_action( 'init', 'roova_destination_rewrite_rule' );
+
+/**
+ * @param string[] $vars Public query vars.
+ * @return string[]
+ */
+function roova_destination_query_vars( $vars ) {
+	$vars[] = 'roova_town';
+	return $vars;
+}
+add_filter( 'query_vars', 'roova_destination_query_vars' );
+
+/**
+ * Have WordPress rebuild its rewrite rules on the next request.
+ *
+ * Deleting the stored rules rather than flushing them here: when this runs
+ * straight after the page was created, the rule above was not registered on
+ * this request (the page did not exist at `init`), so a flush now would bake
+ * in a rule set without it.
+ */
+function roova_destination_reset_rewrites() {
+	delete_option( 'rewrite_rules' );
+}
+add_action( 'after_switch_theme', 'roova_destination_reset_rewrites', 20 );
+
+/**
+ * A renamed or moved destination page moves its towns with it.
+ *
+ * @param int $post_id Saved page.
+ */
+function roova_destination_page_saved( $post_id ) {
+	if ( (int) $post_id === (int) get_option( 'roova_destination_page_id' ) ) {
+		roova_destination_reset_rewrites();
+	}
+}
+add_action( 'save_post_page', 'roova_destination_page_saved' );
 
 /**
  * The destination page, when it is actually published.
@@ -176,8 +304,17 @@ function roova_destination_page_term() {
 		return null;
 	}
 
+	/*
+	 * The query string first, so every link printed before 1.13.0 still
+	 * lands; then the town in the path (/destination/ampang/), which is the
+	 * URL the site prints now. Both are the address bar — neither is the
+	 * session.
+	 */
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only, shareable GET.
 	$requested = isset( $_GET['roova_dest'] ) ? sanitize_text_field( wp_unslash( $_GET['roova_dest'] ) ) : '';
+	if ( '' === trim( $requested ) && function_exists( 'get_query_var' ) ) {
+		$requested = sanitize_text_field( rawurldecode( (string) get_query_var( 'roova_town' ) ) );
+	}
 	$requested = trim( $requested );
 
 	if ( '' === $requested ) {

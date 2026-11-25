@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOVA_VERSION', '1.12.1' );
+define( 'ROOVA_VERSION', '1.13.2' );
 define( 'ROOVA_DIR', trailingslashit( get_template_directory() ) );
 define( 'ROOVA_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -65,6 +65,7 @@ if ( roova_has_woocommerce() ) {
 	// and its landmarks through inc/attributes.php, both at call time — it
 	// loads after the search so the file order reads the way the page does.
 	roova_require( 'inc/destination.php' );
+	roova_require( 'inc/seo.php' );
 
 	roova_require( 'inc/ajax.php' );
 	roova_require( 'inc/woocommerce.php' );

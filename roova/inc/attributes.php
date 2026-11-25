@@ -327,6 +327,18 @@ function roova_destination_url( $term ) {
 		return roova_destination_search_url( $term );
 	}
 
+	/*
+	 * /destination/ampang/ — the town in the path, so each one is a page of
+	 * its own to a search engine. The stay still rides along as query
+	 * arguments, with the destination blanked so it is not said twice.
+	 */
+	if ( function_exists( 'roova_destination_pretty_urls' ) && roova_destination_pretty_urls() ) {
+		return roova_criteria_url(
+			roova_destination_path_url( $page, $slug ),
+			array_merge( roova_get_criteria(), array( 'destination' => '' ) )
+		);
+	}
+
 	return roova_criteria_url(
 		$page,
 		array_merge( roova_get_criteria(), array( 'destination' => $slug ) )

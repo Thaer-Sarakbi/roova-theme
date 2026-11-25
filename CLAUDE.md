@@ -37,6 +37,7 @@ php tests/test-search.php                 # results page: the featured landmark 
 php tests/test-contact.php                # contact channels, address, hours, map query, socials (69 assertions)
 php tests/test-stay-status.php            # upcoming / completed / cancelled / payment due for a booking (12 assertions)
 php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
+php tests/test-seo.php                    # town URLs, titles, descriptions, sitemap XML, the Hotel schema node (62 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -44,7 +45,7 @@ bin/testenv.sh                            # build a throwaway WP+WooCommerce sit
 ```
 
 `test-availability.php`, `test-cashback.php`, `test-vip.php`, `test-received.php`, `test-search.php`,
-`test-contact.php`, `test-stay-status.php` and `test-destination.php` are single flat scripts with a
+`test-contact.php`, `test-stay-status.php`, `test-destination.php` and `test-seo.php` are single flat scripts with a
 `check( $label, $actual, $expected )` helper — there is no test runner and no per-test filtering. Add
 assertions by calling `check()`; they exit non-zero on any failure. Each stubs the handful of
 WordPress functions the pure logic touches, so they run anywhere PHP does. `test-cashback.php` stubs
@@ -77,7 +78,7 @@ filtered list the cards show. See *Destination page*.
 
 ## Verifying real behaviour
 
-Lint and the eight test scripts cover syntax, include-time fatals, the pure booking maths, which
+Lint and the nine test scripts cover syntax, include-time fatals, the pure booking maths, which
 state a booking is in, the cashback rules, what a VIP tier takes off a cart, who may see a confirmation, how the results
 page picks a landmark and orders its list, and what the contact page makes of the fields a client
 filled in. Anything
@@ -93,6 +94,13 @@ returns real files first. It junctions the theme rather than copying it, so edit
 **check before trusting that**: the junction does not survive every way the site gets rebuilt, and a
 `.testenv/site/wp-content/themes/roova` that is a real directory silently serves a stale copy. If a
 change seems to have no effect, `cp -r roova/. .testenv/site/wp-content/themes/roova/` first.
+
+**The live site is `https://roovainn.com`** (Hostinger, LiteSpeed Cache, Yoast SEO). Its REST API is
+reachable with a WordPress *Application Password* kept in the repo-root `.env`
+(`ROOVA_WP_USER`, `ROOVA_WP_APP_PASS`) — git-ignored, never commit it, never print it. Read the two
+values out of the file inside the command (`curl -u "$U:$P"`) rather than writing the login into a
+command, and ask before any write: that site takes real bookings. `/wp/v2/users` is blocked (403)
+for anonymous requests, deliberately.
 
 Environment gotchas that cost real time once:
 
@@ -130,7 +138,8 @@ booking line and the cashback rules. `inc/review-us.php` comes after them; it as
 
 `inc/destination.php` loads straight after `inc/search.php`: it lists a town's hotels through
 `roova_search_hotels()` and reads its landmarks out of `inc/attributes.php`, both at call time, so
-the order is for the reader rather than the parser.
+the order is for the reader rather than the parser. `inc/seo.php` follows it, because it reads the
+destination page's URL helpers (see *Search engines*).
 
 `inc/auth.php` is in the unconditional group on purpose: `header.php` calls `roova_account_control()`
 on every page, and signing in has to keep working on a site whose WooCommerce is switched off. Its
@@ -152,7 +161,9 @@ Hotels and rooms are WooCommerce product types, not custom post types:
 
 Class names follow WooCommerce's `WC_Product_{Type}` convention so the data store resolves without
 registration. Rooms are hidden from the shop catalogue and site search (`pre_get_posts`) and redirect
-to their hotel page, because a room can't be booked without hotel context.
+to their hotel page, because a room can't be booked without hotel context. The redirect is a **301**
+(since 1.13.0, a 302 before). The live site's Yoast sitemap was listing about 89 room URLs, every one
+of them a redirect, and `inc/seo.php` now keeps them out of the sitemap too.
 
 **Rooms deliberately bypass WooCommerce stock.** Inventory is the `_roova_units` field, because Woo
 stock decrements permanently on order — wrong for date-based inventory. `managing_stock()` returns
@@ -621,8 +632,21 @@ being one.
   and again once per release behind `roova_destination_version`, the shape the checkout, auth,
   account and contact pages all take. `roova_is_destination_page()` matches the **template**, the
   rule `roova_is_search_page()` and `roova_is_contact_page()` follow.
-- **Which town comes from `$_GET['roova_dest']` and nowhere else** (`roova_destination_page_term()`),
-  never the session — the reason `roova_search_page_criteria()` gives: a destination remembered from
+- **Each town has a path of its own, `/destination/ampang/`** (1.13.0), so a search engine sees
+  twenty pages rather than one page read twenty ways. `roova_destination_rewrite_rule()` maps
+  `{page-uri}/{slug}/` to `pagename={page-uri}&roova_town={slug}`. It uses **`pagename`, not
+  `page_id`**: `redirect_canonical()` "corrects" a page_id request back to the bare page and throws
+  the town away. `roova_destination_url()` now prints the path, with the stay still riding along as
+  query arguments and the destination blanked so it is not said twice.
+  `roova_destination_canonical_url()` is the bare path, with no dates, party or pill.
+  `roova_destination_pretty_urls()` is false with plain permalinks, and every URL then goes back to
+  `?roova_dest=`. Rewrites are reset by **deleting** `rewrite_rules`, not by flushing: the reset runs
+  once per release behind `roova_destination_version`, on `after_switch_theme`, and when the
+  destination page is saved. When the page was created in the same request, `init` had no page to
+  write a rule for, so a flush there would bake in a rule set without it.
+- **Which town comes from the URL and nowhere else** (`roova_destination_page_term()`):
+  `$_GET['roova_dest']` first, so every link printed before 1.13.0 still lands, then the
+  `roova_town` path query var. Never the session — the reason `roova_search_page_criteria()` gives: a destination remembered from
   last week must not decide which town a page opens on today. A slug or the town's name both resolve.
   No town, or one since deleted, draws `roova_destination_chooser()` — the homepage's own mosaic —
   rather than an error, because the URL is printed all over the site.
@@ -693,6 +717,65 @@ then an "Explore more in {town}" button to `roova_destination_url()`. The destin
 first; none, or a town with no landmarks, draws nothing. `destination.css` is enqueued on hotel pages
 for it (`roova_enqueue_hotel_discover_assets()`, without search.css or the map script); its tokens
 and the tokens are scoped to `.roova-discover`.
+
+### Search engines
+
+`inc/seo.php` (1.13.0). Yoast, or whichever SEO plugin is installed, still owns titles, descriptions,
+social cards and the sitemap. This file fills only the four holes a plugin cannot see into, because
+they come from how the theme is built. It came out of an audit of the live site, which runs Yoast.
+
+- **A page per town.** To Yoast, all twenty towns were one page, "Destination", with one canonical
+  URL. `roova_seo_destination_meta()` gives each town:
+  - a title, through **`wpseo_replacements`** (`%%title%%` becomes "Hotels in Ampang"), so the
+    client's own title template, separator and site name stay intact;
+  - a description, canonical URL and og:url, through `wpseo_metadesc`, `wpseo_canonical` and their
+    og/twitter twins;
+  - its tile photo, through `wpseo_add_opengraph_images`.
+
+  The description is the term's own when it is at least 50 characters, and otherwise a sentence
+  built from the hotel count. Nothing claims prices or ratings. Without an SEO plugin,
+  `document_title_parts`, `get_canonical_url` and a `wp_head` meta description do the same job.
+  The category pills and dates all canonicalise to the bare town path.
+- **Sitemap: towns in, rooms out.** In Yoast, the room IDs go through
+  `wpseo_exclude_from_sitemap_by_post_ids` and the town URLs are appended to the *page* sitemap
+  through `wpseo_sitemap_page_content`. In core sitemaps, `wp_sitemaps_posts_query_args` adds a
+  `product_type NOT IN room` clause, and `Roova_Sitemaps_Destinations`
+  (`inc/class-roova-sitemaps-destinations.php`) is registered on `wp_sitemaps_init`, the one
+  moment `WP_Sitemaps_Provider` is certain to exist. Yoast caches its sitemaps, so
+  `WPSEO_Sitemaps_Cache::clear()` runs once per release behind `roova_seo_version`.
+- **Utility pages: noindex, follow, and out of both sitemaps** (1.13.2). The live sitemap was listing
+  cart, checkout, my-account, sign-in, sign-up, shop, two MailPoet pages and the
+  product_cat/tag/brand archives. Rather than touching Yoast's own settings, which the REST API cannot
+  reach and a client can undo, `roova_seo_is_hidden_request()` drives `wpseo_robots` and `wp_robots`.
+  The IDs come from `roova_seo_utility_page_ids()`, which reads WooCommerce's page IDs and
+  `roova_auth_page_id()`. They go through `wpseo_exclude_from_sitemap_by_post_ids` and core
+  `post__not_in`. Whole types go through `wpseo_sitemap_exclude_post_type` /
+  `wpseo_sitemap_exclude_taxonomy` and `wp_sitemaps_post_types` / `wp_sitemaps_taxonomies`.
+  **The shop counts as a utility page**, because it is the "Find a room" list again, titled "Shop".
+  Yoast also prints it as the product sitemap's archive link, which
+  `wpseo_sitemap_post_type_archive_link` drops. The lists are filterable: `roova_seo_utility_page_ids`,
+  `roova_seo_hidden_taxonomies`, `roova_seo_hidden_post_types`.
+- **A hotel says it is a hotel.** `roova_hotel_schema_data()` is pure: it takes plain data and
+  returns a schema.org `Hotel` node. `roova_hotel_schema()` gathers that data from the product, and
+  it is printed as **its own `<script type="application/ld+json">`** on `wp_head` rather than as a
+  Yoast graph piece, so it works with any plugin or none. It links to Yoast's WebPage through
+  `mainEntityOfPage`. **A field with nothing behind it is left out, never sent blank.**
+  `aggregateRating` comes **only from real reviews on this site** (`roova_hotel_review_summary()`),
+  never from the stand-in score on the Hotel Details tab: Google penalises ratings that are not
+  backed by reviews on the page. The price range is the cheapest to the dearest room
+  (`roova_seo_price_range()`). Check-in and check-out go through `roova_seo_time()`, because the live site stores "02:00 PM" and a fresh install "15:00"; both become 24-hour time, and anything else is dropped. Filters: `roova_hotel_schema`, `roova_print_hotel_schema`.
+
+Verified on the test site, both bare and with Yoast installed:
+- town titles, descriptions, canonicals and og tags, including for old `?roova_dest=` links and
+  `?roova_lmcat=` pills;
+- both sitemaps carrying the towns and no rooms;
+- a room's 301;
+- the Hotel node.
+
+A Git Bash gotcha cost time here: `wp option update permalink_structure '/%postname%/'` from Git
+Bash stores a Windows path, because MSYS rewrites the argument. Set it with
+`wp eval 'update_option("permalink_structure", "/%postname%/");'` instead. `MSYS_NO_PATHCONV=1`
+breaks the script's own paths.
 
 ### Contact us
 
@@ -1664,7 +1747,8 @@ its rules being kept in step by hand. See *Destination page*.
   also re-runs the once-per-release setup on the next `admin_init` (`roova_setup_version` for the
   checkout page and tax rates, `roova_auth_version` for the two account pages,
   `roova_home_version` for the front page, `roova_contact_version` for the contact page,
-  `roova_destination_version` for the destination page).
+  `roova_destination_version` for the destination page and its rewrite rules, `roova_seo_version`
+  for Yoast's sitemap cache).
   **Bump it for any CSS or JS change that ships to a live site.** Every asset is enqueued with
   `?ver=ROOVA_VERSION`, so an unchanged version means an unchanged URL: browsers, host caches and
   caching plugins keep serving the old file while the new PHP prints markup it does not style. The

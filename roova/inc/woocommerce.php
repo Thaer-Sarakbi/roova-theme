@@ -57,7 +57,12 @@ function roova_redirect_room_to_hotel() {
 		return;
 	}
 
-	wp_safe_redirect( get_permalink( $hotel_id ) . '#room-' . $product->get_id(), 302 );
+	/*
+	 * 301: a room's own URL is never a page, so search engines should forget
+	 * it and credit the hotel. The rooms are kept out of the sitemap as well
+	 * (inc/seo.php), so nothing keeps sending them back here.
+	 */
+	wp_safe_redirect( get_permalink( $hotel_id ) . '#room-' . $product->get_id(), 301 );
 	exit;
 }
 add_action( 'template_redirect', 'roova_redirect_room_to_hotel' );

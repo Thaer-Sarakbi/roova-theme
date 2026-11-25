@@ -1,1 +1,4 @@
 .testenv/
+
+# Local secrets (WordPress API credentials)
+.env

@@ -102,6 +102,15 @@ A destination with no hotels shows the sections it can fill and leaves the rest 
 with no landmarks simply has no landmarks section. Opening `/destination/` with no town chosen shows
 the whole mosaic instead, so the link is never a dead end.
 
+**Each town has its own address**, such as `/destination/ampang/`, so Google treats it as a page of
+its own. The page title is **"Hotels in Ampang"**, and it is listed in your sitemap. The text Google
+shows under that title is the destination's **Description**, so write two or three sentences there
+about the town. Until you do, a plain sentence is used instead, saying how many hotels are in the
+town. Older links such as `/destination/?roova_dest=ampang` still work, and they tell Google the
+clean address is the real one.
+
+If you change the Destination page's slug, save it once and every town follows it to the new address.
+
 ## 4. Add your amenities
 
 **Products → Attributes → Amenity → Configure terms.**
@@ -877,7 +886,41 @@ Four things worth knowing:
 The phone number, email address and office address are **shared with the footer**, so you only type
 them once and the two can never disagree.
 
-## 21. Developer notes
+## 21. Search engines (SEO)
+
+Your SEO plugin (for example Yoast) still controls the titles, descriptions and social cards of
+ordinary pages. The theme adds four things it cannot work out by itself:
+
+* **One page per town.** Each destination gets its own address, title, description, social image
+  and sitemap entry. See *The destination page*.
+* **Rooms are kept out of the sitemap.** A room has no page of its own (opening one takes the
+  visitor to its hotel), so it is not listed. The redirect is a permanent (301) one, so Google drops
+  the old room addresses and credits the hotel instead.
+* **Booking steps are kept out of search.** These pages are marked "noindex, follow" and left out of
+  the sitemap:
+  * Cart, Checkout, My account, Sign in and Sign up;
+  * the Shop page, which is the same hotel list as *Find a room*;
+  * the product category, tag and brand archives;
+  * MailPoet's subscription pages.
+
+  Search engines still follow their links, so nothing behind them is lost. The theme decides this,
+  so you do not need to change anything in Yoast's settings.
+* **Hotel pages tell Google they are hotels.** Each hotel page carries schema.org *Hotel* data built
+  from what you have already entered:
+  * from Hotel Details: the address, map pin, reception phone, check-in and check-out times and the
+    star rating;
+  * the photos;
+  * the price range of the hotel's rooms;
+  * the amenities and facilities;
+  * the guest score, but only when real reviews on this site stand behind it.
+
+  A field you leave empty is left out rather than sent blank. You can check a hotel with Google's
+  [Rich Results Test](https://search.google.com/test/rich-results).
+
+After updating the theme, open the dashboard once. That clears Yoast's cached sitemap, so the towns
+appear and the rooms disappear straight away.
+
+## 22. Developer notes
 
 * Bookings live in `{prefix}roova_bookings`; `Roova_Availability` is the only thing that reads it for
   availability decisions.
