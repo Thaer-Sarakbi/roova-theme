@@ -1,0 +1,544 @@
+/**
+ * The About us page.
+ *
+ * Loaded only there (see roova_enqueue_about_assets), on top of theme.css,
+ * which carries the navy header bar and the footer. Its own token header, the
+ * convention every page with its own stylesheet follows; each token is one of
+ * the handoff's colours.
+ */
+
+.roova-about-page {
+	--roova-ap-line: rgba(13, 58, 82, .12);
+	--roova-ap-divider: rgba(13, 58, 82, .1);
+	--roova-ap-on-navy: rgba(251, 248, 243, .78);
+	--roova-ap-on-navy-faint: rgba(251, 248, 243, .62);
+}
+
+@keyframes roova-ap-rise {
+	from { opacity: 0; transform: translateY(16px); }
+	to { opacity: 1; transform: none; }
+}
+
+.roova-ap__inner {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 80px 40px 0;
+}
+
+.roova-ap__inner--last {
+	padding-top: 88px;
+	padding-bottom: 96px;
+}
+
+/* -------------------------------------------------------------- Eyebrows */
+
+/*
+ * Not theme.css's .roova-eyebrow--ruled, which paints itself cream for dark
+ * bands — on white that is a gold rule in front of nothing.
+ */
+.roova-ap__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	font-size: 10.5px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--roova-faint);
+}
+
+.roova-ap__eyebrow::before {
+	content: '';
+	width: 24px;
+	height: 1px;
+	background: var(--roova-gold);
+	flex: none;
+}
+
+.roova-ap__eyebrow--dark {
+	color: var(--roova-ap-on-navy-faint);
+}
+
+.roova-ap__eyebrow--dark::before {
+	background: var(--roova-gold-light);
+}
+
+.roova-ap__h2 {
+	margin: 14px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 34px;
+	line-height: 1.12;
+	letter-spacing: -.02em;
+	color: var(--roova-deep);
+	text-wrap: balance;
+}
+
+.roova-ap__body {
+	margin: 18px 0 0;
+	font-size: 15.5px;
+	line-height: 1.75;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+.roova-ap__body + .roova-ap__body {
+	margin-top: 14px;
+}
+
+/* ------------------------------------------------------------------ Hero */
+
+.roova-ap__hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+	align-items: stretch;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-ap__hero-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 22px;
+	/* Lines the copy up with the 1120px column the sections below sit in. */
+	padding: 72px 48px 72px max(40px, calc(50vw - 520px));
+	animation: roova-ap-rise .7s var(--roova-ease) both;
+}
+
+.roova-ap__hero-copy .roova-ap__eyebrow::before {
+	width: 28px;
+}
+
+.roova-ap__hero h1 {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 48px;
+	line-height: 1.04;
+	letter-spacing: -.025em;
+	color: var(--roova-cream);
+	text-wrap: balance;
+}
+
+.roova-ap__lede {
+	margin: 0;
+	max-width: 48ch;
+	font-size: 15.5px;
+	line-height: 1.7;
+	color: var(--roova-ap-on-navy);
+	text-wrap: pretty;
+}
+
+.roova-ap__brand {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 440px;
+	padding: 48px 32px;
+	overflow: hidden;
+	background: var(--roova-cream);
+}
+
+.roova-ap__ring,
+.roova-ap__glow {
+	position: absolute;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+.roova-ap__ring--outer {
+	width: 560px;
+	height: 560px;
+	border: 1px solid rgba(180, 130, 60, .22);
+}
+
+.roova-ap__ring--inner {
+	width: 400px;
+	height: 400px;
+	border: 1px solid rgba(180, 130, 60, .16);
+}
+
+.roova-ap__glow {
+	width: 300px;
+	height: 300px;
+	background: radial-gradient(circle, rgba(76, 180, 160, .16) 0%, rgba(76, 180, 160, 0) 70%);
+}
+
+.roova-ap__lockup {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	animation: roova-ap-rise .9s .15s var(--roova-ease) both;
+}
+
+.roova-ap__mark {
+	display: block;
+	width: 168px;
+	height: 168px;
+	object-fit: contain;
+}
+
+.roova-ap__brand-name {
+	margin-top: 26px;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 44px;
+	line-height: 1;
+	letter-spacing: -.025em;
+	color: var(--roova-deep);
+}
+
+.roova-ap__powered {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 20px;
+	font-size: 10.5px;
+	letter-spacing: .24em;
+	text-transform: uppercase;
+	color: var(--roova-faint);
+	white-space: nowrap;
+}
+
+.roova-ap__powered::before,
+.roova-ap__powered::after {
+	content: '';
+	width: 32px;
+	height: 1px;
+	background: var(--roova-gold);
+}
+
+.roova-ap__group {
+	margin-top: 10px;
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--roova-gold);
+}
+
+.roova-ap__group-suffix {
+	margin-top: 4px;
+	font-size: 11px;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	color: var(--roova-muted);
+}
+
+/* ------------------------------------------------------- Who we are split */
+
+.roova-ap__split {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 64px;
+	align-items: start;
+}
+
+.roova-ap__group-card {
+	padding: 32px 34px;
+	border-radius: 16px;
+	background: var(--roova-cream);
+}
+
+.roova-ap__group-head {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+}
+
+.roova-ap__group-head .roova-ap__eyebrow::before {
+	display: none;
+}
+
+.roova-ap__group-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 10px;
+	background: var(--roova-deep);
+	color: var(--roova-gold-light);
+	flex: none;
+}
+
+.roova-ap__group-card h3 {
+	margin: 18px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 26px;
+	line-height: 1.15;
+	color: var(--roova-deep);
+}
+
+.roova-ap__group-card p {
+	margin: 14px 0 0;
+	font-size: 14.5px;
+	line-height: 1.75;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+/* ------------------------------------------------------ Why book direct */
+
+.roova-ap__why {
+	margin-top: 88px;
+}
+
+.roova-ap__why-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 56px;
+	margin: 30px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--roova-ap-line);
+}
+
+.roova-ap__why-item {
+	display: grid;
+	grid-template-columns: 40px minmax(0, 1fr);
+	gap: 16px;
+	padding: 24px 0;
+	border-bottom: 1px solid var(--roova-ap-divider);
+}
+
+.roova-ap__why-num {
+	font-family: var(--roova-font-display);
+	font-size: 22px;
+	line-height: 1.2;
+	color: var(--roova-gold);
+}
+
+.roova-ap__why-item strong {
+	display: block;
+	font-size: 15.5px;
+	font-weight: 500;
+	color: var(--roova-ink);
+}
+
+.roova-ap__why-item p {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+/* ------------------------------------------------- Promise + vision band */
+
+.roova-ap__band {
+	margin-top: 88px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-ap__band .roova-ap__inner {
+	padding-top: 80px;
+	padding-bottom: 80px;
+}
+
+.roova-ap__split--vision {
+	grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+}
+
+.roova-ap__promise {
+	margin: 16px 0 0;
+	font-size: 15px;
+	line-height: 1.75;
+	color: rgba(251, 248, 243, .8);
+	text-wrap: pretty;
+}
+
+.roova-ap__vision {
+	margin: 16px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 32px;
+	line-height: 1.25;
+	letter-spacing: -.015em;
+	color: var(--roova-cream);
+	text-wrap: pretty;
+}
+
+.roova-ap__vision-text {
+	margin: 22px 0 0;
+	font-size: 15px;
+	line-height: 1.75;
+	color: var(--roova-ap-on-navy);
+	text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------- Services */
+
+.roova-ap__service-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 30px;
+}
+
+.roova-ap__service {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 26px 26px 24px;
+	border: 1px solid var(--roova-ap-line);
+	border-radius: 14px;
+	background: #fff;
+	transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.roova-ap__service:hover {
+	box-shadow: 0 22px 42px -32px rgba(8, 38, 53, .45);
+	border-color: rgba(13, 58, 82, .22);
+}
+
+.roova-ap__service-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 11px;
+	background: var(--roova-cream);
+	color: var(--roova-gold);
+}
+
+.roova-ap__service h3 {
+	margin: 4px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 20px;
+	color: var(--roova-ink);
+}
+
+.roova-ap__service p {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+.roova-ap__content {
+	margin-top: 56px;
+}
+
+/* ------------------------------------------------------------ Closing CTA */
+
+.roova-ap__cta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	flex-wrap: wrap;
+	margin-top: 72px;
+	padding: 34px 36px;
+	border-radius: 16px;
+	background: var(--roova-cream);
+}
+
+.roova-ap__cta h2 {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 26px;
+	line-height: 1.2;
+	color: var(--roova-deep);
+}
+
+.roova-ap__cta p {
+	margin: 6px 0 0;
+	font-size: 14px;
+	color: var(--roova-soft);
+}
+
+.roova-ap__cta-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+/* The handoff's 8px button radius, on this page only. */
+.roova-ap__cta .roova-btn {
+	border-radius: 8px;
+	padding: 14px 22px;
+}
+
+.roova-ap__cta .roova-btn--ghost {
+	background: #fff;
+	border-color: rgba(13, 58, 82, .28);
+}
+
+.roova-ap__cta .roova-btn--ghost:hover {
+	border-color: var(--roova-deep);
+	background: #fff;
+	color: var(--roova-deep);
+	letter-spacing: .01em;
+}
+
+/* ------------------------------------------------------------ Responsive */
+
+@media (max-width: 960px) {
+	.roova-ap__hero,
+	.roova-ap__split,
+	.roova-ap__split--vision,
+	.roova-ap__why-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.roova-ap__split {
+		gap: 28px;
+	}
+
+	.roova-ap__hero-copy {
+		padding: 64px 40px;
+	}
+
+	.roova-ap__brand {
+		min-height: 280px;
+	}
+
+	.roova-ap__service-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.roova-ap__hero h1 {
+		font-size: 38px;
+	}
+
+	.roova-ap__vision {
+		font-size: 26px;
+	}
+}
+
+@media (max-width: 600px) {
+	.roova-ap__service-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.roova-ap__inner,
+	.roova-ap__hero-copy {
+		padding-left: 22px;
+		padding-right: 22px;
+	}
+
+	.roova-ap__brand-name {
+		font-size: 36px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.roova-ap__hero-copy,
+	.roova-ap__lockup {
+		animation: none;
+	}
+
+	.roova-ap__service {
+		transition: none;
+	}
+}

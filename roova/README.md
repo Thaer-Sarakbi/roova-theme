@@ -519,13 +519,13 @@ order shows as **Payment due**.
 
 * Activating the theme creates a **Home** page and sets it as your site's front page under
   **Settings → Reading**. It shows up under **Pages** alongside Checkout, My account, Sign in,
-  Sign up, Find a room, Destination and Contact, so every page the theme relies on is listed in one place — but what a
+  Sign up, Find a room, Destination, Contact and About, so every page the theme relies on is listed in one place — but what a
   visitor sees at your homepage is still drawn entirely by the theme; the Home page's own content
   is never shown. If you already had a static front page configured, the theme leaves it exactly
   as it was.
 * Create a menu and assign it to **Primary**; a good set is Hotels, Destinations, Why book direct.
   It is drawn in the site header on every page, and in the navy bar at the top of the **Find a room**
-  results page, the **Contact us** page, every hotel page and every **destination** page. On a narrow
+  results page, the **Contact us** and **About us** pages, every hotel page and every **destination** page. On a narrow
   screen they all collapse behind the ☰ button. Assign no menu and none of those headers shows one.
 * The **Destination** page is one page that draws whichever town was linked to — you never need a
   page per destination. Leave it where it is; if you delete it, the theme puts it back on the next
@@ -886,7 +886,37 @@ Four things worth knowing:
 The phone number, email address and office address are **shared with the footer**, so you only type
 them once and the two can never disagree.
 
-## 21. Search engines (SEO)
+## 21. The About us page
+
+Updating to 1.14.0 (or activating the theme) creates an **About** page (`/about/`) with the "About
+us" page template. **Add it to a menu yourself** — the footer's Company column is the natural place
+(**Appearance → Menus**). If you delete the page, the theme puts it back on the next release.
+
+Every word on it is set under **Appearance → Customize → Roova theme → About page**, and it ships
+filled in with the Roova Holidays / ARK DE GLORY copy, so it reads as finished before anyone edits it.
+
+| Field | What it does |
+| --- | --- |
+| Headline, Introduction | The navy half of the top band. |
+| Brand name, Group name, Under the group name | The lockup on the cream half: "Roova Holidays — Powered by — ARK DE GLORY — Hotels Group". |
+| Logo beside the brand name | Optional. Leave empty to use the Roova mark that ships with the theme. |
+| "Who we are" heading and text | The left column. A blank line in the text starts a new paragraph. |
+| Group card heading and text | The cream card beside it. |
+| Reasons to book direct | **One per line**, written `Title \| text`. They are numbered 01, 02… for you, so delete or reorder lines freely. |
+| Our promise / Our vision / Under the vision | The navy band. The vision is the large statement. |
+| Services | **One per line**, written `icon \| Title \| text` — e.g. `crown \| RoovaVIP membership \| Joining is free…`. The icon is optional; leave it off (`Title \| text`) or use a name the theme doesn't know and the card gets a plain tick. The field's description lists every icon name. |
+| Closing panel heading and text | The "Ready when you are" panel at the bottom. |
+
+Three things worth knowing:
+
+* **Clear a field to remove it.** An empty heading or paragraph is left off the page, and an empty
+  list removes its whole section.
+* **The "Find a hotel" button** goes to the Find a room page; **"Contact us"** appears only while the
+  Contact page is published.
+* **Anything you write in the WordPress editor** on the About page is drawn above the closing panel
+  — the place for a photo, a longer story or a section built in Elementor.
+
+## 22. Search engines (SEO)
 
 Your SEO plugin (for example Yoast) still controls the titles, descriptions and social cards of
 ordinary pages. The theme adds four things it cannot work out by itself:
@@ -920,7 +950,40 @@ ordinary pages. The theme adds four things it cannot work out by itself:
 After updating the theme, open the dashboard once. That clears Yoast's cached sitemap, so the towns
 appear and the rooms disappear straight away.
 
-## 22. Developer notes
+## 23. Advertising pixels (Facebook, Instagram, TikTok)
+
+A pixel tells the ad platform which visitors looked at a hotel and which of them booked. It lets you
+show ads to people who left without booking, and it shows which ads earned their money. Google is
+already covered by Site Kit. For the others, use each platform's official plugin:
+
+1. **Facebook and Instagram:** in Plugins → Add New, install **Facebook for WooCommerce**. Open
+   Marketing → Facebook and connect your Meta Business account. The plugin creates the pixel for you
+   and also sends bookings straight from the server (the "Conversions API"), so a booking is still
+   counted when the guest's browser blocks trackers.
+2. **TikTok:** install **TikTok for WooCommerce**. Open Marketing → TikTok and connect your TikTok
+   Business account.
+
+The theme sends both plugins four events:
+
+| Event | When it is sent |
+|---|---|
+| Page view | every page |
+| View content | a guest opens a hotel page |
+| Add to cart / start checkout | a guest presses *Book now* |
+| Purchase | the confirmation page after a booking, with its total |
+
+**Product catalogue sync is optional.** Both plugins offer to copy your products into the ad
+platform's catalogue. You do not need it to run ads or to count bookings. If you turn it on, sync
+hotels only: rooms have no page of their own, and an ad that points at a room opens its hotel.
+
+If you use LiteSpeed Cache, purge the cache after connecting a plugin, so every page picks up the
+pixel.
+
+To check it works, install the **Meta Pixel Helper** or **TikTok Pixel Helper** extension in Chrome,
+open a hotel page and look for the *ViewContent* event. You can also use *Test events* in the
+platform's own Events Manager.
+
+## 24. Developer notes
 
 * Bookings live in `{prefix}roova_bookings`; `Roova_Availability` is the only thing that reads it for
   availability decisions.

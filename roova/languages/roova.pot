@@ -22,11 +22,11 @@ msgstr ""
 msgid "Back to the homepage"
 msgstr ""
 
-#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-contact.php:33 template-destination.php:53 template-signin.php:30 template-signup.php:33 view-order.php:45
+#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-about.php:29 template-contact.php:33 template-destination.php:53 template-signin.php:30 template-signup.php:33 view-order.php:45
 msgid "Skip to content"
 msgstr ""
 
-#: checkout.php:23 order-received.php:58 woocommerce/checkout/thankyou.php:40 woocommerce/checkout/thankyou.php:85
+#: checkout.php:23 order-received.php:58 woocommerce\checkout\thankyou.php:40 woocommerce\checkout\thankyou.php:85
 msgid "Booking confirmed"
 msgstr ""
 
@@ -42,7 +42,7 @@ msgstr ""
 msgid "Finish paying to confirm the rooms we are holding for you."
 msgstr ""
 
-#: checkout.php:29 inc/checkout.php:91 inc/checkout.php:96 inc/customizer.php:285
+#: checkout.php:29 inc\checkout.php:91 inc\checkout.php:96 inc\customizer.php:285
 msgid "Checkout"
 msgstr ""
 
@@ -50,39 +50,39 @@ msgstr ""
 msgid "© %1$s %2$s"
 msgstr ""
 
-#: footer.php:15 inc/customizer.php:606 inc/admin/order-metabox.php:53
+#: footer.php:15 inc\customizer.php:667 inc\admin\order-metabox.php:53
 msgid "Stay"
 msgstr ""
 
-#: footer.php:16 inc/customizer.php:607 inc/icons.php:103 inc/order.php:316 inc/admin/bookings-page.php:239 inc/admin/order-metabox.php:55 inc/booking/class-roova-cart.php:597 inc/booking/class-roova-cart.php:802
+#: footer.php:16 inc\customizer.php:668 inc\icons.php:103 inc\order.php:316 inc\admin\bookings-page.php:239 inc\admin\order-metabox.php:55 inc\booking\class-roova-cart.php:597 inc\booking\class-roova-cart.php:802
 msgid "Guests"
 msgstr ""
 
-#: footer.php:17 inc/customizer.php:608
+#: footer.php:17 inc\customizer.php:669
 msgid "Company"
 msgstr ""
 
-#: footer.php:28 inc/customizer.php:605
+#: footer.php:28 inc\customizer.php:666
 msgid "Malaysian hotels, booked direct. Klang Valley and Malacca."
 msgstr ""
 
-#: footer.php:124 inc/customizer.php:609
+#: footer.php:124 inc\customizer.php:670
 msgid "Made in Malaysia"
 msgstr ""
 
-#: front-page.php:21 inc/customizer.php:55 inc/customizer.php:136 inc/template-tags.php:76
+#: front-page.php:21 inc\customizer.php:55 inc\customizer.php:136 inc\template-tags.php:76
 msgid "Klang Valley & Malacca"
 msgstr ""
 
-#: front-page.php:22 inc/customizer.php:137
+#: front-page.php:22 inc\customizer.php:137
 msgid "A short walk from wherever you're headed."
 msgstr ""
 
-#: front-page.php:39 inc/customizer.php:132
+#: front-page.php:39 inc\customizer.php:132
 msgid "The collection"
 msgstr ""
 
-#: front-page.php:40 single-hotel.php:34 inc/customizer.php:133 inc/destination.php:744
+#: front-page.php:40 single-hotel.php:34 inc\customizer.php:133 inc\destination.php:744
 msgid "Our hotels"
 msgstr ""
 
@@ -90,35 +90,35 @@ msgstr ""
 msgid "View all %d →"
 msgstr ""
 
-#: front-page.php:74 inc/customizer.php:134 inc/destination.php:1062
+#: front-page.php:74 inc\customizer.php:134 inc\destination.php:1062
 msgid "Where we are"
 msgstr ""
 
-#: front-page.php:75 inc/customizer.php:135
+#: front-page.php:75 inc\customizer.php:135
 msgid "Explore our destinations"
 msgstr ""
 
-#: functions.php:124
+#: functions.php:125
 msgid "Roova needs WooCommerce."
 msgstr ""
 
-#: functions.php:127
+#: functions.php:128
 msgid "Hotels, rooms, bookings and checkout all run on WooCommerce. %s to finish setting up the theme."
 msgstr ""
 
-#: functions.php:128
+#: functions.php:129
 msgid "Install WooCommerce"
 msgstr ""
 
-#: header.php:54 inc/contact.php:508 inc/setup.php:43 inc/template-tags.php:1222
+#: header.php:54 inc\contact.php:508 inc\setup.php:43 inc\template-tags.php:1222
 msgid "Primary menu"
 msgstr ""
 
-#: header.php:79 inc/customizer.php:256 inc/icons.php:164
+#: header.php:79 inc\customizer.php:256 inc\icons.php:164
 msgid "Support"
 msgstr ""
 
-#: header.php:94 inc/contact.php:528 inc/template-tags.php:1242
+#: header.php:94 inc\contact.php:528 inc\template-tags.php:1242
 msgid "Menu"
 msgstr ""
 
@@ -126,11 +126,11 @@ msgstr ""
 msgid "Search results for “%s”"
 msgstr ""
 
-#: index.php:61 inc/icons.php:107
+#: index.php:61 inc\icons.php:107
 msgid "Previous"
 msgstr ""
 
-#: index.php:62 inc/icons.php:108
+#: index.php:62 inc\icons.php:108
 msgid "Next"
 msgstr ""
 
@@ -138,11 +138,11 @@ msgstr ""
 msgid "Nothing found."
 msgstr ""
 
-#: order-received.php:44 woocommerce/checkout/thankyou.php:23
+#: order-received.php:44 woocommerce\checkout\thankyou.php:23
 msgid "Payment did not go through"
 msgstr ""
 
-#: order-received.php:45 woocommerce/checkout/thankyou.php:24
+#: order-received.php:45 woocommerce\checkout\thankyou.php:24
 msgid "Your rooms are still being held. Try paying again, or use another method."
 msgstr ""
 
@@ -162,7 +162,7 @@ msgstr ""
 msgid "Order %s — your voucher is below."
 msgstr ""
 
-#: order-received.php:95 woocommerce/checkout/thankyou.php:29
+#: order-received.php:95 woocommerce\checkout\thankyou.php:29
 msgid "My bookings"
 msgstr ""
 
@@ -194,7 +194,7 @@ msgstr ""
 msgid "The hotel may ring this number to arrange your arrival — keep it reachable."
 msgstr ""
 
-#: order-received.php:318 view-order.php:216 woocommerce/checkout/thankyou.php:69
+#: order-received.php:318 view-order.php:216 woocommerce\checkout\thankyou.php:69
 msgid "Payment"
 msgstr ""
 
@@ -206,11 +206,11 @@ msgstr ""
 msgid "View the hotel"
 msgstr ""
 
-#: order-received.php:385 view-order.php:242 woocommerce/checkout/form-shipping.php:52
+#: order-received.php:385 view-order.php:242 woocommerce\checkout\form-shipping.php:52
 msgid "Order notes"
 msgstr ""
 
-#: single-hotel.php:97 inc/destination.php:822
+#: single-hotel.php:97 inc\destination.php:822
 msgid "View on map"
 msgstr ""
 
@@ -242,7 +242,7 @@ msgstr ""
 msgid "Read less"
 msgstr ""
 
-#: single-hotel.php:179 inc/attributes.php:85 inc/admin/metabox-hotel-details.php:239
+#: single-hotel.php:179 inc\attributes.php:85 inc\admin\metabox-hotel-details.php:239
 msgid "Facilities"
 msgstr ""
 
@@ -254,7 +254,7 @@ msgstr ""
 msgid "%1$s — %2$s · %3$s · %4$s"
 msgstr ""
 
-#: single-hotel.php:196 template-search.php:56 inc/checkout.php:885 inc/checkout.php:915 inc/template-tags.php:706 inc/template-tags.php:1529 inc/admin/order-metabox.php:80
+#: single-hotel.php:196 template-search.php:56 inc\checkout.php:885 inc\checkout.php:915 inc\template-tags.php:706 inc\template-tags.php:1529 inc\admin\order-metabox.php:80
 msgid "%d night"
 msgid_plural "%d nights"
 msgstr[0] ""
@@ -264,11 +264,11 @@ msgstr[1] ""
 msgid "No rooms have been added to this hotel yet."
 msgstr ""
 
-#: single-hotel.php:213 inc/admin/metabox-hotel-details.php:225
+#: single-hotel.php:213 inc\admin\metabox-hotel-details.php:225
 msgid "Amenities"
 msgstr ""
 
-#: single-hotel.php:223 inc/admin/metabox-hotel-details.php:250
+#: single-hotel.php:223 inc\admin\metabox-hotel-details.php:250
 msgid "What's nearby"
 msgstr ""
 
@@ -280,13 +280,13 @@ msgstr ""
 msgid "Skip to results"
 msgstr ""
 
-#: template-search.php:60 inc/template-tags.php:369
+#: template-search.php:60 inc\template-tags.php:369
 msgid "%d guest"
 msgid_plural "%d guests"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-search.php:73 inc/seo.php:68
+#: template-search.php:73 inc\seo.php:68
 msgid "Hotels in %s"
 msgstr ""
 
@@ -306,7 +306,7 @@ msgstr ""
 msgid "Welcome back"
 msgstr ""
 
-#: template-signin.php:43 template-signin.php:104 template-signup.php:89 template-signup.php:202 inc/auth.php:36 inc/auth.php:890 inc/reviews.php:1153
+#: template-signin.php:43 template-signin.php:104 template-signup.php:89 template-signup.php:202 inc\auth.php:36 inc\auth.php:890 inc\reviews.php:1153
 msgid "Sign in"
 msgstr ""
 
@@ -318,11 +318,11 @@ msgstr ""
 msgid "Send the link again"
 msgstr ""
 
-#: template-signin.php:70 template-signup.php:123 inc/account-tabs.php:263 inc/checkout.php:381 inc/customizer.php:443 inc/icons.php:129 inc/order.php:361
+#: template-signin.php:70 template-signup.php:123 inc\account-tabs.php:263 inc\checkout.php:381 inc\customizer.php:443 inc\icons.php:129 inc\order.php:361
 msgid "Email address"
 msgstr ""
 
-#: template-signin.php:80 template-signup.php:141 inc/account-tabs.php:294
+#: template-signin.php:80 template-signup.php:141 inc\account-tabs.php:294
 msgid "Password"
 msgstr ""
 
@@ -346,7 +346,7 @@ msgstr ""
 msgid "Create an account"
 msgstr ""
 
-#: template-signin.php:123 inc/customizer.php:341
+#: template-signin.php:123 inc\customizer.php:341
 msgid "Your next stay is two taps away. Member rates apply the moment you sign in."
 msgstr ""
 
@@ -382,27 +382,27 @@ msgstr ""
 msgid "Already have an account?"
 msgstr ""
 
-#: template-signup.php:104 inc/account-tabs.php:231 inc/checkout.php:355
+#: template-signup.php:104 inc\account-tabs.php:231 inc\checkout.php:355
 msgid "First name"
 msgstr ""
 
-#: template-signup.php:105 inc/checkout.php:356
+#: template-signup.php:105 inc\checkout.php:356
 msgid "Thaer"
 msgstr ""
 
-#: template-signup.php:112 inc/account-tabs.php:240 inc/checkout.php:363
+#: template-signup.php:112 inc\account-tabs.php:240 inc\checkout.php:363
 msgid "Last name"
 msgstr ""
 
-#: template-signup.php:113 inc/checkout.php:364
+#: template-signup.php:113 inc\checkout.php:364
 msgid "Ahmad"
 msgstr ""
 
-#: template-signup.php:132 inc/account-tabs.php:252 inc/checkout.php:371 inc/customizer.php:439 inc/order.php:351
+#: template-signup.php:132 inc\account-tabs.php:252 inc\checkout.php:371 inc\customizer.php:439 inc\order.php:351
 msgid "Phone number"
 msgstr ""
 
-#: template-signup.php:143 inc/account-tabs.php:332
+#: template-signup.php:143 inc\account-tabs.php:332
 msgid "At least 8 characters"
 msgstr ""
 
@@ -430,7 +430,7 @@ msgstr ""
 msgid "Create account"
 msgstr ""
 
-#: template-signup.php:217 inc/customizer.php:342
+#: template-signup.php:217 inc\customizer.php:342
 msgid "Book a room in Malaysia in under a minute, and keep every stay in one place."
 msgstr ""
 
@@ -446,3489 +446,3737 @@ msgstr ""
 msgid "Order details"
 msgstr ""
 
-#: inc/account-tabs.php:42 inc/icons.php:124
+#: inc\about.php:67 inc\about.php:370
+msgid "About us"
+msgstr ""
+
+#: inc\about.php:152
+msgid "Roova Holidays: stays worth coming home to"
+msgstr ""
+
+#: inc\about.php:153
+msgid "Roova Holidays is a hotel brand powered by ARK DE GLORY Hotels Group. We built it around one idea: booking a hotel should feel as easy as arriving at one."
+msgstr ""
+
+#: inc\about.php:154
+msgid "Roova Holidays"
+msgstr ""
+
+#: inc\about.php:155
+msgid "ARK DE GLORY"
+msgstr ""
+
+#: inc\about.php:156
+msgid "Hotels Group"
+msgstr ""
+
+#: inc\about.php:157
+msgid "Run by people who know their town"
+msgstr ""
+
+#: inc\about.php:158
+msgid "Every Roova property is run by people who know their town. Some are in the middle of the city and some are a short walk from the places you came to see. They all keep the same promise: a clean, comfortable room, a fair price, and a front desk that is open 24 hours a day, whenever you arrive."
+msgstr ""
+
+#: inc\about.php:159
+msgid "Backed by ARK DE GLORY Hotels Group"
+msgstr ""
+
+#: inc\about.php:160
+msgid "As part of ARK DE GLORY Hotels Group, Roova has the experience and standards of an established hospitality group behind it. Each stay still feels personal. The group handles how our hotels are run, so our teams can focus on looking after you."
+msgstr ""
+
+#: inc\about.php:161
+msgid "Why book direct with Roova"
+msgstr ""
+
+#: inc\about.php:163
+msgid "Your room is confirmed when you pay. | Our booking system checks live availability for every night of your stay, so the room you pay for is the room you get."
+msgstr ""
+
+#: inc\about.php:164
+msgid "Rewards that grow with you. | Every member starts at RoovaVIP Bronze and moves up with each completed stay. Each tier unlocks more benefits."
+msgstr ""
+
+#: inc\about.php:165
+msgid "Cashback on qualifying stays. | Eligible bookings earn cashback, which you can track in your account."
+msgstr ""
+
+#: inc\about.php:166
+msgid "Everything in one place. | Your bookings, vouchers, saved hotels and reviews are all in your account."
+msgstr ""
+
+#: inc\about.php:167
+msgid "Honest reviews. | Only guests who have completed a stay can review a hotel, so every score you see comes from a real guest."
+msgstr ""
+
+#: inc\about.php:169
+msgid "We want you to leave already planning your next trip. You might be in town for business, a weekend away or a family holiday. Wherever you're headed, Roova Holidays has a room ready for you."
+msgstr ""
+
+#: inc\about.php:170
+msgid "To be the first name travellers think of for a comfortable, welcoming stay, and the brand that makes booking one simple, honest and rewarding."
+msgstr ""
+
+#: inc\about.php:171
+msgid "At Roova Holidays, we picture a stay that feels easy from the moment it is booked. Prices are clear, a confirmed room is waiting, and the welcome at the desk is warm at any hour. With the backing of ARK DE GLORY Hotels Group, we want to bring that standard to more places. Wherever a guest travels, there should be a Roova hotel they already know they can trust."
+msgstr ""
+
+#: inc\about.php:172
+msgid "Our services"
+msgstr ""
+
+#: inc\about.php:174
+msgid "bed-double | Hotel stays | Comfortable, well-kept rooms across our hotels, from single rooms to family rooms. They suit business trips, weekend getaways and family holidays alike."
+msgstr ""
+
+#: inc\about.php:175
+msgid "calendar-check | Easy online booking | Search by destination or hotel, choose your dates and number of guests, and book in a few steps. We check availability for every night of your stay, and your room is confirmed as soon as you pay."
+msgstr ""
+
+#: inc\about.php:176
+msgid "concierge | 24-hour front desk | Every Roova hotel has a front desk open around the clock. Whether you arrive early, late or in the middle of the night, someone will be there to welcome you."
+msgstr ""
+
+#: inc\about.php:177
+msgid "crown | RoovaVIP membership | Joining is free, and every member starts at Bronze. Each completed stay moves you closer to the next tier, and higher tiers unlock more benefits."
+msgstr ""
+
+#: inc\about.php:178
+msgid "wallet | Cashback rewards | Earn cashback on qualifying stays and follow your balance in your account, from pending through to ready to use."
+msgstr ""
+
+#: inc\about.php:179
+msgid "user | Your account, all in one place | See upcoming and past bookings, print your booking voucher, save hotels you love and book again in a couple of clicks."
+msgstr ""
+
+#: inc\about.php:180
+msgid "shield-check | Verified guest reviews | Only guests who have completed a stay can review a hotel. Every score you read comes from a real guest, and you can leave your own after you check out."
+msgstr ""
+
+#: inc\about.php:181
+msgid "pin | Local guidance | Each hotel page lists the landmarks, cafés, malls and attractions nearby, so you can plan your trip around where you're staying."
+msgstr ""
+
+#: inc\about.php:182
+msgid "headset | Guest support | Need help with a booking? Reach our team by phone, WhatsApp or email. Our contact details are on the Contact us page."
+msgstr ""
+
+#: inc\about.php:184
+msgid "Ready when you are"
+msgstr ""
+
+#: inc\about.php:185
+msgid "Find a room, or talk to our team about your booking."
+msgstr ""
+
+#: inc\about.php:388
+msgid "Powered by"
+msgstr ""
+
+#: inc\about.php:433
+msgid "Who we are"
+msgstr ""
+
+#: inc\about.php:446
+msgid "Our parent group"
+msgstr ""
+
+#: inc\about.php:471
+msgid "Book direct"
+msgstr ""
+
+#: inc\about.php:507 inc\customizer.php:602
+msgid "Our promise"
+msgstr ""
+
+#: inc\about.php:513
+msgid "Our vision"
+msgstr ""
+
+#: inc\about.php:538
+msgid "What we offer"
+msgstr ""
+
+#: inc\about.php:579
+msgid "Find a hotel"
+msgstr ""
+
+#: inc\about.php:583 inc\contact.php:70 inc\contact.php:565
+msgid "Contact us"
+msgstr ""
+
+#: inc\account-tabs.php:42 inc\icons.php:124
 msgid "Sign out"
 msgstr ""
 
-#: inc/account-tabs.php:66 inc/account.php:84 inc/account.php:89
+#: inc\account-tabs.php:66 inc\account.php:84 inc\account.php:89
 msgid "My account"
 msgstr ""
 
-#: inc/account-tabs.php:70
+#: inc\account-tabs.php:70
 msgid "Your account"
 msgstr ""
 
-#: inc/account-tabs.php:84
+#: inc\account-tabs.php:84
 msgid "Cashback balance"
 msgstr ""
 
-#: inc/account-tabs.php:90
+#: inc\account-tabs.php:90
 msgid "Stays booked"
 msgstr ""
 
-#: inc/account-tabs.php:108
+#: inc\account-tabs.php:108
 msgid "Account sections"
 msgstr ""
 
-#: inc/account-tabs.php:216
+#: inc\account-tabs.php:216
 msgid "Personal details"
 msgstr ""
 
-#: inc/account-tabs.php:217
+#: inc\account-tabs.php:217
 msgid "These details appear on your booking vouchers."
 msgstr ""
 
-#: inc/account-tabs.php:270 inc/icons.php:135
+#: inc\account-tabs.php:270 inc\icons.php:135
 msgid "Verified"
 msgstr ""
 
-#: inc/account-tabs.php:281
+#: inc\account-tabs.php:281
 msgid "Email is your sign-in ID — %s to change it."
 msgstr ""
 
-#: inc/account-tabs.php:282
+#: inc\account-tabs.php:282
 msgid "contact support"
 msgstr ""
 
-#: inc/account-tabs.php:285
+#: inc\account-tabs.php:285
 msgid "Email is your sign-in ID — contact support to change it."
 msgstr ""
 
-#: inc/account-tabs.php:306 inc/account-tabs.php:309
+#: inc\account-tabs.php:306 inc\account-tabs.php:309
 msgid "Change password"
 msgstr ""
 
-#: inc/account-tabs.php:307 inc/account-tabs.php:309 inc/admin/bookings-page.php:293
+#: inc\account-tabs.php:307 inc\account-tabs.php:309 inc\admin\bookings-page.php:293
 msgid "Cancel"
 msgstr ""
 
-#: inc/account-tabs.php:317
+#: inc\account-tabs.php:317
 msgid "Current password"
 msgstr ""
 
-#: inc/account-tabs.php:330
+#: inc\account-tabs.php:330
 msgid "New password"
 msgstr ""
 
-#: inc/account-tabs.php:341
+#: inc\account-tabs.php:341
 msgid "Confirm new password"
 msgstr ""
 
-#: inc/account-tabs.php:355
+#: inc\account-tabs.php:355
 msgid "Save changes"
 msgstr ""
 
-#: inc/account-tabs.php:362
+#: inc\account-tabs.php:362
 msgid "Changes saved"
 msgstr ""
 
-#: inc/account-tabs.php:381
+#: inc\account-tabs.php:381
 msgid "Upcoming"
 msgstr ""
 
-#: inc/account-tabs.php:382
+#: inc\account-tabs.php:382
 msgid "Completed"
 msgstr ""
 
-#: inc/account-tabs.php:383 inc/admin/bookings-page.php:147
+#: inc\account-tabs.php:383 inc\admin\bookings-page.php:147
 msgid "Cancelled"
 msgstr ""
 
-#: inc/account-tabs.php:384
+#: inc\account-tabs.php:384
 msgid "Payment due"
 msgstr ""
 
-#: inc/account-tabs.php:406 inc/order.php:676 inc/received.php:359
+#: inc\account-tabs.php:406 inc\order.php:676 inc\received.php:359
 msgid "Pay now"
 msgstr ""
 
-#: inc/account-tabs.php:413
+#: inc\account-tabs.php:413
 msgid "See details"
 msgstr ""
 
-#: inc/account-tabs.php:419
+#: inc\account-tabs.php:419
 msgid "View voucher"
 msgstr ""
 
-#: inc/account-tabs.php:434
+#: inc\account-tabs.php:434
 msgid "Your bookings"
 msgstr ""
 
-#: inc/account-tabs.php:435
+#: inc\account-tabs.php:435
 msgid "Upcoming and past stays, newest first."
 msgstr ""
 
-#: inc/account-tabs.php:440
+#: inc\account-tabs.php:440
 msgid "No stays yet. When you book a room it will appear here, with your voucher."
 msgstr ""
 
-#: inc/account-tabs.php:441 inc/account-tabs.php:1119 inc/checkout.php:1190 inc/search.php:28
+#: inc\account-tabs.php:441 inc\account-tabs.php:1119 inc\checkout.php:1190 inc\search.php:28
 msgid "Find a room"
 msgstr ""
 
-#: inc/account-tabs.php:524
+#: inc\account-tabs.php:524
 msgid "%1$s published · %2$s stay waiting for your rating."
 msgid_plural "%1$s published · %2$s stays waiting for your rating."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account-tabs.php:529
+#: inc\account-tabs.php:529
 msgid "Your reviews"
 msgstr ""
 
-#: inc/account-tabs.php:535
+#: inc\account-tabs.php:535
 msgid "Thank you — your review has been sent."
 msgstr ""
 
-#: inc/account-tabs.php:548
+#: inc\account-tabs.php:548
 msgid "Once you have completed a stay you can rate it here."
 msgstr ""
 
-#: inc/account-tabs.php:585
+#: inc\account-tabs.php:585
 msgid "Waiting to be published."
 msgstr ""
 
-#: inc/account-tabs.php:612
+#: inc\account-tabs.php:612
 msgid "Rate your stay at %s"
 msgstr ""
 
-#: inc/account-tabs.php:626
+#: inc\account-tabs.php:626
 msgid "Checked out %s · takes about a minute"
 msgstr ""
 
-#: inc/account-tabs.php:641
+#: inc\account-tabs.php:641
 msgid "Write review"
 msgstr ""
 
-#: inc/account-tabs.php:651
+#: inc\account-tabs.php:651
 msgid "Your rating"
 msgstr ""
 
-#: inc/account-tabs.php:667
+#: inc\account-tabs.php:667
 msgid "%s star"
 msgid_plural "%s stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account-tabs.php:687 inc/admin/metabox-hotel-details.php:48
+#: inc\account-tabs.php:687 inc\admin\metabox-hotel-details.php:48
 msgid "Not rated"
 msgstr ""
 
-#: inc/account-tabs.php:697 inc/reviews.php:988 inc/reviews.php:1235
+#: inc\account-tabs.php:697 inc\reviews.php:988 inc\reviews.php:1235
 msgid "Your review"
 msgstr ""
 
-#: inc/account-tabs.php:702
+#: inc\account-tabs.php:702
 msgid "What would you tell a friend about this stay?"
 msgstr ""
 
-#: inc/account-tabs.php:714
+#: inc\account-tabs.php:714
 msgid "Publish review"
 msgstr ""
 
-#: inc/account-tabs.php:736
+#: inc\account-tabs.php:736
 msgid "Saved stays"
 msgstr ""
 
-#: inc/account-tabs.php:737
+#: inc\account-tabs.php:737
 msgid "Tap the heart to remove a stay from your list."
 msgstr ""
 
-#: inc/account-tabs.php:742 inc/account-tabs.php:816
+#: inc\account-tabs.php:742 inc\account-tabs.php:816
 msgid "Nothing saved yet. Tap the heart on any hotel and it will be waiting here."
 msgstr ""
 
-#: inc/account-tabs.php:743 inc/account-tabs.php:817
+#: inc\account-tabs.php:743 inc\account-tabs.php:817
 msgid "Browse hotels"
 msgstr ""
 
-#: inc/account-tabs.php:792 inc/template-tags.php:550 inc/template-tags.php:696 inc/template-tags.php:1082 inc/template-tags.php:1520 inc/products/class-wc-product-hotel.php:105 inc/products/class-wc-product-room.php:112
+#: inc\account-tabs.php:792 inc\template-tags.php:550 inc\template-tags.php:696 inc\template-tags.php:1082 inc\template-tags.php:1520 inc\products\class-wc-product-hotel.php:105 inc\products\class-wc-product-room.php:112
 msgid "/ night"
 msgstr ""
 
-#: inc/account-tabs.php:795 inc/template-tags.php:489
+#: inc\account-tabs.php:795 inc\template-tags.php:489
 msgid "Check availability"
 msgstr ""
 
-#: inc/account-tabs.php:859
+#: inc\account-tabs.php:859
 msgid "Hi %s"
 msgstr ""
 
-#: inc/account-tabs.php:869 inc/account.php:209
+#: inc\account-tabs.php:869 inc\account.php:209
 msgid "VIP"
 msgstr ""
 
-#: inc/account-tabs.php:878
+#: inc\account-tabs.php:878
 msgid "Your status"
 msgstr ""
 
-#: inc/account-tabs.php:884
+#: inc\account-tabs.php:884
 msgid "Roova %s"
 msgstr ""
 
-#: inc/account-tabs.php:888
+#: inc\account-tabs.php:888
 msgid "Not a member yet"
 msgstr ""
 
-#: inc/account-tabs.php:895
+#: inc\account-tabs.php:895
 msgid "Progress to RoovaVIP status"
 msgstr ""
 
-#: inc/account-tabs.php:900
+#: inc\account-tabs.php:900
 msgid "%1$s/%2$s bookings completed"
 msgstr ""
 
-#: inc/account-tabs.php:946
+#: inc\account-tabs.php:946
 msgid "%1$s more completed booking to reach %2$s."
 msgid_plural "%1$s more completed bookings to reach %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account-tabs.php:968
+#: inc\account-tabs.php:968
 msgid "Your %s benefits"
 msgstr ""
 
-#: inc/account-tabs.php:971
+#: inc\account-tabs.php:971
 msgid "Applied automatically at checkout."
 msgstr ""
 
-#: inc/account-tabs.php:1013
+#: inc\account-tabs.php:1013
 msgid "Available"
 msgstr ""
 
-#: inc/account-tabs.php:1021
+#: inc\account-tabs.php:1021
 msgid "Redeem on next stay"
 msgstr ""
 
-#: inc/account-tabs.php:1026
+#: inc\account-tabs.php:1026
 msgid "Cashback lands here once a qualifying stay has cleared."
 msgstr ""
 
-#: inc/account-tabs.php:1032 inc/cashback.php:706
+#: inc\account-tabs.php:1032 inc\cashback.php:706
 msgid "Pending"
 msgstr ""
 
-#: inc/account-tabs.php:1047
+#: inc\account-tabs.php:1047
 msgid "Clears on %s"
 msgstr ""
 
-#: inc/account-tabs.php:1051
+#: inc\account-tabs.php:1051
 msgid "Cashback clears a set number of days after checkout."
 msgstr ""
 
-#: inc/account-tabs.php:1059
+#: inc\account-tabs.php:1059
 msgid "Earned all time"
 msgstr ""
 
-#: inc/account-tabs.php:1069
+#: inc\account-tabs.php:1069
 msgid "Across %s stay."
 msgid_plural "Across %s stays."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account-tabs.php:1073
+#: inc\account-tabs.php:1073
 msgid "Nothing earned yet."
 msgstr ""
 
-#: inc/account-tabs.php:1081
+#: inc\account-tabs.php:1081
 msgid "Our rewards"
 msgstr ""
 
-#: inc/account-tabs.php:1082
+#: inc\account-tabs.php:1082
 msgid "Active offers — cashback is added automatically once the stay completes."
 msgstr ""
 
-#: inc/account-tabs.php:1118
+#: inc\account-tabs.php:1118
 msgid "No offers are running just now. Cashback rewards appear here as soon as we add them."
 msgstr ""
 
-#: inc/account-tabs.php:1124
+#: inc\account-tabs.php:1124
 msgid "Activity"
 msgstr ""
 
-#: inc/account-tabs.php:1138 inc/template-tags.php:367
+#: inc\account-tabs.php:1138 inc\template-tags.php:367
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: inc/account-tabs.php:1154
+#: inc\account-tabs.php:1154
 msgid "Nothing here yet. Cashback shows up once a qualifying stay is complete."
 msgstr ""
 
-#: inc/account.php:186
+#: inc\account.php:186
 msgid "Profile"
 msgstr ""
 
-#: inc/account.php:191 inc/icons.php:134 inc/admin/bookings-page.php:16 inc/admin/bookings-page.php:17 inc/admin/bookings-page.php:159 inc/admin/order-metabox.php:21
+#: inc\account.php:191 inc\icons.php:134 inc\admin\bookings-page.php:16 inc\admin\bookings-page.php:17 inc\admin\bookings-page.php:159 inc\admin\order-metabox.php:21
 msgid "Bookings"
 msgstr ""
 
-#: inc/account.php:196
+#: inc\account.php:196
 msgid "Reviews"
 msgstr ""
 
-#: inc/account.php:201
+#: inc\account.php:201
 msgid "Likes"
 msgstr ""
 
-#: inc/account.php:218 inc/admin/cashback-settings.php:33 inc/admin/cashback-settings.php:85
+#: inc\account.php:218 inc\admin\cashback-settings.php:33 inc\admin\cashback-settings.php:85
 msgid "Cashback rewards"
 msgstr ""
 
-#: inc/account.php:458 inc/checkout.php:618
+#: inc\account.php:458 inc\checkout.php:618
 msgid "%1$s — %2$s"
 msgstr ""
 
-#: inc/account.php:464 inc/account.php:469
+#: inc\account.php:464 inc\account.php:469
 msgid "%1$s — %2$s, %3$s"
 msgstr ""
 
-#: inc/account.php:485
+#: inc\account.php:485
 msgid "%s adult"
 msgid_plural "%s adults"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account.php:493
+#: inc\account.php:493
 msgid "%s child"
 msgid_plural "%s children"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/account.php:549
+#: inc\account.php:549
 msgid "Member since %1$s · %2$s"
 msgstr ""
 
-#: inc/account.php:628
+#: inc\account.php:628
 msgid "Last changed %s ago."
 msgstr ""
 
-#: inc/account.php:711 inc/account.php:814 inc/auth.php:519 inc/auth.php:591 inc/reviews.php:743 inc/verification.php:446
+#: inc\account.php:711 inc\account.php:814 inc\auth.php:519 inc\auth.php:591 inc\reviews.php:743 inc\verification.php:446
 msgid "That form had expired. Please try again."
 msgstr ""
 
-#: inc/account.php:726 inc/assets.php:208 inc/assets.php:255 inc/auth.php:619
+#: inc\account.php:726 inc\assets.php:221 inc\assets.php:268 inc\auth.php:619
 msgid "Enter your first name."
 msgstr ""
 
-#: inc/account.php:730 inc/assets.php:209 inc/assets.php:256 inc/auth.php:623
+#: inc\account.php:730 inc\assets.php:222 inc\assets.php:269 inc\auth.php:623
 msgid "Enter your last name."
 msgstr ""
 
-#: inc/account.php:736 inc/assets.php:177 inc/assets.php:211 inc/assets.php:257 inc/auth.php:633
+#: inc\account.php:736 inc\assets.php:190 inc\assets.php:224 inc\assets.php:270 inc\auth.php:633
 msgid "Enter a valid phone number."
 msgstr ""
 
-#: inc/account.php:750 inc/assets.php:258
+#: inc\account.php:750 inc\assets.php:271
 msgid "Enter your current password."
 msgstr ""
 
-#: inc/account.php:752
+#: inc\account.php:752
 msgid "That is not your current password."
 msgstr ""
 
-#: inc/account.php:756 inc/assets.php:259
+#: inc\account.php:756 inc\assets.php:272
 msgid "New password needs 8+ characters with a letter and a number."
 msgstr ""
 
-#: inc/account.php:760 inc/assets.php:260
+#: inc\account.php:760 inc\assets.php:273
 msgid "New passwords don't match."
 msgstr ""
 
-#: inc/ajax.php:76
+#: inc\ajax.php:76
 msgid "Room not found."
 msgstr ""
 
-#: inc/ajax.php:113 inc/template-tags.php:645
+#: inc\ajax.php:113 inc\template-tags.php:645
 msgid "Max %d adult"
 msgid_plural "Max %d adults"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/assets.php:175
+#: inc\assets.php:188
 msgid "Enter the guest's first name."
 msgstr ""
 
-#: inc/assets.php:176
+#: inc\assets.php:189
 msgid "Enter the guest's last name."
 msgstr ""
 
-#: inc/assets.php:178 inc/assets.php:210 inc/auth.php:531 inc/auth.php:627
+#: inc\assets.php:191 inc\assets.php:223 inc\auth.php:531 inc\auth.php:627
 msgid "Enter a valid email address."
 msgstr ""
 
-#: inc/assets.php:179 inc/checkout.php:458
+#: inc\assets.php:192 inc\checkout.php:458
 msgid "Please accept the booking terms to continue."
 msgstr ""
 
-#: inc/assets.php:180
+#: inc\assets.php:193
 msgid "Your hold has run out — refresh to check the rooms are still free."
 msgstr ""
 
-#: inc/assets.php:212 inc/auth.php:637
+#: inc\assets.php:225 inc\auth.php:637
 msgid "Use at least 8 characters, with a letter and a number."
 msgstr ""
 
-#: inc/assets.php:213 inc/auth.php:535
+#: inc\assets.php:226 inc\auth.php:535
 msgid "Enter your password."
 msgstr ""
 
-#: inc/assets.php:214 inc/auth.php:641
+#: inc\assets.php:227 inc\auth.php:641
 msgid "Passwords do not match."
 msgstr ""
 
-#: inc/assets.php:215 inc/auth.php:645
+#: inc\assets.php:228 inc\auth.php:645
 msgid "Please accept the terms to create your account."
 msgstr ""
 
-#: inc/assets.php:216 inc/assets.php:253 inc/auth.php:983 inc/icons.php:140
+#: inc\assets.php:229 inc\assets.php:266 inc\auth.php:983 inc\icons.php:140
 msgid "Show password"
 msgstr ""
 
-#: inc/assets.php:217 inc/assets.php:254 inc/icons.php:141
+#: inc\assets.php:230 inc\assets.php:267 inc\icons.php:141
 msgid "Hide password"
 msgstr ""
 
-#: inc/assets.php:218 inc/auth.php:1015
+#: inc\assets.php:231 inc\auth.php:1015
 msgid "Password strength"
 msgstr ""
 
-#: inc/assets.php:219
+#: inc\assets.php:232
 msgid "Weak"
 msgstr ""
 
-#: inc/assets.php:220
+#: inc\assets.php:233
 msgid "Fair"
 msgstr ""
 
-#: inc/assets.php:221
+#: inc\assets.php:234
 msgid "Good"
 msgstr ""
 
-#: inc/assets.php:222
+#: inc\assets.php:235
 msgid "Strong"
 msgstr ""
 
-#: inc/assets.php:252
+#: inc\assets.php:265
 msgid "Saved"
 msgstr ""
 
-#: inc/assets.php:261 inc/reviews.php:417
+#: inc\assets.php:274 inc\reviews.php:417
 msgid "Choose a rating from 1 to 5 stars."
 msgstr ""
 
-#: inc/assets.php:262 inc/reviews.php:422
+#: inc\assets.php:275 inc\reviews.php:422
 msgid "Tell other guests a little more — at least a sentence."
 msgstr ""
 
-#: inc/assets.php:412
+#: inc\assets.php:425
 msgid "room"
 msgstr ""
 
-#: inc/assets.php:413
+#: inc\assets.php:426
 msgid "rooms"
 msgstr ""
 
-#: inc/assets.php:414
+#: inc\assets.php:427
 msgid "guest"
 msgstr ""
 
-#: inc/assets.php:415
+#: inc\assets.php:428
 msgid "guests"
 msgstr ""
 
-#: inc/assets.php:416
+#: inc\assets.php:429
 msgid "night"
 msgstr ""
 
-#: inc/assets.php:417
+#: inc\assets.php:430
 msgid "nights"
 msgstr ""
 
-#: inc/assets.php:418
+#: inc\assets.php:431
 msgid "Select dates"
 msgstr ""
 
-#: inc/assets.php:419
+#: inc\assets.php:432
 msgid "Nothing matched that search."
 msgstr ""
 
-#: inc/assets.php:420
+#: inc\assets.php:433
 msgid "Loading…"
 msgstr ""
 
-#: inc/assets.php:421
+#: inc\assets.php:434
 msgid "Sold out"
 msgstr ""
 
-#: inc/assets.php:422 inc/icons.php:110 inc/template-tags.php:1121
+#: inc\assets.php:435 inc\icons.php:110 inc\template-tags.php:1121
 msgid "Close"
 msgstr ""
 
-#: inc/attributes.php:83 inc/destination.php:76 inc/admin/amenity-icons.php:417 inc/admin/amenity-icons.php:513 inc/admin/amenity-icons.php:645 inc/admin/metabox-hotel-details.php:108
+#: inc\attributes.php:83 inc\destination.php:76 inc\admin\amenity-icons.php:417 inc\admin\amenity-icons.php:513 inc\admin\amenity-icons.php:645 inc\admin\metabox-hotel-details.php:108
 msgid "Destination"
 msgstr ""
 
-#: inc/attributes.php:84
+#: inc\attributes.php:84
 msgid "Amenity"
 msgstr ""
 
-#: inc/attributes.php:86
+#: inc\attributes.php:86
 msgid "Badge"
 msgstr ""
 
-#: inc/attributes.php:87 inc/destination.php:611
+#: inc\attributes.php:87 inc\destination.php:611
 msgid "Landmark"
 msgstr ""
 
-#: inc/attributes.php:91
+#: inc\attributes.php:91
 msgid "Landmark category"
 msgstr ""
 
-#: inc/attributes.php:533
+#: inc\attributes.php:533
 msgid "Popular"
 msgstr ""
 
-#: inc/attributes.php:534
+#: inc\attributes.php:534
 msgid "Best sale"
 msgstr ""
 
-#: inc/attributes.php:535
+#: inc\attributes.php:535
 msgid "Best value"
 msgstr ""
 
-#: inc/attributes.php:536
+#: inc\attributes.php:536
 msgid "Top rated"
 msgstr ""
 
-#: inc/attributes.php:537
+#: inc\attributes.php:537
 msgid "New"
 msgstr ""
 
-#: inc/attributes.php:656
+#: inc\attributes.php:656
 msgid "km"
 msgstr ""
 
-#: inc/attributes.php:657
+#: inc\attributes.php:657
 msgid "m"
 msgstr ""
 
-#: inc/attributes.php:787
+#: inc\attributes.php:787
 msgid "Cafe"
 msgstr ""
 
-#: inc/attributes.php:788
+#: inc\attributes.php:788
 msgid "Shopping mall"
 msgstr ""
 
-#: inc/attributes.php:789 inc/icons.php:56
+#: inc\attributes.php:789 inc\icons.php:56
 msgid "Restaurant"
 msgstr ""
 
-#: inc/auth.php:42 inc/checkout.php:1051
+#: inc\auth.php:42 inc\checkout.php:1051
 msgid "Sign up"
 msgstr ""
 
-#: inc/auth.php:561
+#: inc\auth.php:561
 msgid "That email and password do not match an account."
 msgstr ""
 
-#: inc/auth.php:596
+#: inc\auth.php:596
 msgid "New accounts are closed at the moment. Please contact us if you need one."
 msgstr ""
 
-#: inc/auth.php:629
+#: inc\auth.php:629
 msgid "An account already uses that email address. Sign in instead."
 msgstr ""
 
-#: inc/auth.php:788
+#: inc\auth.php:788
 msgid "Only you can see this: sign-up is switched off in Appearance → Customize → Roova hotel theme → Sign in and sign up."
 msgstr ""
 
-#: inc/auth.php:793
+#: inc\auth.php:793
 msgid "Only you can see this: the setting is on, so something on this site is filtering \"roova_registration_open\" to false — usually a plugin or a code snippet."
 msgstr ""
 
-#: inc/auth.php:890
+#: inc\auth.php:890
 msgid "Manage account"
 msgstr ""
 
-#: inc/auth.php:1075 inc/customizer.php:343
+#: inc\auth.php:1075 inc\customizer.php:343
 msgid "1,240+"
 msgstr ""
 
-#: inc/auth.php:1075 inc/customizer.php:344
+#: inc\auth.php:1075 inc\customizer.php:344
 msgid "Stays across Malaysia"
 msgstr ""
 
-#: inc/auth.php:1076 inc/customizer.php:345
+#: inc\auth.php:1076 inc\customizer.php:345
 msgid "Zero"
 msgstr ""
 
-#: inc/auth.php:1076 inc/customizer.php:346
+#: inc\auth.php:1076 inc\customizer.php:346
 msgid "Booking fees, always"
 msgstr ""
 
-#: inc/cashback.php:260 inc/cashback.php:266 inc/admin/cashback-settings.php:48
+#: inc\cashback.php:260 inc\cashback.php:266 inc\admin\cashback-settings.php:48
 msgid "All Hotels"
 msgstr ""
 
-#: inc/cashback.php:354
+#: inc\cashback.php:354
 msgid "Always on"
 msgstr ""
 
-#: inc/cashback.php:359
+#: inc\cashback.php:359
 msgid "Until %s"
 msgstr ""
 
-#: inc/cashback.php:590 inc/cashback.php:825
+#: inc\cashback.php:590 inc\cashback.php:825
 msgid "Stay at %s"
 msgstr ""
 
-#: inc/cashback.php:703
+#: inc\cashback.php:703
 msgid "Applied"
 msgstr ""
 
-#: inc/cashback.php:706
+#: inc\cashback.php:706
 msgid "Cleared"
 msgstr ""
 
-#: inc/cashback.php:831
+#: inc\cashback.php:831
 msgid "Cashback redeemed"
 msgstr ""
 
-#: inc/cashback.php:831
+#: inc\cashback.php:831
 msgid "Cashback earned"
 msgstr ""
 
-#: inc/checkout.php:132
+#: inc\checkout.php:132
 msgid "Tourism Tax"
 msgstr ""
 
-#: inc/checkout.php:137
+#: inc\checkout.php:137
 msgid "SST"
 msgstr ""
 
-#: inc/checkout.php:372
+#: inc\checkout.php:372
 msgid "+60 12 345 6789"
 msgstr ""
 
-#: inc/checkout.php:382
+#: inc\checkout.php:382
 msgid "you@example.com"
 msgstr ""
 
-#: inc/checkout.php:395
+#: inc\checkout.php:395
 msgid "Notes about your stay"
 msgstr ""
 
-#: inc/checkout.php:396
+#: inc\checkout.php:396
 msgid "Late check-in around 11pm, high floor if possible, extra pillows…"
 msgstr ""
 
-#: inc/checkout.php:588 inc/template-tags.php:761 inc/products/class-wc-product-room.php:73 inc/products/class-wc-product-room.php:82
+#: inc\checkout.php:588 inc\template-tags.php:761 inc\products\class-wc-product-room.php:73 inc\products\class-wc-product-room.php:82
 msgid "Book now"
 msgstr ""
 
-#: inc/checkout.php:665 inc/customizer.php:292
+#: inc\checkout.php:665 inc\customizer.php:292
 msgid "Secure booking"
 msgstr ""
 
-#: inc/checkout.php:689 inc/customizer.php:291
+#: inc\checkout.php:689 inc\customizer.php:291
 msgid "Secure checkout"
 msgstr ""
 
-#: inc/checkout.php:717
+#: inc\checkout.php:717
 msgid "%s held for you — complete your details to confirm."
 msgstr ""
 
-#: inc/checkout.php:720 inc/template-tags.php:368 inc/template-tags.php:707
+#: inc\checkout.php:720 inc\template-tags.php:368 inc\template-tags.php:707
 msgid "%d room"
 msgid_plural "%d rooms"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/checkout.php:799
+#: inc\checkout.php:799
 msgid "Required"
 msgstr ""
 
-#: inc/checkout.php:868
+#: inc\checkout.php:868
 msgid "%1$s × %2$d"
 msgstr ""
 
-#: inc/checkout.php:880
+#: inc\checkout.php:880
 msgid "%1$s × %2$s"
 msgstr ""
 
-#: inc/checkout.php:907
+#: inc\checkout.php:907
 msgid "Check in %1$s — out %2$s"
 msgstr ""
 
-#: inc/checkout.php:940 inc/order.php:417
+#: inc\checkout.php:940 inc\order.php:417
 msgid "Subtotal"
 msgstr ""
 
-#: inc/checkout.php:987 inc/order.php:462 inc/order.php:473
+#: inc\checkout.php:987 inc\order.php:462 inc\order.php:473
 msgid "Taxes & fees"
 msgstr ""
 
-#: inc/checkout.php:994 woocommerce/checkout/thankyou.php:64
+#: inc\checkout.php:994 woocommerce\checkout\thankyou.php:64
 msgid "Total"
 msgstr ""
 
-#: inc/checkout.php:1043
+#: inc\checkout.php:1043
 msgid "If you sign up, the total will be %s"
 msgstr ""
 
-#: inc/checkout.php:1096 inc/order.php:522
+#: inc\checkout.php:1096 inc\order.php:522
 msgid "Tax"
 msgstr ""
 
-#: inc/checkout.php:1115 inc/order.php:541
+#: inc\checkout.php:1115 inc\order.php:541
 msgid "%1$s (%2$s%%)"
 msgstr ""
 
-#: inc/checkout.php:1139 inc/icons.php:111 inc/order.php:474
+#: inc\checkout.php:1139 inc\icons.php:111 inc\order.php:474
 msgid "Included"
 msgstr ""
 
-#: inc/checkout.php:1160
+#: inc\checkout.php:1160
 msgid "Rate held for %s"
 msgstr ""
 
-#: inc/checkout.php:1187
+#: inc\checkout.php:1187
 msgid "Your booking is empty"
 msgstr ""
 
-#: inc/checkout.php:1188
+#: inc\checkout.php:1188
 msgid "Nothing is being held right now. Pick your dates and we will find the rooms that are free."
 msgstr ""
 
-#: inc/contact.php:70 inc/contact.php:565
-msgid "Contact us"
-msgstr ""
-
-#: inc/contact.php:258
+#: inc\contact.php:258
 msgid "Call us"
 msgstr ""
 
-#: inc/contact.php:261 inc/customizer.php:440
+#: inc\contact.php:261 inc\customizer.php:440
 msgid "Have your booking reference to hand."
 msgstr ""
 
-#: inc/contact.php:277
+#: inc\contact.php:277
 msgid "WhatsApp"
 msgstr ""
 
-#: inc/contact.php:280 inc/customizer.php:442
+#: inc\contact.php:280 inc\customizer.php:442
 msgid "Best for a change to a stay that starts soon."
 msgstr ""
 
-#: inc/contact.php:289
+#: inc\contact.php:289
 msgid "Email"
 msgstr ""
 
-#: inc/contact.php:292 inc/customizer.php:444
+#: inc\contact.php:292 inc\customizer.php:444
 msgid "Invoices, refunds and anything that needs a paper trail."
 msgstr ""
 
-#: inc/contact.php:412
+#: inc\contact.php:412
 msgid "Instagram"
 msgstr ""
 
-#: inc/contact.php:413
+#: inc\contact.php:413
 msgid "Facebook"
 msgstr ""
 
-#: inc/contact.php:414
+#: inc\contact.php:414
 msgid "X"
 msgstr ""
 
-#: inc/contact.php:415
+#: inc\contact.php:415
 msgid "TikTok"
 msgstr ""
 
-#: inc/contact.php:416
+#: inc\contact.php:416
 msgid "YouTube"
 msgstr ""
 
-#: inc/contact.php:417
+#: inc\contact.php:417
 msgid "LinkedIn"
 msgstr ""
 
-#: inc/contact.php:496 inc/customizer.php:273 inc/template-tags.php:1210
+#: inc\contact.php:496 inc\customizer.php:273 inc\template-tags.php:1210
 msgid "Global hotel booking"
 msgstr ""
 
-#: inc/contact.php:553 inc/customizer.php:438
+#: inc\contact.php:553 inc\customizer.php:438
 msgid "Talk to a real person about your stay"
 msgstr ""
 
-#: inc/contact.php:554 inc/customizer.php:463
+#: inc\contact.php:554 inc\customizer.php:463
 msgid "Our reservations desk handles booking changes, invoices, cashback and anything a hotel has not sorted out for you."
 msgstr ""
 
-#: inc/contact.php:599
+#: inc\contact.php:599
 msgid "Opening hours:"
 msgstr ""
 
-#: inc/contact.php:605
+#: inc\contact.php:605
 msgctxt "opening hours"
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: inc/contact.php:719
+#: inc\contact.php:719
 msgid "Visit us"
 msgstr ""
 
-#: inc/contact.php:721
+#: inc\contact.php:721
 msgid "Where to find us"
 msgstr ""
 
-#: inc/contact.php:762
+#: inc\contact.php:762
 msgid "Address copied"
 msgstr ""
 
-#: inc/contact.php:765
+#: inc\contact.php:765
 msgid "Copy address"
 msgstr ""
 
-#: inc/contact.php:786 inc/contact.php:827 inc/destination.php:975 inc/template-tags.php:1010 inc/template-tags.php:1018
+#: inc\contact.php:786 inc\contact.php:827 inc\destination.php:975 inc\template-tags.php:1010 inc\template-tags.php:1018
 msgid "Open in Google Maps"
 msgstr ""
 
-#: inc/contact.php:790
+#: inc\contact.php:790
 msgid "%s on Google Maps"
 msgstr ""
 
-#: inc/contact.php:854
+#: inc\contact.php:854
 msgid "Follow %s"
 msgstr ""
 
-#: inc/contact.php:859
+#: inc\contact.php:859
 msgid "Deals, new destinations and the quickest answers to short questions."
 msgstr ""
 
-#: inc/customize-map-control.php:54
+#: inc\customize-map-control.php:54
 msgid "Add a Google Maps API key under Google Maps, in this same panel, to search for your office instead of typing its address."
 msgstr ""
 
-#: inc/customize-map-control.php:65
+#: inc\customize-map-control.php:65
 msgid "Company name, street or landmark…"
 msgstr ""
 
-#: inc/customize-map-control.php:68 inc/icons.php:106 inc/template-tags.php:406 inc/admin/metabox-hotel-details.php:370
+#: inc\customize-map-control.php:68 inc\icons.php:106 inc\template-tags.php:406 inc\admin\metabox-hotel-details.php:370
 msgid "Search"
 msgstr ""
 
-#: inc/customize-map-control.php:76
+#: inc\customize-map-control.php:76
 msgid "Search for your office, then drag the pin to the door. The address, coordinates and zoom below follow it, and can still be edited by hand."
 msgstr ""
 
-#: inc/customizer.php:17
+#: inc\customizer.php:17
 msgid "Roova hotel theme"
 msgstr ""
 
-#: inc/customizer.php:23
+#: inc\customizer.php:23
 msgid "Brand colours"
 msgstr ""
 
-#: inc/customizer.php:28
+#: inc\customizer.php:28
 msgid "Navy (headings, buttons)"
 msgstr ""
 
-#: inc/customizer.php:29
+#: inc\customizer.php:29
 msgid "Ocean (secondary accents)"
 msgstr ""
 
-#: inc/customizer.php:30
+#: inc\customizer.php:30
 msgid "Gold (eyebrows, hover, stars)"
 msgstr ""
 
-#: inc/customizer.php:31
+#: inc\customizer.php:31
 msgid "Sand (footer, tinted sections)"
 msgstr ""
 
-#: inc/customizer.php:32
+#: inc\customizer.php:32
 msgid "Cream (page background)"
 msgstr ""
 
-#: inc/customizer.php:33
+#: inc\customizer.php:33
 msgid "Ink (body text)"
 msgstr ""
 
-#: inc/customizer.php:50
+#: inc\customizer.php:50
 msgid "Homepage hero"
 msgstr ""
 
-#: inc/customizer.php:55
+#: inc\customizer.php:55
 msgid "Eyebrow"
 msgstr ""
 
-#: inc/customizer.php:56 inc/customizer.php:438
+#: inc\customizer.php:56 inc\customizer.php:438 inc\customizer.php:591
 msgid "Headline"
 msgstr ""
 
-#: inc/customizer.php:56 inc/template-tags.php:77
+#: inc\customizer.php:56 inc\template-tags.php:77
 msgid "Stay close to everywhere that matters"
 msgstr ""
 
-#: inc/customizer.php:57
+#: inc\customizer.php:57
 msgid "Sub-heading"
 msgstr ""
 
-#: inc/customizer.php:57 inc/template-tags.php:78
+#: inc\customizer.php:57 inc\template-tags.php:78
 msgid "Honest rooms in the middle of things — airports, old towns, city edges. Booked direct, priced plainly."
 msgstr ""
 
-#: inc/customizer.php:77
+#: inc\customizer.php:77
 msgid "Hero background image"
 msgstr ""
 
-#: inc/customizer.php:78
+#: inc\customizer.php:78
 msgid "A wide photo — a lobby, a room or a skyline. Shown behind the headline and search bar."
 msgstr ""
 
-#: inc/customizer.php:88
+#: inc\customizer.php:88
 msgid "Popular searches"
 msgstr ""
 
-#: inc/customizer.php:89
+#: inc\customizer.php:89
 msgid "One per line, shown as pills under the search bar. Use \"Label | destination-slug\" to point a pill at a destination."
 msgstr ""
 
-#: inc/customizer.php:96
+#: inc\customizer.php:96
 msgid "Booking promises"
 msgstr ""
 
-#: inc/customizer.php:98
+#: inc\customizer.php:98
 msgid "The four promises under the hero. Clear a title to drop that promise. Only claim what the hotels actually honour."
 msgstr ""
 
-#: inc/customizer.php:108
+#: inc\customizer.php:108
 msgid "Promise %d title"
 msgstr ""
 
-#: inc/customizer.php:119
+#: inc\customizer.php:119
 msgid "Promise %d text"
 msgstr ""
 
-#: inc/customizer.php:127
+#: inc\customizer.php:127
 msgid "Homepage sections"
 msgstr ""
 
-#: inc/customizer.php:132
+#: inc\customizer.php:132
 msgid "Hotels eyebrow"
 msgstr ""
 
-#: inc/customizer.php:133
+#: inc\customizer.php:133
 msgid "Hotels heading"
 msgstr ""
 
-#: inc/customizer.php:134
+#: inc\customizer.php:134
 msgid "Destinations eyebrow"
 msgstr ""
 
-#: inc/customizer.php:135
+#: inc\customizer.php:135
 msgid "Destinations heading"
 msgstr ""
 
-#: inc/customizer.php:136
+#: inc\customizer.php:136
 msgid "Photo band eyebrow"
 msgstr ""
 
-#: inc/customizer.php:137
+#: inc\customizer.php:137
 msgid "Photo band statement"
 msgstr ""
 
-#: inc/customizer.php:138
+#: inc\customizer.php:138
 msgid "Map eyebrow"
 msgstr ""
 
-#: inc/customizer.php:138 inc/template-tags.php:209
+#: inc\customizer.php:138 inc\template-tags.php:209
 msgid "Our map"
 msgstr ""
 
-#: inc/customizer.php:139
+#: inc\customizer.php:139
 msgid "Map heading"
 msgstr ""
 
-#: inc/customizer.php:139 inc/template-tags.php:210
+#: inc\customizer.php:139 inc\template-tags.php:210
 msgid "Areas we cover"
 msgstr ""
 
-#: inc/customizer.php:155
+#: inc\customizer.php:155
 msgid "Photo band image (above the hotels)"
 msgstr ""
 
-#: inc/customizer.php:156
+#: inc\customizer.php:156
 msgid "Second photo band image (above the map)"
 msgstr ""
 
-#: inc/customizer.php:172
+#: inc\customizer.php:172
 msgid "Show the hotels section"
 msgstr ""
 
-#: inc/customizer.php:173
+#: inc\customizer.php:173
 msgid "Show the destinations section"
 msgstr ""
 
-#: inc/customizer.php:174
+#: inc\customizer.php:174
 msgid "Show the coverage map"
 msgstr ""
 
-#: inc/customizer.php:191
+#: inc\customizer.php:191
 msgid "Booking"
 msgstr ""
 
-#: inc/customizer.php:193
+#: inc\customizer.php:193
 msgid "A room is held while it sits in a guest's cart, and booked once their order is paid for. Placing an order does not take the dates on its own."
 msgstr ""
 
-#: inc/customizer.php:201
+#: inc\customizer.php:201
 msgid "Cart hold (minutes)"
 msgstr ""
 
-#: inc/customizer.php:202
+#: inc\customizer.php:202
 msgid "Dates are held for this long after a room is added to the cart."
 msgstr ""
 
-#: inc/customizer.php:213
+#: inc\customizer.php:213
 msgid "Unpaid order expiry (minutes)"
 msgstr ""
 
-#: inc/customizer.php:214
+#: inc\customizer.php:214
 msgid "An unpaid order does not keep its rooms — the dates go back on sale the moment it is placed, and are only booked once the order is paid. This is how long the booking waits before it is marked cancelled on the Bookings screen."
 msgstr ""
 
-#: inc/customizer.php:222
+#: inc\customizer.php:222
 msgid "Google Maps"
 msgstr ""
 
-#: inc/customizer.php:224
+#: inc\customizer.php:224
 msgid "Paste a Google Maps JavaScript API key to show interactive maps on hotel pages. Without a key the theme shows a styled placeholder that links to Google Maps."
 msgstr ""
 
-#: inc/customizer.php:232
+#: inc\customizer.php:232
 msgid "Google Maps API key"
 msgstr ""
 
-#: inc/customizer.php:239
+#: inc\customizer.php:239
 msgid "Header"
 msgstr ""
 
-#: inc/customizer.php:241
+#: inc\customizer.php:241
 msgid "The links beside the account control — a \"Sign in\" button for a visitor, a profile icon for a member. Menus themselves live under Appearance > Menus."
 msgstr ""
 
-#: inc/customizer.php:249
+#: inc\customizer.php:249
 msgid "Support link"
 msgstr ""
 
-#: inc/customizer.php:250
+#: inc\customizer.php:250
 msgid "Leave empty to hide it."
 msgstr ""
 
-#: inc/customizer.php:260
+#: inc\customizer.php:260
 msgid "Support link text"
 msgstr ""
 
-#: inc/customizer.php:267
+#: inc\customizer.php:267
 msgid "Search results"
 msgstr ""
 
-#: inc/customizer.php:269
+#: inc\customizer.php:269
 msgid "The \"Find a room\" page. It prints its own header — a navy band with the wordmark, the account button and the search bar."
 msgstr ""
 
-#: inc/customizer.php:277
+#: inc\customizer.php:277
 msgid "Line beside the wordmark"
 msgstr ""
 
-#: inc/customizer.php:278
+#: inc\customizer.php:278
 msgid "Leave empty to show the wordmark on its own."
 msgstr ""
 
-#: inc/customizer.php:287
+#: inc\customizer.php:287
 msgid "The banner and the small print on the checkout page. Only promise what the hotels actually honour — the line under the Book now button is the last thing a guest reads before paying."
 msgstr ""
 
-#: inc/customizer.php:291
+#: inc\customizer.php:291
 msgid "Banner eyebrow"
 msgstr ""
 
-#: inc/customizer.php:292
+#: inc\customizer.php:292
 msgid "Header reassurance"
 msgstr ""
 
-#: inc/customizer.php:293
+#: inc\customizer.php:293
 msgid "Under the Book now button"
 msgstr ""
 
-#: inc/customizer.php:293 woocommerce/checkout/payment.php:59
+#: inc\customizer.php:293 woocommerce\checkout\payment.php:59
 msgid "Free cancellation until 24 hours before check-in."
 msgstr ""
 
-#: inc/customizer.php:313
+#: inc\customizer.php:313
 msgid "Banner photo"
 msgstr ""
 
-#: inc/customizer.php:314
+#: inc\customizer.php:314
 msgid "A wide reception or check-in photo. The theme ships one, so this can stay empty."
 msgstr ""
 
-#: inc/customizer.php:324
+#: inc\customizer.php:324
 msgid "Booking terms link"
 msgstr ""
 
-#: inc/customizer.php:325
+#: inc\customizer.php:325
 msgid "Only used when no terms page is set in WooCommerce > Settings > Advanced."
 msgstr ""
 
-#: inc/customizer.php:332
+#: inc\customizer.php:332
 msgid "Sign in and sign up"
 msgstr ""
 
-#: inc/customizer.php:334
+#: inc\customizer.php:334
 msgid "The photo panel beside the two account forms. The figures are yours to stand behind — clear either one and its column disappears rather than showing a number nobody can back up."
 msgstr ""
 
-#: inc/customizer.php:341
+#: inc\customizer.php:341
 msgid "Sign in headline"
 msgstr ""
 
-#: inc/customizer.php:342
+#: inc\customizer.php:342
 msgid "Sign up headline"
 msgstr ""
 
-#: inc/customizer.php:343
+#: inc\customizer.php:343
 msgid "First figure"
 msgstr ""
 
-#: inc/customizer.php:344
+#: inc\customizer.php:344
 msgid "First figure label"
 msgstr ""
 
-#: inc/customizer.php:345
+#: inc\customizer.php:345
 msgid "Second figure"
 msgstr ""
 
-#: inc/customizer.php:346
+#: inc\customizer.php:346
 msgid "Second figure label"
 msgstr ""
 
-#: inc/customizer.php:373
+#: inc\customizer.php:373
 msgid "Let guests create accounts"
 msgstr ""
 
-#: inc/customizer.php:374
+#: inc\customizer.php:374
 msgid "Off replaces the sign-up form with a short note, and leaves sign-in working for members who already have an account."
 msgstr ""
 
-#: inc/customizer.php:389
+#: inc\customizer.php:389
 msgid "Logo on these pages"
 msgstr ""
 
-#: inc/customizer.php:390
+#: inc\customizer.php:390
 msgid "The full-colour version of your logo — these pages are white, so the light one used over the hero would disappear. The theme ships one, so this can stay empty."
 msgstr ""
 
-#: inc/customizer.php:399
+#: inc\customizer.php:399
 msgid "Sign in photo"
 msgstr ""
 
-#: inc/customizer.php:400
+#: inc\customizer.php:400
 msgid "Tall crops read best — the panel is a full-height column on a desktop, and at least 700 × 900 keeps it sharp. The theme ships one, so this can stay empty."
 msgstr ""
 
-#: inc/customizer.php:403
+#: inc\customizer.php:403
 msgid "Sign up photo"
 msgstr ""
 
-#: inc/customizer.php:404
+#: inc\customizer.php:404
 msgid "The same again for the sign-up page. Choose a different picture from the sign-in one."
 msgstr ""
 
-#: inc/customizer.php:429
+#: inc\customizer.php:429
 msgid "Contact page"
 msgstr ""
 
-#: inc/customizer.php:431
+#: inc\customizer.php:431
 msgid "The \"Contact us\" page, and the contact details the footer shows. Clear a channel to drop its card — an empty one is worse than none. The phone, email and address are shared with the footer."
 msgstr ""
 
-#: inc/customizer.php:439
+#: inc\customizer.php:439
 msgid "Written however you want it read — spaces and brackets are stripped out of the dial link."
 msgstr ""
 
-#: inc/customizer.php:440
+#: inc\customizer.php:440
 msgid "Under the phone number"
 msgstr ""
 
-#: inc/customizer.php:441
+#: inc\customizer.php:441
 msgid "WhatsApp number"
 msgstr ""
 
-#: inc/customizer.php:441
+#: inc\customizer.php:441
 msgid "In full, with the country code — it becomes a wa.me link."
 msgstr ""
 
-#: inc/customizer.php:442
+#: inc\customizer.php:442
 msgid "Under the WhatsApp number"
 msgstr ""
 
-#: inc/customizer.php:444
+#: inc\customizer.php:444
 msgid "Under the email address"
 msgstr ""
 
-#: inc/customizer.php:462
+#: inc\customizer.php:462
 msgid "Opening paragraph"
 msgstr ""
 
-#: inc/customizer.php:467
+#: inc\customizer.php:467
 msgid "Office address"
 msgstr ""
 
-#: inc/customizer.php:469
+#: inc\customizer.php:469
 msgid "One line per line, as you would write it on an envelope. It is the map pin, the directions link and the line in the footer."
 msgstr ""
 
-#: inc/customizer.php:472
+#: inc\customizer.php:472
 msgid "Opening hours"
 msgstr ""
 
-#: inc/customizer.php:474
+#: inc\customizer.php:474
 msgid "One row per line, \"Days | Times\" — for example \"Monday — Saturday | 9:00 am — 6:00 pm\". The first row is also the line beside the phone number at the top of the page. Left empty, the page shows no hours."
 msgstr ""
 
-#: inc/customizer.php:496
+#: inc\customizer.php:496
 msgid "Photo beside the headline"
 msgstr ""
 
-#: inc/customizer.php:497
+#: inc\customizer.php:497
 msgid "Your office, your reception, your team. No photo ships for this page — leave it empty and the headline runs the full width rather than sitting beside somebody else's building."
 msgstr ""
 
-#: inc/customizer.php:517
+#: inc\customizer.php:517
 msgid "Find your office"
 msgstr ""
 
-#: inc/customizer.php:518
+#: inc\customizer.php:518
 msgid "Search for the office and the fields below fill themselves in."
 msgstr ""
 
-#: inc/customizer.php:530
+#: inc\customizer.php:530
 msgid "Latitude (optional)"
 msgstr ""
 
-#: inc/customizer.php:530
+#: inc\customizer.php:530
 msgid "Only needed when the address alone puts the pin in the wrong place."
 msgstr ""
 
-#: inc/customizer.php:531
+#: inc\customizer.php:531
 msgid "Longitude (optional)"
 msgstr ""
 
-#: inc/customizer.php:557 inc/admin/metabox-hotel-details.php:148
+#: inc\customizer.php:557 inc\admin\metabox-hotel-details.php:148
 msgid "Google Maps link"
 msgstr ""
 
-#: inc/customizer.php:558
+#: inc\customizer.php:558
 msgid "Optional. Open your office in Google Maps, press Share and paste the link here — tapping the map then opens exactly that place. Leave it empty and the map opens a search for your address."
 msgstr ""
 
-#: inc/customizer.php:568 inc/admin/metabox-hotel-details.php:166
+#: inc\customizer.php:568 inc\admin\metabox-hotel-details.php:166
 msgid "Map zoom"
 msgstr ""
 
-#: inc/customizer.php:569
+#: inc\customizer.php:569
 msgid "Higher is closer. 16 shows the street, 13 the district."
 msgstr ""
 
-#: inc/customizer.php:577
+#: inc\customizer.php:582
+msgid "About page"
+msgstr ""
+
+#: inc\customizer.php:584
+msgid "The \"About us\" page. Clear a field to leave that line off the page."
+msgstr ""
+
+#: inc\customizer.php:592
+msgid "Introduction"
+msgstr ""
+
+#: inc\customizer.php:593
+msgid "Brand name (beside the logo)"
+msgstr ""
+
+#: inc\customizer.php:594
+msgid "Group name (under \"Powered by\")"
+msgstr ""
+
+#: inc\customizer.php:595
+msgid "Under the group name"
+msgstr ""
+
+#: inc\customizer.php:596
+msgid "\"Who we are\" heading"
+msgstr ""
+
+#: inc\customizer.php:597
+msgid "\"Who we are\" text"
+msgstr ""
+
+#: inc\customizer.php:597
+msgid "A blank line starts a new paragraph."
+msgstr ""
+
+#: inc\customizer.php:598
+msgid "Group card heading"
+msgstr ""
+
+#: inc\customizer.php:599
+msgid "Group card text"
+msgstr ""
+
+#: inc\customizer.php:600
+msgid "\"Why book direct\" heading"
+msgstr ""
+
+#: inc\customizer.php:601
+msgid "Reasons to book direct"
+msgstr ""
+
+#: inc\customizer.php:601
+msgid "One per line, as \"Title | text\". They are numbered for you."
+msgstr ""
+
+#: inc\customizer.php:603
+msgid "Our vision (the large statement)"
+msgstr ""
+
+#: inc\customizer.php:604
+msgid "Under the vision"
+msgstr ""
+
+#: inc\customizer.php:605
+msgid "Services heading"
+msgstr ""
+
+#: inc\customizer.php:607
+msgid "Services"
+msgstr ""
+
+#: inc\customizer.php:607
+msgid "One per line, as \"icon | Title | text\". The icon is optional; an unknown one shows a tick. Icons: %s"
+msgstr ""
+
+#: inc\customizer.php:608
+msgid "Closing panel heading"
+msgstr ""
+
+#: inc\customizer.php:609
+msgid "Closing panel text"
+msgstr ""
+
+#: inc\customizer.php:630
+msgid "Logo beside the brand name"
+msgstr ""
+
+#: inc\customizer.php:631
+msgid "Leave empty to use the Roova mark that ships with the theme."
+msgstr ""
+
+#: inc\customizer.php:638
 msgid "Social links"
 msgstr ""
 
-#: inc/customizer.php:579
+#: inc\customizer.php:640
 msgid "Full links to your own accounts. An empty one is left off the page rather than pointing at a profile that is not yours."
 msgstr ""
 
-#: inc/customizer.php:599 inc/setup.php:195
+#: inc\customizer.php:660 inc\setup.php:195
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:601
+#: inc\customizer.php:662
 msgid "The phone, email and address the footer shows are set under Contact page. Column links live under Appearance > Menus."
 msgstr ""
 
-#: inc/customizer.php:605
+#: inc\customizer.php:666
 msgid "Footer tagline"
 msgstr ""
 
-#: inc/customizer.php:606
+#: inc\customizer.php:667
 msgid "Column 1 heading"
 msgstr ""
 
-#: inc/customizer.php:607
+#: inc\customizer.php:668
 msgid "Column 2 heading"
 msgstr ""
 
-#: inc/customizer.php:608
+#: inc\customizer.php:669
 msgid "Column 3 heading"
 msgstr ""
 
-#: inc/customizer.php:609
+#: inc\customizer.php:670
 msgid "Bottom-right note"
 msgstr ""
 
-#: inc/customizer.php:648 inc/products/register.php:164
+#: inc\customizer.php:709 inc\products\register.php:164
 msgid "Searching…"
 msgstr ""
 
-#: inc/customizer.php:649
+#: inc\customizer.php:710
 msgid "Address, pin and zoom updated below."
 msgstr ""
 
-#: inc/customizer.php:650 inc/products/register.php:166
+#: inc\customizer.php:711 inc\products\register.php:166
 msgid "Google Maps found nothing for that. Try the street address, or drag the pin instead."
 msgstr ""
 
-#: inc/customizer.php:651
+#: inc\customizer.php:712
 msgid "No address at that point — the pin was still moved."
 msgstr ""
 
-#: inc/customizer.php:652 inc/products/register.php:168
+#: inc\customizer.php:713 inc\products\register.php:168
 msgid "The map could not load. Check the Google Maps API key and that Maps JavaScript and Geocoding are enabled for it."
 msgstr ""
 
-#: inc/destination.php:498
+#: inc\destination.php:498
 msgid "All"
 msgstr ""
 
-#: inc/destination.php:584
+#: inc\destination.php:584
 msgid "%1$s · from %2$s"
 msgstr ""
 
-#: inc/destination.php:586
+#: inc\destination.php:586
 msgid "From %s"
 msgstr ""
 
-#: inc/destination.php:591
+#: inc\destination.php:591
 msgid "Our hotel"
 msgstr ""
 
-#: inc/destination.php:662
+#: inc\destination.php:662
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/destination.php:663 inc/setup.php:111
+#: inc\destination.php:663 inc\setup.php:111
 msgid "Home"
 msgstr ""
 
-#: inc/destination.php:680
+#: inc\destination.php:680
 msgid "%1$s hotel in %2$s"
 msgid_plural "%1$s hotels in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/destination.php:746
+#: inc\destination.php:746
 msgid "Where we put our guests in %s"
 msgstr ""
 
-#: inc/destination.php:749
+#: inc\destination.php:749
 msgid "See all availability"
 msgstr ""
 
-#: inc/destination.php:765
+#: inc\destination.php:765
 msgid "No hotels in %s yet. Try another destination."
 msgstr ""
 
-#: inc/destination.php:792
+#: inc\destination.php:792
 msgid "Open %s in Google Maps"
 msgstr ""
 
-#: inc/destination.php:875
+#: inc\destination.php:875
 msgid "Around the hotel"
 msgstr ""
 
-#: inc/destination.php:877
+#: inc\destination.php:877
 msgid "Discover %s"
 msgstr ""
 
-#: inc/destination.php:891
+#: inc\destination.php:891
 msgid "Explore more in %s"
 msgstr ""
 
-#: inc/destination.php:921 inc/template-tags.php:862 inc/admin/metabox-hotel-details.php:255
+#: inc\destination.php:921 inc\template-tags.php:862 inc\admin\metabox-hotel-details.php:255
 msgid "Popular landmarks"
 msgstr ""
 
-#: inc/destination.php:922
+#: inc\destination.php:922
 msgid "What guests go out for"
 msgstr ""
 
-#: inc/destination.php:971
+#: inc\destination.php:971
 msgid "On the map"
 msgstr ""
 
-#: inc/destination.php:972
+#: inc\destination.php:972
 msgid "Our hotels and the landmarks around them"
 msgstr ""
 
-#: inc/destination.php:1042
+#: inc\destination.php:1042
 msgid "Each place above opens in Google Maps."
 msgstr ""
 
-#: inc/destination.php:1063
+#: inc\destination.php:1063
 msgid "Choose a destination"
 msgstr ""
 
-#: inc/destination.php:1074 inc/admin/amenity-icons.php:392
+#: inc\destination.php:1074 inc\admin\amenity-icons.php:392
 msgid "No destinations yet."
 msgstr ""
 
-#: inc/helpers.php:36
+#: inc\helpers.php:36
 msgid "Best Rate Guarantee"
 msgstr ""
 
-#: inc/helpers.php:37
+#: inc\helpers.php:37
 msgid "Book direct and we match — or beat — any lower rate you find elsewhere."
 msgstr ""
 
-#: inc/helpers.php:41
+#: inc\helpers.php:41
 msgid "Zero Booking Fees"
 msgstr ""
 
-#: inc/helpers.php:42
+#: inc\helpers.php:42
 msgid "No hidden service charges or OTA mark-ups added at checkout."
 msgstr ""
 
-#: inc/helpers.php:46
+#: inc\helpers.php:46
 msgid "Instant Confirmation"
 msgstr ""
 
-#: inc/helpers.php:47
+#: inc\helpers.php:47
 msgid "Your room is held the moment you pay — no waiting on an email."
 msgstr ""
 
-#: inc/helpers.php:51
+#: inc\helpers.php:51
 msgid "24/7 Local Support"
 msgstr ""
 
-#: inc/helpers.php:52
+#: inc\helpers.php:52
 msgid "Reach our Malaysia-based team by phone or WhatsApp, any hour."
 msgstr ""
 
-#: inc/icons.php:27
+#: inc\icons.php:27
 msgid "Wi-Fi"
 msgstr ""
 
-#: inc/icons.php:28
+#: inc\icons.php:28
 msgid "Telephone"
 msgstr ""
 
-#: inc/icons.php:29
+#: inc\icons.php:29
 msgid "Front desk [24-hour]"
 msgstr ""
 
-#: inc/icons.php:30
+#: inc\icons.php:30
 msgid "Concierge"
 msgstr ""
 
-#: inc/icons.php:31
+#: inc\icons.php:31
 msgid "Room service"
 msgstr ""
 
-#: inc/icons.php:32
+#: inc\icons.php:32
 msgid "Daily housekeeping"
 msgstr ""
 
-#: inc/icons.php:33
+#: inc\icons.php:33
 msgid "Laundry"
 msgstr ""
 
-#: inc/icons.php:34
+#: inc\icons.php:34
 msgid "Luggage storage"
 msgstr ""
 
-#: inc/icons.php:35
+#: inc\icons.php:35
 msgid "Business center"
 msgstr ""
 
-#: inc/icons.php:36
+#: inc\icons.php:36
 msgid "Meeting room"
 msgstr ""
 
-#: inc/icons.php:37
+#: inc\icons.php:37
 msgid "Languages spoken"
 msgstr ""
 
-#: inc/icons.php:38
+#: inc\icons.php:38
 msgid "Currency exchange"
 msgstr ""
 
-#: inc/icons.php:39
+#: inc\icons.php:39
 msgid "ATM"
 msgstr ""
 
-#: inc/icons.php:42
+#: inc\icons.php:42
 msgid "Car park"
 msgstr ""
 
-#: inc/icons.php:43
+#: inc\icons.php:43
 msgid "Airport shuttle"
 msgstr ""
 
-#: inc/icons.php:44
+#: inc\icons.php:44
 msgid "EV charging"
 msgstr ""
 
-#: inc/icons.php:45
+#: inc\icons.php:45
 msgid "Elevator"
 msgstr ""
 
-#: inc/icons.php:46
+#: inc\icons.php:46
 msgid "Wheelchair accessible"
 msgstr ""
 
-#: inc/icons.php:47
+#: inc\icons.php:47
 msgid "Security [24-hour]"
 msgstr ""
 
-#: inc/icons.php:48
+#: inc\icons.php:48
 msgid "Smoking area"
 msgstr ""
 
-#: inc/icons.php:49
+#: inc\icons.php:49
 msgid "Non-smoking"
 msgstr ""
 
-#: inc/icons.php:50
+#: inc\icons.php:50
 msgid "Pets allowed"
 msgstr ""
 
-#: inc/icons.php:51
+#: inc\icons.php:51
 msgid "Family friendly"
 msgstr ""
 
-#: inc/icons.php:52 inc/template-tags.php:383
+#: inc\icons.php:52 inc\template-tags.php:383
 msgid "Children"
 msgstr ""
 
-#: inc/icons.php:55
+#: inc\icons.php:55
 msgid "Breakfast"
 msgstr ""
 
-#: inc/icons.php:57
+#: inc\icons.php:57
 msgid "Bar"
 msgstr ""
 
-#: inc/icons.php:58
+#: inc\icons.php:58
 msgid "Coffee / tea maker"
 msgstr ""
 
-#: inc/icons.php:59
+#: inc\icons.php:59
 msgid "Kettle"
 msgstr ""
 
-#: inc/icons.php:60
+#: inc\icons.php:60
 msgid "Minibar"
 msgstr ""
 
-#: inc/icons.php:61
+#: inc\icons.php:61
 msgid "Refrigerator"
 msgstr ""
 
-#: inc/icons.php:62
+#: inc\icons.php:62
 msgid "Kitchenette"
 msgstr ""
 
-#: inc/icons.php:63
+#: inc\icons.php:63
 msgid "Drinking water"
 msgstr ""
 
-#: inc/icons.php:66
+#: inc\icons.php:66
 msgid "Swimming pool"
 msgstr ""
 
-#: inc/icons.php:67
+#: inc\icons.php:67
 msgid "Fitness center"
 msgstr ""
 
-#: inc/icons.php:68
+#: inc\icons.php:68
 msgid "Spa"
 msgstr ""
 
-#: inc/icons.php:69
+#: inc\icons.php:69
 msgid "Beach nearby"
 msgstr ""
 
-#: inc/icons.php:70
+#: inc\icons.php:70
 msgid "Garden"
 msgstr ""
 
-#: inc/icons.php:71
+#: inc\icons.php:71
 msgid "Terrace"
 msgstr ""
 
-#: inc/icons.php:72
+#: inc\icons.php:72
 msgid "BBQ facilities"
 msgstr ""
 
-#: inc/icons.php:73
+#: inc\icons.php:73
 msgid "Playground"
 msgstr ""
 
-#: inc/icons.php:76
+#: inc\icons.php:76
 msgid "Air conditioning"
 msgstr ""
 
-#: inc/icons.php:77
+#: inc\icons.php:77
 msgid "Heating"
 msgstr ""
 
-#: inc/icons.php:78
+#: inc\icons.php:78
 msgid "Television"
 msgstr ""
 
-#: inc/icons.php:79
+#: inc\icons.php:79
 msgid "Bathtub"
 msgstr ""
 
-#: inc/icons.php:80
+#: inc\icons.php:80
 msgid "Shower"
 msgstr ""
 
-#: inc/icons.php:81
+#: inc\icons.php:81
 msgid "Private bathroom"
 msgstr ""
 
-#: inc/icons.php:82
+#: inc\icons.php:82
 msgid "Free toiletries"
 msgstr ""
 
-#: inc/icons.php:83
+#: inc\icons.php:83
 msgid "Hairdryer"
 msgstr ""
 
-#: inc/icons.php:84
+#: inc\icons.php:84
 msgid "Mirror"
 msgstr ""
 
-#: inc/icons.php:85
+#: inc\icons.php:85
 msgid "Slippers"
 msgstr ""
 
-#: inc/icons.php:86
+#: inc\icons.php:86
 msgid "Fresh towels"
 msgstr ""
 
-#: inc/icons.php:87
+#: inc\icons.php:87
 msgid "In-room safe"
 msgstr ""
 
-#: inc/icons.php:88
+#: inc\icons.php:88
 msgid "Work desk"
 msgstr ""
 
-#: inc/icons.php:89
+#: inc\icons.php:89
 msgid "Wardrobe"
 msgstr ""
 
-#: inc/icons.php:90
+#: inc\icons.php:90
 msgid "Iron"
 msgstr ""
 
-#: inc/icons.php:91
+#: inc\icons.php:91
 msgid "Balcony"
 msgstr ""
 
-#: inc/icons.php:92
+#: inc\icons.php:92
 msgid "Window that opens"
 msgstr ""
 
-#: inc/icons.php:93
+#: inc\icons.php:93
 msgid "Soundproof"
 msgstr ""
 
-#: inc/icons.php:94
+#: inc\icons.php:94
 msgid "Bed"
 msgstr ""
 
-#: inc/icons.php:95
+#: inc\icons.php:95
 msgid "Seating area"
 msgstr ""
 
-#: inc/icons.php:96 inc/admin/metabox-room-details.php:120
+#: inc\icons.php:96 inc\admin\metabox-room-details.php:120
 msgid "City view"
 msgstr ""
 
-#: inc/icons.php:97
+#: inc\icons.php:97
 msgid "Sea view"
 msgstr ""
 
-#: inc/icons.php:98
+#: inc\icons.php:98
 msgid "Mountain view"
 msgstr ""
 
-#: inc/icons.php:99
+#: inc\icons.php:99
 msgid "Key card access"
 msgstr ""
 
-#: inc/icons.php:102
+#: inc\icons.php:102
 msgid "Room size"
 msgstr ""
 
-#: inc/icons.php:104
+#: inc\icons.php:104
 msgid "Dates"
 msgstr ""
 
-#: inc/icons.php:105 inc/reviews.php:43 inc/template-tags.php:915 inc/template-tags.php:978 inc/admin/metabox-hotel-details.php:101
+#: inc\icons.php:105 inc\reviews.php:43 inc\template-tags.php:915 inc\template-tags.php:978 inc\admin\metabox-hotel-details.php:101
 msgid "Location"
 msgstr ""
 
-#: inc/icons.php:109
+#: inc\icons.php:109
 msgid "Expand"
 msgstr ""
 
-#: inc/icons.php:112
+#: inc\icons.php:112
 msgid "Information"
 msgstr ""
 
-#: inc/icons.php:113
+#: inc\icons.php:113
 msgid "Times"
 msgstr ""
 
-#: inc/icons.php:114
+#: inc\icons.php:114
 msgid "Offer"
 msgstr ""
 
-#: inc/icons.php:115
+#: inc\icons.php:115
 msgid "Continue"
 msgstr ""
 
-#: inc/icons.php:116 inc/admin/bookings-page.php:146
+#: inc\icons.php:116 inc\admin\bookings-page.php:146
 msgid "Confirmed"
 msgstr ""
 
-#: inc/icons.php:118
+#: inc\icons.php:118
 msgid "Message us"
 msgstr ""
 
-#: inc/icons.php:119
+#: inc\icons.php:119
 msgid "Copy"
 msgstr ""
 
-#: inc/icons.php:120
+#: inc\icons.php:120
 msgid "Get directions"
 msgstr ""
 
-#: inc/icons.php:123
+#: inc\icons.php:123
 msgid "Account"
 msgstr ""
 
-#: inc/icons.php:128 inc/order.php:291 inc/admin/bookings-page.php:236 inc/booking/class-roova-cart.php:585 inc/booking/class-roova-cart.php:799
+#: inc\icons.php:128 inc\order.php:291 inc\admin\bookings-page.php:236 inc\booking\class-roova-cart.php:585 inc\booking\class-roova-cart.php:799
 msgid "Check in"
 msgstr ""
 
-#: inc/icons.php:130
+#: inc\icons.php:130
 msgid "Download"
 msgstr ""
 
-#: inc/icons.php:131
+#: inc\icons.php:131
 msgid "Membership"
 msgstr ""
 
-#: inc/icons.php:132
+#: inc\icons.php:132
 msgid "Rating"
 msgstr ""
 
-#: inc/icons.php:133
+#: inc\icons.php:133
 msgid "Saved stay"
 msgstr ""
 
-#: inc/icons.php:136 inc/order.php:722 inc/reviews.php:1172
+#: inc\icons.php:136 inc\order.php:722 inc\reviews.php:1172
 msgid "Write a review"
 msgstr ""
 
-#: inc/icons.php:137 inc/icons.php:144
+#: inc\icons.php:137 inc\icons.php:144
 msgid "Cashback"
 msgstr ""
 
-#: inc/icons.php:138
+#: inc\icons.php:138
 msgid "Priority support"
 msgstr ""
 
-#: inc/icons.php:139 inc/vip.php:98
+#: inc\icons.php:139 inc\vip.php:98
 msgid "Flexible cancellation"
 msgstr ""
 
-#: inc/icons.php:145
+#: inc\icons.php:145
 msgid "Long stay"
 msgstr ""
 
-#: inc/icons.php:146
+#: inc\icons.php:146
 msgid "Weekday stay"
 msgstr ""
 
-#: inc/icons.php:147
+#: inc\icons.php:147
 msgid "Referral"
 msgstr ""
 
-#: inc/icons.php:148
+#: inc\icons.php:148
 msgid "Repeat booking"
 msgstr ""
 
-#: inc/icons.php:149
+#: inc\icons.php:149
 msgid "Bonus"
 msgstr ""
 
-#: inc/icons.php:150
+#: inc\icons.php:150
 msgid "Earned"
 msgstr ""
 
-#: inc/icons.php:151
+#: inc\icons.php:151
 msgid "Redeemed"
 msgstr ""
 
-#: inc/icons.php:154
+#: inc\icons.php:154
 msgid "Secure"
 msgstr ""
 
-#: inc/icons.php:155
+#: inc\icons.php:155
 msgid "Online banking"
 msgstr ""
 
-#: inc/icons.php:156
+#: inc\icons.php:156
 msgid "Card"
 msgstr ""
 
-#: inc/icons.php:157
+#: inc\icons.php:157
 msgid "E-wallet"
 msgstr ""
 
-#: inc/icons.php:158
+#: inc\icons.php:158
 msgid "Pay at the hotel"
 msgstr ""
 
-#: inc/icons.php:161
+#: inc\icons.php:161
 msgid "Best rate"
 msgstr ""
 
-#: inc/icons.php:162
+#: inc\icons.php:162
 msgid "No booking fees"
 msgstr ""
 
-#: inc/icons.php:163
+#: inc\icons.php:163
 msgid "Instant confirmation"
 msgstr ""
 
-#: inc/icons.php:292
+#: inc\icons.php:292
 msgid "%d star hotel"
 msgid_plural "%d star hotel"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/likes.php:182
+#: inc\likes.php:182
 msgid "Sign in to save %s"
 msgstr ""
 
-#: inc/likes.php:198 inc/likes.php:242
+#: inc\likes.php:198 inc\likes.php:242
 msgid "Remove %s from your saved stays"
 msgstr ""
 
-#: inc/likes.php:199 inc/likes.php:244
+#: inc\likes.php:199 inc\likes.php:244
 msgid "Save %s to your stays"
 msgstr ""
 
-#: inc/likes.php:220
+#: inc\likes.php:220
 msgid "Sign in to save this stay."
 msgstr ""
 
-#: inc/likes.php:230
+#: inc\likes.php:230
 msgid "That stay could not be saved."
 msgstr ""
 
-#: inc/order.php:237
+#: inc\order.php:237
 msgid "Placed on %s"
 msgstr ""
 
-#: inc/order.php:253
+#: inc\order.php:253
 msgid "%s night"
 msgid_plural "%s nights"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/order.php:263
+#: inc\order.php:263
 msgid "%1$s at %2$s"
 msgstr ""
 
-#: inc/order.php:299 inc/admin/bookings-page.php:237 inc/booking/class-roova-cart.php:589 inc/booking/class-roova-cart.php:800
+#: inc\order.php:299 inc\admin\bookings-page.php:237 inc\booking\class-roova-cart.php:589 inc\booking\class-roova-cart.php:800
 msgid "Check out"
 msgstr ""
 
-#: inc/order.php:307 inc/booking/class-roova-cart.php:593 inc/booking/class-roova-cart.php:801
+#: inc\order.php:307 inc\booking\class-roova-cart.php:593 inc\booking\class-roova-cart.php:801
 msgid "Nights"
 msgstr ""
 
-#: inc/order.php:341
+#: inc\order.php:341
 msgid "Full name"
 msgstr ""
 
-#: inc/order.php:396
+#: inc\order.php:396
 msgid "Ref %s"
 msgstr ""
 
-#: inc/order.php:444
+#: inc\order.php:444
 msgid "Shipping"
 msgstr ""
 
-#: inc/order.php:502
+#: inc\order.php:502
 msgid "Discount"
 msgstr ""
 
-#: inc/order.php:507
+#: inc\order.php:507
 msgid "Discount (%s)"
 msgstr ""
 
-#: inc/order.php:560
+#: inc\order.php:560
 msgid "Total due"
 msgstr ""
 
-#: inc/order.php:564
+#: inc\order.php:564
 msgid "Order total"
 msgstr ""
 
-#: inc/order.php:567
+#: inc\order.php:567
 msgid "Total paid"
 msgstr ""
 
-#: inc/order.php:585
+#: inc\order.php:585
 msgid "Awaiting payment"
 msgstr ""
 
-#: inc/order.php:595
+#: inc\order.php:595
 msgid "Not paid"
 msgstr ""
 
-#: inc/order.php:607
+#: inc\order.php:607
 msgid "Paid in full · %s"
 msgstr ""
 
-#: inc/order.php:610
+#: inc\order.php:610
 msgid "Paid in full"
 msgstr ""
 
-#: inc/order.php:687
+#: inc\order.php:687
 msgid "Order again"
 msgstr ""
 
-#: inc/order.php:696 inc/template-tags.php:1543 inc/products/class-wc-product-hotel.php:60
+#: inc\order.php:696 inc\template-tags.php:1543 inc\products\class-wc-product-hotel.php:60
 msgid "View hotel"
 msgstr ""
 
-#: inc/order.php:710 inc/received.php:367
+#: inc\order.php:710 inc\received.php:367
 msgid "Download voucher"
 msgstr ""
 
-#: inc/received.php:304 woocommerce/checkout/thankyou.php:56
+#: inc\received.php:304 woocommerce\checkout\thankyou.php:56
 msgid "Order number"
 msgstr ""
 
-#: inc/received.php:309 woocommerce/checkout/thankyou.php:60
+#: inc\received.php:309 woocommerce\checkout\thankyou.php:60
 msgid "Date"
 msgstr ""
 
-#: inc/received.php:319 inc/admin/bookings-page.php:240 inc/admin/order-metabox.php:56
+#: inc\received.php:319 inc\admin\bookings-page.php:240 inc\admin\order-metabox.php:56
 msgid "Status"
 msgstr ""
 
-#: inc/received.php:377
+#: inc\received.php:377
 msgid "View order details"
 msgstr ""
 
-#: inc/received.php:444 inc/admin/metabox-hotel-details.php:122
+#: inc\received.php:444 inc\admin\metabox-hotel-details.php:122
 msgid "Address"
 msgstr ""
 
-#: inc/received.php:457 inc/template-tags.php:1047
+#: inc\received.php:457 inc\template-tags.php:1047
 msgid "Reception"
 msgstr ""
 
-#: inc/received.php:482
+#: inc\received.php:482
 msgid "Front desk"
 msgstr ""
 
-#: inc/received.php:485 inc/template-tags.php:1103
+#: inc\received.php:485 inc\template-tags.php:1103
 msgid "Check in from %1$s · check out by %2$s"
 msgstr ""
 
-#: inc/received.php:622
+#: inc\received.php:622
 msgid "%s confirms directly"
 msgstr ""
 
-#: inc/received.php:625
+#: inc\received.php:625
 msgid "The hotel has your booking and the number you gave us. They get in touch if anything about your arrival needs arranging."
 msgstr ""
 
-#: inc/received.php:631
+#: inc\received.php:631
 msgid "Two emails from us"
 msgstr ""
 
-#: inc/received.php:638
+#: inc\received.php:638
 msgid "The first is on its way now with this booking on it. A second follows as soon as your payment clears."
 msgstr ""
 
-#: inc/received.php:639
+#: inc\received.php:639
 msgid "The first is on its way now with this booking on it. A second follows once the hotel marks your stay complete."
 msgstr ""
 
-#: inc/received.php:652
+#: inc\received.php:652
 msgid "%s cashback after checkout"
 msgstr ""
 
-#: inc/received.php:658
+#: inc\received.php:658
 msgid "Your %1$s-night stay qualifies. It clears into your Roova balance on %2$s."
 msgstr ""
 
-#: inc/received.php:664
+#: inc\received.php:664
 msgid "Your %s-night stay qualifies. It clears into your Roova balance the day you check out."
 msgstr ""
 
-#: inc/review-us.php:201
+#: inc\review-us.php:201
 msgid "\"Review us\" email sent to the guest for %s."
 msgstr ""
 
-#: inc/reviews.php:42 inc/template-tags.php:914
+#: inc\reviews.php:42 inc\template-tags.php:914
 msgid "Cleanliness"
 msgstr ""
 
-#: inc/reviews.php:44 inc/template-tags.php:916
+#: inc\reviews.php:44 inc\template-tags.php:916
 msgid "Service"
 msgstr ""
 
-#: inc/reviews.php:405
+#: inc\reviews.php:405
 msgid "Sign in to write a review."
 msgstr ""
 
-#: inc/reviews.php:411
+#: inc\reviews.php:411
 msgid "Reviews are for stays you have completed, and one per hotel."
 msgstr ""
 
-#: inc/reviews.php:444
+#: inc\reviews.php:444
 msgid "That review could not be saved. Please try again."
 msgstr ""
 
-#: inc/reviews.php:513
+#: inc\reviews.php:513
 msgid "%s out of 5"
 msgstr ""
 
-#: inc/reviews.php:750
+#: inc\reviews.php:750
 msgid "That hotel could not be found."
 msgstr ""
 
-#: inc/reviews.php:777
+#: inc\reviews.php:777
 msgid "Rate all three — cleanliness, location and service."
 msgstr ""
 
-#: inc/reviews.php:833
+#: inc\reviews.php:833
 msgid "Room, bathroom, linens"
 msgstr ""
 
-#: inc/reviews.php:837
+#: inc\reviews.php:837
 msgid "Getting around, what's nearby"
 msgstr ""
 
-#: inc/reviews.php:841
+#: inc\reviews.php:841
 msgid "Staff, check-in, responsiveness"
 msgstr ""
 
-#: inc/reviews.php:936
+#: inc\reviews.php:936
 msgid "Guest reviews"
 msgstr ""
 
-#: inc/reviews.php:942
+#: inc\reviews.php:942
 msgid "%s review from a verified stay"
 msgid_plural "%s reviews from verified stays"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/reviews.php:947
+#: inc\reviews.php:947
 msgid "Nothing published yet — yours is the first."
 msgstr ""
 
-#: inc/reviews.php:949
+#: inc\reviews.php:949
 msgid "No reviews yet — yours would be the first."
 msgstr ""
 
-#: inc/reviews.php:958 inc/reviews.php:1175
+#: inc\reviews.php:958 inc\reviews.php:1175
 msgid "/ 5 overall"
 msgstr ""
 
-#: inc/reviews.php:978
+#: inc\reviews.php:978
 msgid "Thank you — your review has been sent, and appears once it is approved."
 msgstr ""
 
-#: inc/reviews.php:995
+#: inc\reviews.php:995
 msgid "What travellers say"
 msgstr ""
 
-#: inc/reviews.php:999 inc/template-tags.php:1294
+#: inc\reviews.php:999 inc\template-tags.php:1294
 msgid "Sort"
 msgstr ""
 
-#: inc/reviews.php:1002
+#: inc\reviews.php:1002
 msgid "Most recent"
 msgstr ""
 
-#: inc/reviews.php:1003
+#: inc\reviews.php:1003
 msgid "Highest rated"
 msgstr ""
 
-#: inc/reviews.php:1004
+#: inc\reviews.php:1004
 msgid "Lowest rated"
 msgstr ""
 
-#: inc/reviews.php:1046
+#: inc\reviews.php:1046
 msgid "Show more reviews"
 msgstr ""
 
-#: inc/reviews.php:1063 inc/admin/bookings-page.php:234
+#: inc\reviews.php:1063 inc\admin\bookings-page.php:234
 msgid "Guest"
 msgstr ""
 
-#: inc/reviews.php:1077
+#: inc\reviews.php:1077
 msgid "Verified stay"
 msgstr ""
 
-#: inc/reviews.php:1106
+#: inc\reviews.php:1106
 msgid "Waiting to be published. Only you can see this."
 msgstr ""
 
-#: inc/reviews.php:1137
+#: inc\reviews.php:1137
 msgid "Sign in to the account you booked with to write your review."
 msgstr ""
 
-#: inc/reviews.php:1138
+#: inc\reviews.php:1138
 msgid "Reviews are written by guests who have stayed here. Sign in to see whether you can add yours."
 msgstr ""
 
-#: inc/reviews.php:1139
+#: inc\reviews.php:1139
 msgid "Reviews are written by guests who have completed a stay here. Yours will open once you check out."
 msgstr ""
 
-#: inc/reviews.php:1140
+#: inc\reviews.php:1140
 msgid "Thanks — you have already reviewed this hotel."
 msgstr ""
 
-#: inc/reviews.php:1217
+#: inc\reviews.php:1217
 msgid "%1$s: %2$s out of 5"
 msgstr ""
 
-#: inc/reviews.php:1239
+#: inc\reviews.php:1239
 msgid "What stood out? Tell other travellers about the room, the staff and the neighbourhood…"
 msgstr ""
 
-#: inc/reviews.php:1249
+#: inc\reviews.php:1249
 msgid "Published under your name and checked against your booking."
 msgstr ""
 
-#: inc/reviews.php:1252
+#: inc\reviews.php:1252
 msgid "Submit review"
 msgstr ""
 
-#: inc/search.php:222 inc/template-tags.php:227 inc/template-tags.php:597
+#: inc\search.php:222 inc\template-tags.php:227 inc\template-tags.php:597
 msgid "%d hotel"
 msgid_plural "%d hotels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/search.php:268
+#: inc\search.php:268
 msgid "Recommended"
 msgstr ""
 
-#: inc/search.php:269
+#: inc\search.php:269
 msgid "Price · low to high"
 msgstr ""
 
-#: inc/search.php:270
+#: inc\search.php:270
 msgid "Price · high to low"
 msgstr ""
 
-#: inc/search.php:271 inc/admin/metabox-hotel-details.php:175
+#: inc\search.php:271 inc\admin\metabox-hotel-details.php:175
 msgid "Guest rating"
 msgstr ""
 
-#: inc/seo.php:108
+#: inc\seo.php:108
 msgid "Hotels in %s. Compare rooms and prices for your dates, see what is nearby on the map, and book online in minutes."
 msgstr ""
 
-#: inc/setup.php:44
+#: inc\setup.php:44
 msgid "Footer column 1"
 msgstr ""
 
-#: inc/setup.php:45
+#: inc\setup.php:45
 msgid "Footer column 2"
 msgstr ""
 
-#: inc/setup.php:46
+#: inc\setup.php:46
 msgid "Footer column 3"
 msgstr ""
 
-#: inc/setup.php:197
+#: inc\setup.php:197
 msgid "Shown in the footer columns."
 msgstr ""
 
-#: inc/template-tags.php:109
+#: inc\template-tags.php:109
 msgid "Popular:"
 msgstr ""
 
-#: inc/template-tags.php:213
+#: inc\template-tags.php:213
 msgid "Malaysia"
 msgstr ""
 
-#: inc/template-tags.php:214
+#: inc\template-tags.php:214
 msgid "Klang Valley"
 msgstr ""
 
-#: inc/template-tags.php:307
+#: inc\template-tags.php:307
 msgid "Hotel name"
 msgstr ""
 
-#: inc/template-tags.php:318
+#: inc\template-tags.php:318
 msgid "Destination or hotel name"
 msgstr ""
 
-#: inc/template-tags.php:324
+#: inc\template-tags.php:324
 msgid "Where are you going?"
 msgstr ""
 
-#: inc/template-tags.php:329
+#: inc\template-tags.php:329
 msgid "Search destinations or hotels"
 msgstr ""
 
-#: inc/template-tags.php:338
+#: inc\template-tags.php:338
 msgid "Check in — out"
 msgstr ""
 
-#: inc/template-tags.php:360
+#: inc\template-tags.php:360
 msgid "Rooms and guests"
 msgstr ""
 
-#: inc/template-tags.php:381 inc/admin/bookings-page.php:238 inc/admin/order-metabox.php:54
+#: inc\template-tags.php:381 inc\admin\bookings-page.php:238 inc\admin\order-metabox.php:54
 msgid "Rooms"
 msgstr ""
 
-#: inc/template-tags.php:382
+#: inc\template-tags.php:382
 msgid "Adults"
 msgstr ""
 
-#: inc/template-tags.php:390
+#: inc\template-tags.php:390
 msgid "Decrease %s"
 msgstr ""
 
-#: inc/template-tags.php:392
+#: inc\template-tags.php:392
 msgid "Increase %s"
 msgstr ""
 
-#: inc/template-tags.php:404
+#: inc\template-tags.php:404
 msgid "Update"
 msgstr ""
 
-#: inc/template-tags.php:479 inc/template-tags.php:1541
+#: inc\template-tags.php:479 inc\template-tags.php:1541
 msgid "No rooms free for these dates"
 msgstr ""
 
-#: inc/template-tags.php:528
+#: inc\template-tags.php:528
 msgid "Other hotels"
 msgstr ""
 
-#: inc/template-tags.php:548 inc/template-tags.php:694
+#: inc\template-tags.php:548 inc\template-tags.php:694
 msgid "from"
 msgstr ""
 
-#: inc/template-tags.php:664
+#: inc\template-tags.php:664
 msgid "Max %1$d kid (up to %2$d years)"
 msgid_plural "Max %1$d kids (up to %2$d years)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:688
+#: inc\template-tags.php:688
 msgid "Room photos and details"
 msgstr ""
 
-#: inc/template-tags.php:704
+#: inc\template-tags.php:704
 msgid "%1$s total for %2$s, %3$s"
 msgstr ""
 
-#: inc/template-tags.php:718
+#: inc\template-tags.php:718
 msgid "Takes up to %1$d adults and %2$d children per room."
 msgstr ""
 
-#: inc/template-tags.php:727
+#: inc\template-tags.php:727
 msgid "Already in your booking"
 msgstr ""
 
-#: inc/template-tags.php:732
+#: inc\template-tags.php:732
 msgid "Minimum stay of %d night."
 msgid_plural "Minimum stay of %d nights."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:737
+#: inc\template-tags.php:737
 msgid "Sold out for these dates"
 msgstr ""
 
-#: inc/template-tags.php:746
+#: inc\template-tags.php:746
 msgid "Only %d left"
 msgid_plural "Only %d left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:815
+#: inc\template-tags.php:815
 msgid "See every hotel in %s"
 msgstr ""
 
-#: inc/template-tags.php:863 inc/admin/metabox-hotel-details.php:263
+#: inc\template-tags.php:863 inc\admin\metabox-hotel-details.php:263
 msgid "Nearby landmarks"
 msgstr ""
 
-#: inc/template-tags.php:936 inc/template-tags.php:1491
+#: inc\template-tags.php:936 inc\template-tags.php:1491
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:1045
+#: inc\template-tags.php:1045
 msgid "Contact"
 msgstr ""
 
-#: inc/template-tags.php:1062
+#: inc\template-tags.php:1062
 msgid "Call the hotel directly about an early check-in, an airport transfer or anything else before you arrive."
 msgstr ""
 
-#: inc/template-tags.php:1080 inc/template-tags.php:1516 inc/products/class-wc-product-hotel.php:103
+#: inc\template-tags.php:1080 inc\template-tags.php:1516 inc\products\class-wc-product-hotel.php:103
 msgid "From"
 msgstr ""
 
-#: inc/template-tags.php:1090
+#: inc\template-tags.php:1090
 msgid "View your booking"
 msgstr ""
 
-#: inc/template-tags.php:1288
+#: inc\template-tags.php:1288
 msgid "%s hotel"
 msgid_plural "%s hotels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:1305 woocommerce/checkout/form-coupon.php:33 woocommerce/checkout/form-coupon.php:34
+#: inc\template-tags.php:1305 woocommerce\checkout\form-coupon.php:33 woocommerce\checkout\form-coupon.php:34
 msgid "Apply"
 msgstr ""
 
-#: inc/template-tags.php:1435
+#: inc\template-tags.php:1435
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: inc/template-tags.php:1475
+#: inc\template-tags.php:1475
 msgid "Front desk [24 hours]"
 msgstr ""
 
-#: inc/template-tags.php:1509
+#: inc\template-tags.php:1509
 msgid "Only %d room left"
 msgid_plural "Only %d rooms left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:1527
+#: inc\template-tags.php:1527
 msgid "%1$s for %2$s"
 msgstr ""
 
-#: inc/template-tags.php:1535 inc/products/class-wc-product-hotel.php:69
+#: inc\template-tags.php:1535 inc\products\class-wc-product-hotel.php:69
 msgid "See rooms"
 msgstr ""
 
-#: inc/verification.php:252
+#: inc\verification.php:252
 msgid "Confirm your email address for %s"
 msgstr ""
 
-#: inc/verification.php:259 woocommerce/emails/roova-review-us.php:41 woocommerce/emails/plain/roova-review-us.php:25
+#: inc\verification.php:259 woocommerce\emails\roova-review-us.php:41 woocommerce\emails\plain\roova-review-us.php:25
 msgid "Hi %s,"
 msgstr ""
 
-#: inc/verification.php:265
+#: inc\verification.php:265
 msgid "Confirm this email address to finish setting up your %s account:"
 msgstr ""
 
-#: inc/verification.php:273 inc/verification.php:555
+#: inc\verification.php:273 inc\verification.php:555
 msgid "The link works for the next %s hour."
 msgid_plural "The link works for the next %s hours."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/verification.php:276
+#: inc\verification.php:276
 msgid "If you did not create an account, ignore this email and nothing will happen."
 msgstr ""
 
-#: inc/verification.php:378
+#: inc\verification.php:378
 msgid "Confirm your email address first — the link is in your inbox."
 msgstr ""
 
-#: inc/verification.php:474
+#: inc\verification.php:474
 msgid "That link has expired. Sign in below and we will send you a new one."
 msgstr ""
 
-#: inc/verification.php:480
+#: inc\verification.php:480
 msgid "That link is no longer valid. Sign in below and we will send you a new one."
 msgstr ""
 
-#: inc/verification.php:486
+#: inc\verification.php:486
 msgid "That address is already confirmed — sign in below."
 msgstr ""
 
-#: inc/verification.php:492
+#: inc\verification.php:492
 msgid "If that address has an account waiting to be confirmed, the link is on its way."
 msgstr ""
 
-#: inc/verification.php:518 inc/verification.php:562
+#: inc\verification.php:518 inc\verification.php:562
 msgid "Send it again"
 msgstr ""
 
-#: inc/verification.php:544
+#: inc\verification.php:544
 msgid "We have sent a confirmation link to %s."
 msgstr ""
 
-#: inc/verification.php:551
+#: inc\verification.php:551
 msgid "Open it and your account is ready — you will be signed in straight away."
 msgstr ""
 
-#: inc/verification.php:565
+#: inc\verification.php:565
 msgid "Use a different address"
 msgstr ""
 
-#: inc/verification.php:570
+#: inc\verification.php:570
 msgid "Nothing after a minute or two? Check the spam folder — it is usually there."
 msgstr ""
 
-#: inc/vip.php:57
+#: inc\vip.php:57
 msgid "Bronze"
 msgstr ""
 
-#: inc/vip.php:64
+#: inc\vip.php:64
 msgid "VIP Silver"
 msgstr ""
 
-#: inc/vip.php:71 inc/admin/vip-settings.php:105
+#: inc\vip.php:71 inc\admin\vip-settings.php:105
 msgid "VIP Gold"
 msgstr ""
 
-#: inc/vip.php:78
+#: inc\vip.php:78
 msgid "6% cashback on every stay"
 msgstr ""
 
-#: inc/vip.php:79
+#: inc\vip.php:79
 msgid "Credited 14 days after checkout."
 msgstr ""
 
-#: inc/vip.php:83 inc/admin/vip-settings.php:194
+#: inc\vip.php:83 inc\admin\vip-settings.php:194
 msgid "Late checkout until 2pm"
 msgstr ""
 
-#: inc/vip.php:84
+#: inc\vip.php:84
 msgid "Subject to availability, requested automatically."
 msgstr ""
 
-#: inc/vip.php:88
+#: inc\vip.php:88
 msgid "Complimentary breakfast"
 msgstr ""
 
-#: inc/vip.php:89
+#: inc\vip.php:89
 msgid "For two guests at participating hotels."
 msgstr ""
 
-#: inc/vip.php:93
+#: inc\vip.php:93
 msgid "Priority support line"
 msgstr ""
 
-#: inc/vip.php:94
+#: inc\vip.php:94
 msgid "Average answer time under 40 seconds."
 msgstr ""
 
-#: inc/vip.php:99
+#: inc\vip.php:99
 msgid "Free until 24 hours before check-in."
 msgstr ""
 
-#: inc/vip.php:104
+#: inc\vip.php:104
 msgid "VIP Platinum"
 msgstr ""
 
-#: inc/vip.php:111
+#: inc\vip.php:111
 msgid "VIP Diamond"
 msgstr ""
 
-#: inc/vip.php:319
+#: inc\vip.php:319
 msgid "Member"
 msgstr ""
 
-#: inc/vip.php:324
+#: inc\vip.php:324
 msgid "%s booking"
 msgid_plural "%s bookings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/vip.php:517
+#: inc\vip.php:517
 msgid "%s member"
 msgstr ""
 
-#: inc/vip.php:644
+#: inc\vip.php:644
 msgid "%1$s discount (%2$s%%)"
 msgstr ""
 
-#: inc/vip.php:786
+#: inc\vip.php:786
 msgid "%1$s: %2$s free night"
 msgid_plural "%1$s: %2$s free nights"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/vip.php:1032
+#: inc\vip.php:1032
 msgid "%s%% off every booking"
 msgstr ""
 
-#: inc/vip.php:1035
+#: inc\vip.php:1035
 msgid "Taken off your total automatically at checkout."
 msgstr ""
 
-#: inc/vip.php:1049
+#: inc\vip.php:1049
 msgid "%s free night on every stay"
 msgid_plural "%s free nights on every stay"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/vip.php:1052
+#: inc\vip.php:1052
 msgid "Taken off your total at checkout, up to the length of the stay."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:62
+#: inc\admin\amenity-icons.php:62
 msgid "None"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:83 inc/admin/amenity-icons.php:108 inc/admin/amenity-icons.php:156 inc/admin/cashback-settings.php:221 inc/admin/vip-settings.php:178
+#: inc\admin\amenity-icons.php:83 inc\admin\amenity-icons.php:108 inc\admin\amenity-icons.php:156 inc\admin\cashback-settings.php:221 inc\admin\vip-settings.php:178
 msgid "Icon"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:85 inc/admin/amenity-icons.php:111
+#: inc\admin\amenity-icons.php:85 inc\admin\amenity-icons.php:111
 msgid "Pick the icon shown next to this amenity on hotel and room pages."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:89 inc/admin/amenity-icons.php:115
+#: inc\admin\amenity-icons.php:89 inc\admin\amenity-icons.php:115
 msgid "Custom icon image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:91 inc/admin/amenity-icons.php:118
+#: inc\admin\amenity-icons.php:91 inc\admin\amenity-icons.php:118
 msgid "Optional. Overrides the icon above with your own SVG or PNG."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:188 inc/admin/amenity-icons.php:226
+#: inc\admin\amenity-icons.php:188 inc\admin\amenity-icons.php:226
 msgid "Tile image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:190 inc/admin/amenity-icons.php:229
+#: inc\admin\amenity-icons.php:190 inc\admin\amenity-icons.php:229
 msgid "Used for this destination on the homepage grid."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:194 inc/admin/amenity-icons.php:233
+#: inc\admin\amenity-icons.php:194 inc\admin\amenity-icons.php:233
 msgid "Tile colour"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:196 inc/admin/amenity-icons.php:236
+#: inc\admin\amenity-icons.php:196 inc\admin\amenity-icons.php:236
 msgid "Used when no tile image is set."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:200 inc/admin/amenity-icons.php:240 inc/admin/amenity-icons.php:304 inc/admin/amenity-icons.php:305 inc/admin/metabox-hotel-details.php:130
+#: inc\admin\amenity-icons.php:200 inc\admin\amenity-icons.php:240 inc\admin\amenity-icons.php:304 inc\admin\amenity-icons.php:305 inc\admin\metabox-hotel-details.php:130
 msgid "Latitude"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:205 inc/admin/amenity-icons.php:246 inc/admin/amenity-icons.php:307 inc/admin/amenity-icons.php:308 inc/admin/metabox-hotel-details.php:139
+#: inc\admin\amenity-icons.php:205 inc\admin\amenity-icons.php:246 inc\admin\amenity-icons.php:307 inc\admin\amenity-icons.php:308 inc\admin\metabox-hotel-details.php:139
 msgid "Longitude"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:207 inc/admin/amenity-icons.php:249
+#: inc\admin\amenity-icons.php:207 inc\admin\amenity-icons.php:249
 msgid "Where this destination is pinned on the homepage map. Malaysian towns the theme already knows can be left blank."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:334
+#: inc\admin\amenity-icons.php:334
 msgid "Distance unit"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:358
+#: inc\admin\amenity-icons.php:358
 msgid "No landmark categories yet."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:360 inc/admin/amenity-icons.php:394 inc/admin/amenity-icons.php:720
+#: inc\admin\amenity-icons.php:360 inc\admin\amenity-icons.php:394 inc\admin\amenity-icons.php:720
 msgid "Add some first."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:366 inc/admin/amenity-icons.php:400
+#: inc\admin\amenity-icons.php:366 inc\admin\amenity-icons.php:400
 msgid "— None —"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:419 inc/admin/amenity-icons.php:516
+#: inc\admin\amenity-icons.php:419 inc\admin\amenity-icons.php:516
 msgid "The town this landmark is in. The list is your own destinations, edited under Products → Attributes → Destination."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:423 inc/admin/amenity-icons.php:520 inc/admin/amenity-icons.php:646
+#: inc\admin\amenity-icons.php:423 inc\admin\amenity-icons.php:520 inc\admin\amenity-icons.php:646
 msgid "Category"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:425 inc/admin/amenity-icons.php:523
+#: inc\admin\amenity-icons.php:425 inc\admin\amenity-icons.php:523
 msgid "What kind of place this is — a cafe, a shopping mall, a restaurant. The list is yours to edit under Products → Attributes → Landmark category."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:429 inc/admin/amenity-icons.php:527
+#: inc\admin\amenity-icons.php:429 inc\admin\amenity-icons.php:527
 msgid "Title image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:431 inc/admin/amenity-icons.php:530
+#: inc\admin\amenity-icons.php:431 inc\admin\amenity-icons.php:530
 msgid "A photo of the landmark itself."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:435 inc/admin/amenity-icons.php:534 inc/admin/amenity-icons.php:647
+#: inc\admin\amenity-icons.php:435 inc\admin\amenity-icons.php:534 inc\admin\amenity-icons.php:647
 msgid "Distance"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:437 inc/admin/amenity-icons.php:537
+#: inc\admin\amenity-icons.php:437 inc\admin\amenity-icons.php:537
 msgid "How far this landmark is. Leave it empty if the distance is better left unsaid."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:441 inc/admin/amenity-icons.php:541
+#: inc\admin\amenity-icons.php:441 inc\admin\amenity-icons.php:541
 msgid "Location (Google Maps link)"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:443 inc/admin/amenity-icons.php:544
+#: inc\admin\amenity-icons.php:443 inc\admin\amenity-icons.php:544
 msgid "Open the landmark in Google Maps, press Share and paste the link here. Anything that is not a Google Maps link is dropped, and the landmark is then searched for by name instead."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:451 inc/admin/amenity-icons.php:552
+#: inc\admin\amenity-icons.php:451 inc\admin\amenity-icons.php:552
 msgid "Pin (latitude, longitude)"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:453 inc/admin/amenity-icons.php:555
+#: inc\admin\amenity-icons.php:453 inc\admin\amenity-icons.php:555
 msgid "Where the marker goes on a destination page's map. Leave both empty and the landmark is still listed — it simply has no pin."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:488
+#: inc\admin\amenity-icons.php:488
 msgid "Find the landmark on Google Maps"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:489
+#: inc\admin\amenity-icons.php:489
 msgid "Landmark name or street…"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:490
+#: inc\admin\amenity-icons.php:490
 msgid "Search for the place, then drag the pin to it. The two coordinates below follow the pin, and can still be edited by hand."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:491
+#: inc\admin\amenity-icons.php:491
 msgid "A landmark's pin can be dropped on a map instead of typed."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:548
+#: inc\admin\amenity-icons.php:548
 msgid "Pin on the map"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:642
+#: inc\admin\amenity-icons.php:642
 msgid "Image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:708
+#: inc\admin\amenity-icons.php:708
 msgid "This attribute does not exist yet. Open Products → Attributes to create it."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:718
+#: inc\admin\amenity-icons.php:718
 msgid "No terms yet."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:725
+#: inc\admin\amenity-icons.php:725
 msgid "Type to search…"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:779
+#: inc\admin\amenity-icons.php:779
 msgid "Choose image"
 msgstr ""
 
-#: inc/admin/amenity-icons.php:780
+#: inc\admin\amenity-icons.php:780
 msgid "Remove"
 msgstr ""
 
-#: inc/admin/bookings-page.php:144
+#: inc\admin\bookings-page.php:144
 msgid "In a cart"
 msgstr ""
 
-#: inc/admin/bookings-page.php:145
+#: inc\admin\bookings-page.php:145
 msgid "Awaiting payment — dates not held"
 msgstr ""
 
-#: inc/admin/bookings-page.php:163
+#: inc\admin\bookings-page.php:163
 msgid "All bookings"
 msgstr ""
 
-#: inc/admin/bookings-page.php:166
+#: inc\admin\bookings-page.php:166
 msgid "Availability"
 msgstr ""
 
-#: inc/admin/bookings-page.php:203
+#: inc\admin\bookings-page.php:203
 msgid "All hotels"
 msgstr ""
 
-#: inc/admin/bookings-page.php:212
+#: inc\admin\bookings-page.php:212
 msgid "Any status"
 msgstr ""
 
-#: inc/admin/bookings-page.php:221
+#: inc\admin\bookings-page.php:221
 msgid "Staying between"
 msgstr ""
 
-#: inc/admin/bookings-page.php:226
+#: inc\admin\bookings-page.php:226
 msgid "Guest name or order number"
 msgstr ""
 
-#: inc/admin/bookings-page.php:228
+#: inc\admin\bookings-page.php:228
 msgid "Filter"
 msgstr ""
 
-#: inc/admin/bookings-page.php:235
+#: inc\admin\bookings-page.php:235
 msgid "Hotel / room"
 msgstr ""
 
-#: inc/admin/bookings-page.php:241
+#: inc\admin\bookings-page.php:241
 msgid "Order"
 msgstr ""
 
-#: inc/admin/bookings-page.php:242
+#: inc\admin\bookings-page.php:242
 msgid "Actions"
 msgstr ""
 
-#: inc/admin/bookings-page.php:247
+#: inc\admin\bookings-page.php:247
 msgid "No bookings yet."
 msgstr ""
 
-#: inc/admin/bookings-page.php:259
+#: inc\admin\bookings-page.php:259
 msgid "—"
 msgstr ""
 
-#: inc/admin/bookings-page.php:278
+#: inc\admin\bookings-page.php:278
 msgid "until %s"
 msgstr ""
 
-#: inc/admin/bookings-page.php:290
+#: inc\admin\bookings-page.php:290
 msgid "Confirm"
 msgstr ""
 
-#: inc/admin/bookings-page.php:312
+#: inc\admin\bookings-page.php:312
 msgid "«"
 msgstr ""
 
-#: inc/admin/bookings-page.php:313
+#: inc\admin\bookings-page.php:313
 msgid "»"
 msgstr ""
 
-#: inc/admin/bookings-page.php:358
+#: inc\admin\bookings-page.php:358
 msgid "Show"
 msgstr ""
 
-#: inc/admin/bookings-page.php:365
+#: inc\admin\bookings-page.php:365
 msgid "Create a hotel first."
 msgstr ""
 
-#: inc/admin/bookings-page.php:373
+#: inc\admin\bookings-page.php:373
 msgid "This hotel has no rooms yet."
 msgstr ""
 
-#: inc/admin/bookings-page.php:383 inc/admin/order-metabox.php:52
+#: inc\admin\bookings-page.php:383 inc\admin\order-metabox.php:52
 msgid "Room"
 msgstr ""
 
-#: inc/admin/bookings-page.php:412
+#: inc\admin\bookings-page.php:412
 msgid "%d unit"
 msgid_plural "%d units"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/bookings-page.php:436
+#: inc\admin\bookings-page.php:436
 msgid "Each cell shows how many rooms of that type are still free that night."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:55
+#: inc\admin\cashback-settings.php:55
 msgid "Hotel #%d"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:88
+#: inc\admin\cashback-settings.php:88
 msgid "A reward pays out once a guest's stay is complete — they have checked out and the order is paid. Members see their balance and everything they have earned on the Cashback rewards tab of My account."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:92
+#: inc\admin\cashback-settings.php:92
 msgid "The nights figure is a minimum: a reward set to 7 nights also pays out on a 9-night stay. A stay that qualifies for more than one reward earns the most valuable of them, once — rewards do not stack."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:96
+#: inc\admin\cashback-settings.php:96
 msgid "A reward applies to stays that check out between the day you add it and the day it expires, so adding one never pays out for stays that finished before it existed. Editing or deleting a reward never changes cashback a member has already earned."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:100
+#: inc\admin\cashback-settings.php:100
 msgid "Cashback is shown to the member; nothing here changes what they are charged at checkout."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:105
+#: inc\admin\cashback-settings.php:105
 msgid "There are no hotels published yet, so every reward here will apply to all hotels."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:117
+#: inc\admin\cashback-settings.php:117
 msgid "No rewards yet. Add one and it starts applying to stays that check out from today."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:123
+#: inc\admin\cashback-settings.php:123
 msgid "Add reward"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:153 inc/admin/metabox-room-details.php:46 inc/admin/order-metabox.php:51 inc/booking/class-roova-cart.php:579 inc/booking/class-roova-cart.php:805 inc/products/register.php:17
+#: inc\admin\cashback-settings.php:153 inc\admin\metabox-room-details.php:46 inc\admin\order-metabox.php:51 inc\booking\class-roova-cart.php:579 inc\booking\class-roova-cart.php:805 inc\products\register.php:17
 msgid "Hotel"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:164
+#: inc\admin\cashback-settings.php:164
 msgid "Duration (nights)"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:179
+#: inc\admin\cashback-settings.php:179
 msgid "Reward amount (%s)"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:195
+#: inc\admin\cashback-settings.php:195
 msgid "Expiry date"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:204
+#: inc\admin\cashback-settings.php:204
 msgid "Clears after (days)"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:215
+#: inc\admin\cashback-settings.php:215
 msgid "Remove reward"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:232
+#: inc\admin\cashback-settings.php:232
 msgid "Card title (optional)"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:237
+#: inc\admin\cashback-settings.php:237
 msgid "Leave blank to use the hotel name"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:242
+#: inc\admin\cashback-settings.php:242
 msgid "Card description (optional)"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:247
+#: inc\admin\cashback-settings.php:247
 msgid "Leave blank to describe the rule automatically"
 msgstr ""
 
-#: inc/admin/cashback-settings.php:257
+#: inc\admin\cashback-settings.php:257
 msgid "Running since %s."
 msgstr ""
 
-#: inc/admin/cashback-settings.php:324
+#: inc\admin\cashback-settings.php:324
 msgid "Remove this reward? Cashback members have already earned from it is kept."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:18
+#: inc\admin\metabox-hotel-details.php:18
 msgid "Hotel Details"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:39
+#: inc\admin\metabox-hotel-details.php:39
 msgid "Photos come from the product image and gallery. The description on the hotel page is the product description."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:45
+#: inc\admin\metabox-hotel-details.php:45
 msgid "Star rating"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:49
+#: inc\admin\metabox-hotel-details.php:49
 msgid "1 star"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:50
+#: inc\admin\metabox-hotel-details.php:50
 msgid "2 stars"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:51
+#: inc\admin\metabox-hotel-details.php:51
 msgid "3 stars"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:52
+#: inc\admin\metabox-hotel-details.php:52
 msgid "4 stars"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:53
+#: inc\admin\metabox-hotel-details.php:53
 msgid "5 stars"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:59
+#: inc\admin\metabox-hotel-details.php:59
 msgid "Check-in from"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:66
+#: inc\admin\metabox-hotel-details.php:66
 msgid "Check-out by"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:73
+#: inc\admin\metabox-hotel-details.php:73
 msgid "Reception phone"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:77
+#: inc\admin\metabox-hotel-details.php:77
 msgid "The reception number, shown in the Contact section on the hotel page for a guest to tap and call. Leave it empty to leave that section off."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:83 inc/admin/metabox-hotel-details.php:90
+#: inc\admin\metabox-hotel-details.php:83 inc\admin\metabox-hotel-details.php:90
 msgid "Badges"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:91
+#: inc\admin\metabox-hotel-details.php:91
 msgid "Type to search badges…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:96
+#: inc\admin\metabox-hotel-details.php:96
 msgid "Pinned to the corner of this hotel's photo in the search results. Pick as many as apply — the first one is drawn in gold, the rest in navy, and a card shows at most three. Add, rename or reorder them under Products → Attributes → Badge."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:109
+#: inc\admin\metabox-hotel-details.php:109
 msgid "Type to search destinations…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:114
+#: inc\admin\metabox-hotel-details.php:114
 msgid "What guests filter by in the search box, and the link under the hotel name. The first one is shown as the hotel's location. Add or rename them under Products → Attributes → Destination."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:125
+#: inc\admin\metabox-hotel-details.php:125
 msgid "Filled in from the map above, and editable — write it the way a guest should read it. Shown on the hotel page and used for the \"Get directions\" link."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:134
+#: inc\admin\metabox-hotel-details.php:134
 msgid "Set by the map above. You can still paste one in: right-click the spot in Google Maps and copy the first number."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:143
+#: inc\admin\metabox-hotel-details.php:143
 msgid "Set by the map above, or the second number from the same Google Maps coordinates."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:152
+#: inc\admin\metabox-hotel-details.php:152
 msgid "Optional. Open the hotel in Google Maps, press Share and paste the link here — tapping the map on the hotel page then opens exactly that place. Leave it empty and the map opens the place found above instead."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:180
+#: inc\admin\metabox-hotel-details.php:180
 msgid "Overall score (0-5)"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:188
+#: inc\admin\metabox-hotel-details.php:188
 msgid "Score label"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:190
+#: inc\admin\metabox-hotel-details.php:190
 msgid "Very good"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:195
+#: inc\admin\metabox-hotel-details.php:195
 msgid "Number of reviews"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:202
+#: inc\admin\metabox-hotel-details.php:202
 msgid "Cleanliness (0-5)"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:203
+#: inc\admin\metabox-hotel-details.php:203
 msgid "Location (0-5)"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:204
+#: inc\admin\metabox-hotel-details.php:204
 msgid "Service (0-5)"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:218
+#: inc\admin\metabox-hotel-details.php:218
 msgid "What this hotel offers"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:226
+#: inc\admin\metabox-hotel-details.php:226
 msgid "Type to search amenities…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:231
+#: inc\admin\metabox-hotel-details.php:231
 msgid "Shown with their icons in the Amenities panel on the hotel page. Add or rename them under Products → Attributes → Amenity."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:240
+#: inc\admin\metabox-hotel-details.php:240
 msgid "Type to search facilities…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:245
+#: inc\admin\metabox-hotel-details.php:245
 msgid "The ticked checklist shown above \"Select your room\". Add or rename them under Products → Attributes → Facilities."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:257
+#: inc\admin\metabox-hotel-details.php:257
 msgid "One landmark per line. Add a distance after a vertical bar, for example: Petronas Twin Towers | 20.6 km"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:265
+#: inc\admin\metabox-hotel-details.php:265
 msgid "One landmark per line, same format: USJ 21 LRT Station | 470 m"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:278
+#: inc\admin\metabox-hotel-details.php:278
 msgid "%d room is linked to this hotel."
 msgid_plural "%d rooms are linked to this hotel."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/admin/metabox-hotel-details.php:290
+#: inc\admin\metabox-hotel-details.php:290
 msgid "No rooms yet. Create products of type \"Room (bookable)\" and pick this hotel in their Room Details tab."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:325
+#: inc\admin\metabox-hotel-details.php:325
 msgid "Find on Google Maps"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:326
+#: inc\admin\metabox-hotel-details.php:326
 msgid "Name, street or landmark…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:339
+#: inc\admin\metabox-hotel-details.php:339
 msgid "%1$s Add a Google Maps API key under %2$s."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:341
+#: inc\admin\metabox-hotel-details.php:341
 msgid "Customize → Google Maps"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:403
+#: inc\admin\metabox-hotel-details.php:403
 msgid "Hotel name, street or landmark…"
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:404
+#: inc\admin\metabox-hotel-details.php:404
 msgid "Search for the hotel, then drag the pin to the entrance. The address and coordinates below follow the pin, and the zoom follows the map. Every field can still be edited by hand afterwards."
 msgstr ""
 
-#: inc/admin/metabox-hotel-details.php:405
+#: inc\admin\metabox-hotel-details.php:405
 msgid "A hotel's address can be picked on a map instead of typed."
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:18
+#: inc\admin\metabox-room-details.php:18
 msgid "Room Details"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:35
+#: inc\admin\metabox-room-details.php:35
 msgid "— Select a hotel —"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:50
+#: inc\admin\metabox-room-details.php:50
 msgid "The hotel this room belongs to. Rooms only appear on their hotel page."
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:55
+#: inc\admin\metabox-room-details.php:55
 msgid "Units of this room type"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:60
+#: inc\admin\metabox-room-details.php:60
 msgid "How many identical rooms of this type the hotel has. This is what stops double bookings: the room can be booked until every unit is taken on one of the requested nights."
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:65
+#: inc\admin\metabox-room-details.php:65
 msgid "Minimum nights"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:72
+#: inc\admin\metabox-room-details.php:72
 msgid "The price in the General tab is the rate for one room for one night. Totals are that rate multiplied by the number of nights."
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:77
+#: inc\admin\metabox-room-details.php:77
 msgid "Occupancy"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:82
+#: inc\admin\metabox-room-details.php:82
 msgid "Max adults per room"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:90
+#: inc\admin\metabox-room-details.php:90
 msgid "Max children per room"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:99
+#: inc\admin\metabox-room-details.php:99
 msgid "Room facts"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:104
+#: inc\admin\metabox-room-details.php:104
 msgid "Size"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:111
+#: inc\admin\metabox-room-details.php:111
 msgid "Beds"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:113
+#: inc\admin\metabox-room-details.php:113
 msgid "1 single bed and 1 double bed"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:118
+#: inc\admin\metabox-room-details.php:118
 msgid "View"
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:125
+#: inc\admin\metabox-room-details.php:125
 msgid "Room amenities come from the Amenity attribute in the Attributes tab. Add new amenities under Products → Attributes → Amenity, where each one can be given an icon."
 msgstr ""
 
-#: inc/admin/metabox-room-details.php:188
+#: inc\admin\metabox-room-details.php:188
 msgid "This room is not linked to a hotel yet, so guests cannot find it. Pick one in the Room Details tab."
 msgstr ""
 
-#: inc/admin/order-metabox.php:44
+#: inc\admin\order-metabox.php:44
 msgid "No room bookings on this order."
 msgstr ""
 
-#: inc/admin/order-metabox.php:74
+#: inc\admin\order-metabox.php:74
 msgid "%1$s → %2$s (%3$s)"
 msgstr ""
 
-#: inc/admin/order-metabox.php:100
+#: inc\admin\order-metabox.php:100
 msgid "Booking status follows the order: paid orders confirm the stay, cancelled or refunded orders release the dates."
 msgstr ""
 
-#: inc/admin/order-metabox.php:101
+#: inc\admin\order-metabox.php:101
 msgid "Open the bookings screen"
 msgstr ""
 
-#: inc/admin/vip-settings.php:31 inc/admin/vip-user-profile.php:50
+#: inc\admin\vip-settings.php:31 inc\admin\vip-user-profile.php:50
 msgid "RoovaVIP"
 msgstr ""
 
-#: inc/admin/vip-settings.php:45
+#: inc\admin\vip-settings.php:45
 msgid "RoovaVIP tiers"
 msgstr ""
 
-#: inc/admin/vip-settings.php:48
+#: inc\admin\vip-settings.php:48
 msgid "Tiers are earned by completed bookings — a stay counts once the guest has checked out and the order is paid. Members see their tier, their progress and the benefits of the tier they are on, on the VIP tab of My account."
 msgstr ""
 
-#: inc/admin/vip-settings.php:52
+#: inc\admin\vip-settings.php:52
 msgid "Benefits are shown to the member and honoured by your team; nothing in that list changes what a guest is charged. Delete every tier to switch RoovaVIP off."
 msgstr ""
 
-#: inc/admin/vip-settings.php:56
+#: inc\admin\vip-settings.php:56
 msgid "The checkout discount and the free nights are the exception: they are real money. A member on that tier has them taken off their booking total automatically, each shown in the order summary as a line of its own, with tax charged on the reduced amount. Leave both at 0 for a tier that gets neither."
 msgstr ""
 
-#: inc/admin/vip-settings.php:60
+#: inc\admin\vip-settings.php:60
 msgid "A free night is worth one room for one night at the rate the guest was quoted, and never more nights than the stay itself has — two free nights against a one-night booking credit one. Both are measured against the same subtotal, and the two together can never come to more than the stay is worth."
 msgstr ""
 
-#: inc/admin/vip-settings.php:71
+#: inc\admin\vip-settings.php:71
 msgid "Add tier"
 msgstr ""
 
-#: inc/admin/vip-settings.php:100
+#: inc\admin\vip-settings.php:100
 msgid "Tier name"
 msgstr ""
 
-#: inc/admin/vip-settings.php:111
+#: inc\admin\vip-settings.php:111
 msgid "Completed bookings"
 msgstr ""
 
-#: inc/admin/vip-settings.php:122
+#: inc\admin\vip-settings.php:122
 msgid "Checkout discount (%)"
 msgstr ""
 
-#: inc/admin/vip-settings.php:134
+#: inc\admin\vip-settings.php:134
 msgid "Free nights"
 msgstr ""
 
-#: inc/admin/vip-settings.php:146
+#: inc\admin\vip-settings.php:146
 msgid "Remove tier"
 msgstr ""
 
-#: inc/admin/vip-settings.php:158
+#: inc\admin\vip-settings.php:158
 msgid "Add benefit"
 msgstr ""
 
-#: inc/admin/vip-settings.php:189
+#: inc\admin\vip-settings.php:189
 msgid "Benefit"
 msgstr ""
 
-#: inc/admin/vip-settings.php:199
+#: inc\admin\vip-settings.php:199
 msgid "Note"
 msgstr ""
 
-#: inc/admin/vip-settings.php:204
+#: inc\admin\vip-settings.php:204
 msgid "Subject to availability."
 msgstr ""
 
-#: inc/admin/vip-settings.php:208
+#: inc\admin\vip-settings.php:208
 msgid "Remove benefit"
 msgstr ""
 
-#: inc/admin/vip-settings.php:259
+#: inc\admin\vip-settings.php:259
 msgid "Remove this tier and its benefits?"
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:54
+#: inc\admin\vip-user-profile.php:54
 msgid "Member status"
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:63
+#: inc\admin\vip-user-profile.php:63
 msgid "Automatic — %s"
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:64
+#: inc\admin\vip-user-profile.php:64
 msgid "no tier"
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:96
+#: inc\admin\vip-user-profile.php:96
 msgid "Currently pinned to %s by hand."
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:165
+#: inc\admin\vip-user-profile.php:165
 msgid "VIP status"
 msgstr ""
 
-#: inc/admin/vip-user-profile.php:196
+#: inc\admin\vip-user-profile.php:196
 msgid "%s (set by hand)"
 msgstr ""
 
-#: inc/booking/class-roova-blocks.php:90
+#: inc\booking\class-roova-blocks.php:90
 msgid "Hotel the room belongs to."
 msgstr ""
 
-#: inc/booking/class-roova-blocks.php:95
+#: inc\booking\class-roova-blocks.php:95
 msgid "Check-in date."
 msgstr ""
 
-#: inc/booking/class-roova-blocks.php:100
+#: inc\booking\class-roova-blocks.php:100
 msgid "Check-out date."
 msgstr ""
 
-#: inc/booking/class-roova-blocks.php:105
+#: inc\booking\class-roova-blocks.php:105
 msgid "Number of nights."
 msgstr ""
 
-#: inc/booking/class-roova-blocks.php:110
+#: inc\booking\class-roova-blocks.php:110
 msgid "Guests staying."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:70
+#: inc\booking\class-roova-cart.php:70
 msgid "Please pick a check-out date after your check-in date."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:74
+#: inc\booking\class-roova-cart.php:74
 msgid "Check-in cannot be in the past."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:83
+#: inc\booking\class-roova-cart.php:83
 msgid "This room has a %d night minimum stay."
 msgid_plural "This room has a %d nights minimum stay."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/booking/class-roova-cart.php:298
+#: inc\booking\class-roova-cart.php:298
 msgid "Your session expired before that booking went through. Please try again."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:326
+#: inc\booking\class-roova-cart.php:326
 msgid "This room takes up to %1$d adults and %2$d children per room. Please add another room or pick a bigger one."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:353 inc/booking/class-roova-holds.php:298 inc/booking/class-roova-holds.php:421
+#: inc\booking\class-roova-cart.php:353 inc\booking\class-roova-holds.php:298 inc\booking\class-roova-holds.php:421
 msgid "Only %d room of this type is left for those dates."
 msgid_plural "Only %d rooms of this type are left for those dates."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/booking/class-roova-cart.php:354 inc/booking/class-roova-holds.php:299
+#: inc\booking\class-roova-cart.php:354 inc\booking\class-roova-holds.php:299
 msgid "That room is fully booked for the dates you picked."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:392
+#: inc\booking\class-roova-cart.php:392
 msgid "Your cart holds one booking at a time, so what was in it has been replaced."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:616
+#: inc\booking\class-roova-cart.php:616
 msgid "%d adult"
 msgid_plural "%d adults"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/booking/class-roova-cart.php:620
+#: inc\booking\class-roova-cart.php:620
 msgid "%d child"
 msgid_plural "%d children"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/booking/class-roova-cart.php:722
+#: inc\booking\class-roova-cart.php:722
 msgid "A room in your cart is no longer available and has been removed."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:731
+#: inc\booking\class-roova-cart.php:731
 msgid "The stay for %s has passed. Please choose new dates."
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:749
+#: inc\booking\class-roova-cart.php:749
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: inc/booking/class-roova-cart.php:770
+#: inc\booking\class-roova-cart.php:770
 msgid "%1$s no longer has enough rooms free for those dates — %2$d left."
 msgstr ""
 
-#: inc/booking/class-roova-holds.php:281
+#: inc\booking\class-roova-holds.php:281
 msgid "Please choose a valid check-in and check-out date."
 msgstr ""
 
-#: inc/booking/class-roova-holds.php:322
+#: inc\booking\class-roova-holds.php:322
 msgid "We could not hold that room. Please try again."
 msgstr ""
 
-#: inc/booking/class-roova-holds.php:403
+#: inc\booking\class-roova-holds.php:403
 msgid "That booking is no longer being held."
 msgstr ""
 
-#: inc/booking/class-roova-holds.php:545
+#: inc\booking\class-roova-holds.php:545
 msgid "Every five minutes (Roova)"
 msgstr ""
 
-#: inc/booking/class-roova-orders.php:158
+#: inc\booking\class-roova-orders.php:158
 msgid "this room"
 msgstr ""
 
-#: inc/booking/class-roova-orders.php:164
+#: inc\booking\class-roova-orders.php:164
 msgid "Booking conflict: %s sold out while this order was being placed."
 msgstr ""
 
-#: inc/booking/class-roova-orders.php:173
+#: inc\booking\class-roova-orders.php:173
 msgid "Sorry — %s was just booked by someone else for those dates. Please choose different dates or another room."
 msgstr ""
 
-#: inc/booking/class-roova-orders.php:424
+#: inc\booking\class-roova-orders.php:424
 msgid "Overbooking warning: %1$s has %2$d units booked for these dates but only %3$d exist. Please contact the guest."
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:56
+#: inc\emails\class-roova-email-review-us.php:56
 msgid "Review us"
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:57
+#: inc\emails\class-roova-email-review-us.php:57
 msgid "Sent to a guest after their check-out date, asking them to review the hotel they stayed at. The button opens the hotel page at its review form. Only guests with an account who have not yet reviewed that hotel receive it, and each booking is asked once."
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:83
+#: inc\emails\class-roova-email-review-us.php:83
 msgid "How was your stay at {hotel_name}?"
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:92
+#: inc\emails\class-roova-email-review-us.php:92
 msgid "Tell us about your stay"
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:101
+#: inc\emails\class-roova-email-review-us.php:101
 msgid "Thank you for booking with us. We hope to welcome you back soon."
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:128
+#: inc\emails\class-roova-email-review-us.php:128
 msgid "Days after check-out"
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:130
+#: inc\emails\class-roova-email-review-us.php:130
 msgid "How many days after the guest checks out the email is sent (1–60). It goes out in the morning, site time."
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:142
+#: inc\emails\class-roova-email-review-us.php:142
 msgid "Text shown under the button."
 msgstr ""
 
-#: inc/emails/class-roova-email-review-us.php:198
+#: inc\emails\class-roova-email-review-us.php:198
 msgid "your hotel"
 msgstr ""
 
-#: inc/products/register.php:18
+#: inc\products\register.php:18
 msgid "Room (bookable)"
 msgstr ""
 
-#: inc/products/register.php:165
+#: inc\products\register.php:165
 msgid "Address and coordinates updated below."
 msgstr ""
 
-#: inc/products/register.php:167
+#: inc\products\register.php:167
 msgid "No address at that point — the coordinates were still updated."
 msgstr ""
 
-#: woocommerce/checkout/form-billing.php:17
+#: woocommerce\checkout\form-billing.php:17
 msgid "Guest information"
 msgstr ""
 
-#: woocommerce/checkout/form-billing.php:30
+#: woocommerce\checkout\form-billing.php:30
 msgid "Your voucher and hotel contact details are sent here."
 msgstr ""
 
-#: woocommerce/checkout/form-billing.php:42
+#: woocommerce\checkout\form-billing.php:42
 msgid "Create an account so you can manage this booking later"
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:45
+#: woocommerce\checkout\form-checkout.php:45
 msgid "Payment options"
 msgstr ""
 
-#: woocommerce/checkout/form-checkout.php:50 woocommerce/checkout/form-checkout.php:53
+#: woocommerce\checkout\form-checkout.php:50 woocommerce\checkout\form-checkout.php:53
 msgid "Order summary"
 msgstr ""
 
-#: woocommerce/checkout/form-coupon.php:25
+#: woocommerce\checkout\form-coupon.php:25
 msgid "Add coupons"
 msgstr ""
 
-#: woocommerce/checkout/form-coupon.php:30 woocommerce/checkout/form-coupon.php:31
+#: woocommerce\checkout\form-coupon.php:30 woocommerce\checkout\form-coupon.php:31
 msgid "Coupon code"
 msgstr ""
 
-#: woocommerce/checkout/form-shipping.php:29
+#: woocommerce\checkout\form-shipping.php:29
 msgid "Delivery address"
 msgstr ""
 
-#: woocommerce/checkout/form-shipping.php:53
+#: woocommerce\checkout\form-shipping.php:53
 msgid "(optional)"
 msgstr ""
 
-#: woocommerce/checkout/terms.php:25 woocommerce/checkout/terms.php:26
+#: woocommerce\checkout\terms.php:25 woocommerce\checkout\terms.php:26
 msgid "booking terms"
 msgstr ""
 
-#: woocommerce/checkout/terms.php:40
+#: woocommerce\checkout\terms.php:40
 msgid "I have read and agree to the %s, cancellation policy and privacy notice."
 msgstr ""
 
-#: woocommerce/checkout/thankyou.php:27
+#: woocommerce\checkout\thankyou.php:27
 msgid "Try again"
 msgstr ""
 
-#: woocommerce/checkout/thankyou.php:45
+#: woocommerce\checkout\thankyou.php:45
 msgid "Order %1$s — a confirmation has been sent to %2$s."
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:43 woocommerce/emails/plain/roova-review-us.php:27
+#: woocommerce\emails\roova-review-us.php:43 woocommerce\emails\plain\roova-review-us.php:27
 msgid "Hi,"
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:51 woocommerce/emails/plain/roova-review-us.php:31
+#: woocommerce\emails\roova-review-us.php:51 woocommerce\emails\plain\roova-review-us.php:31
 msgid "Thank you for staying at %s. We hope you had a wonderful time."
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:55 woocommerce/emails/plain/roova-review-us.php:33
+#: woocommerce\emails\roova-review-us.php:55 woocommerce\emails\plain\roova-review-us.php:33
 msgid "Could you spare a minute to tell other guests how it went? Score the cleanliness, the location and the service, and add a few words if you like."
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:62 woocommerce/emails/plain/roova-review-us.php:37
+#: woocommerce\emails\roova-review-us.php:62 woocommerce\emails\plain\roova-review-us.php:37
 msgid "Your stay: %s"
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:69 woocommerce/emails/plain/roova-review-us.php:41
+#: woocommerce\emails\roova-review-us.php:69 woocommerce\emails\plain\roova-review-us.php:41
 msgid "Booking: #%s"
 msgstr ""
 
-#: woocommerce/emails/roova-review-us.php:79 woocommerce/emails/plain/roova-review-us.php:45
+#: woocommerce\emails\roova-review-us.php:79 woocommerce\emails\plain\roova-review-us.php:45
 msgid "Review %s"
 msgstr ""

@@ -572,6 +572,67 @@ function roova_customize_register( $wp_customize ) {
 		'input_attrs' => array( 'min' => 1, 'max' => 21 ),
 	) );
 
+	/* --------------------------------------------------------- About page */
+
+	/*
+	 * The About us page. Every word on it is here; the defaults come from
+	 * roova_about_defaults(), which the page reads too, so the two cannot drift.
+	 */
+	$wp_customize->add_section( 'roova_about', array(
+		'title'       => __( 'About page', 'roova' ),
+		'panel'       => 'roova_panel',
+		'description' => __( 'The "About us" page. Clear a field to leave that line off the page.', 'roova' ),
+	) );
+
+	$about_defaults = function_exists( 'roova_about_defaults' ) ? roova_about_defaults() : array();
+	$about_icons    = function_exists( 'roova_icon_library' ) ? implode( ', ', array_keys( roova_icon_library() ) ) : '';
+
+	$about_fields = array(
+		'about_title'          => array( __( 'Headline', 'roova' ), false, '' ),
+		'about_intro'          => array( __( 'Introduction', 'roova' ), true, '' ),
+		'about_brand_name'     => array( __( 'Brand name (beside the logo)', 'roova' ), false, '' ),
+		'about_group_name'     => array( __( 'Group name (under "Powered by")', 'roova' ), false, '' ),
+		'about_group_suffix'   => array( __( 'Under the group name', 'roova' ), false, '' ),
+		'about_who_title'      => array( __( '"Who we are" heading', 'roova' ), false, '' ),
+		'about_who_text'       => array( __( '"Who we are" text', 'roova' ), true, __( 'A blank line starts a new paragraph.', 'roova' ) ),
+		'about_group_title'    => array( __( 'Group card heading', 'roova' ), false, '' ),
+		'about_group_text'     => array( __( 'Group card text', 'roova' ), true, '' ),
+		'about_why_title'      => array( __( '"Why book direct" heading', 'roova' ), false, '' ),
+		'about_why'            => array( __( 'Reasons to book direct', 'roova' ), true, __( 'One per line, as "Title | text". They are numbered for you.', 'roova' ) ),
+		'about_promise'        => array( __( 'Our promise', 'roova' ), true, '' ),
+		'about_vision'         => array( __( 'Our vision (the large statement)', 'roova' ), true, '' ),
+		'about_vision_text'    => array( __( 'Under the vision', 'roova' ), true, '' ),
+		'about_services_title' => array( __( 'Services heading', 'roova' ), false, '' ),
+		/* translators: %s: comma-separated list of icon names. */
+		'about_services'       => array( __( 'Services', 'roova' ), true, sprintf( __( 'One per line, as "icon | Title | text". The icon is optional; an unknown one shows a tick. Icons: %s', 'roova' ), $about_icons ) ),
+		'about_cta_title'      => array( __( 'Closing panel heading', 'roova' ), false, '' ),
+		'about_cta_text'       => array( __( 'Closing panel text', 'roova' ), true, '' ),
+	);
+
+	foreach ( $about_fields as $key => $data ) {
+		$wp_customize->add_setting( 'roova_' . $key, array(
+			'default'           => isset( $about_defaults[ $key ] ) ? $about_defaults[ $key ] : '',
+			'sanitize_callback' => $data[1] ? 'sanitize_textarea_field' : 'sanitize_text_field',
+		) );
+		$wp_customize->add_control( 'roova_' . $key, array(
+			'label'       => $data[0],
+			'description' => $data[2],
+			'section'     => 'roova_about',
+			'type'        => $data[1] ? 'textarea' : 'text',
+		) );
+	}
+
+	$wp_customize->add_setting( 'roova_about_logo', array(
+		'default'           => '',
+		'sanitize_callback' => 'absint',
+	) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'roova_about_logo', array(
+		'label'       => __( 'Logo beside the brand name', 'roova' ),
+		'description' => __( 'Leave empty to use the Roova mark that ships with the theme.', 'roova' ),
+		'section'     => 'roova_about',
+		'mime_type'   => 'image',
+	) ) );
+
 	/* ------------------------------------------------------ Social links */
 	$wp_customize->add_section( 'roova_social', array(
 		'title'       => __( 'Social links', 'roova' ),

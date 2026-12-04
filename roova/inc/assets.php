@@ -129,6 +129,19 @@ function roova_enqueue_contact_assets() {
 add_action( 'wp_enqueue_scripts', 'roova_enqueue_contact_assets', 20 );
 
 /**
+ * The About us page's stylesheet. No script: the page is all text and links,
+ * and its one animation is CSS.
+ */
+function roova_enqueue_about_assets() {
+	if ( ! function_exists( 'roova_is_about_page' ) || ! roova_is_about_page() ) {
+		return;
+	}
+
+	wp_enqueue_style( 'roova-about', ROOVA_URI . 'assets/css/about.css', array( 'roova-style' ), ROOVA_VERSION );
+}
+add_action( 'wp_enqueue_scripts', 'roova_enqueue_about_assets', 20 );
+
+/**
  * Checkout's own stylesheet and script.
  *
  * Both are loaded only on the checkout, order-pay and order-received views —

@@ -246,4 +246,17 @@ $roova_image_ids = array_values( array_unique( array_filter( array_map( 'absint'
 </div>
 
 <?php
+/*
+ * This page is the theme's own template, not WooCommerce's single-product one,
+ * so the hook that marketing plugins (Facebook for WooCommerce, TikTok for
+ * WooCommerce, Pinterest…) hang their "ViewContent" event on never fired. It is
+ * fired here with the hotel as the global product. WooCommerce core attaches
+ * nothing to it, so nothing is drawn twice. Reset $product first: the "Other
+ * hotels" cards above may have left a different hotel in it.
+ */
+if ( $roova_product ) {
+	$GLOBALS['product'] = $roova_product; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	do_action( 'woocommerce_after_single_product' );
+}
+
 get_footer();

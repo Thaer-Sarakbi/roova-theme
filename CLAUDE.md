@@ -38,6 +38,7 @@ php tests/test-contact.php                # contact channels, address, hours, ma
 php tests/test-stay-status.php            # upcoming / completed / cancelled / payment due for a booking (12 assertions)
 php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
 php tests/test-seo.php                    # town URLs, titles, descriptions, sitemap XML, the Hotel schema node (62 assertions)
+php tests/test-about.php                  # About page: the two list textareas, paragraphs, a cleared field (53 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -45,7 +46,7 @@ bin/testenv.sh                            # build a throwaway WP+WooCommerce sit
 ```
 
 `test-availability.php`, `test-cashback.php`, `test-vip.php`, `test-received.php`, `test-search.php`,
-`test-contact.php`, `test-stay-status.php`, `test-destination.php` and `test-seo.php` are single flat scripts with a
+`test-contact.php`, `test-stay-status.php`, `test-destination.php`, `test-seo.php` and `test-about.php` are single flat scripts with a
 `check( $label, $actual, $expected )` helper — there is no test runner and no per-test filtering. Add
 assertions by calling `check()`; they exit non-zero on any failure. Each stubs the handful of
 WordPress functions the pure logic touches, so they run anywhere PHP does. `test-cashback.php` stubs
@@ -78,7 +79,7 @@ filtered list the cards show. See *Destination page*.
 
 ## Verifying real behaviour
 
-Lint and the nine test scripts cover syntax, include-time fatals, the pure booking maths, which
+Lint and the ten test scripts cover syntax, include-time fatals, the pure booking maths, which
 state a booking is in, the cashback rules, what a VIP tier takes off a cart, who may see a confirmation, how the results
 page picks a landmark and orders its list, and what the contact page makes of the fields a client
 filled in. Anything
@@ -149,6 +150,9 @@ WooCommerce calls are each guarded by `function_exists()`.
 address are the last things that should vanish from a site whose shop is switched off, and nothing on
 that page touches WooCommerce at all. `footer.php` also calls `roova_contact_address_inline()` on
 every page.
+
+`inc/about.php` sits straight after it in the same group, for the same reason. The About page is
+copy and links and touches nothing in WooCommerce.
 
 ### Products
 
@@ -772,6 +776,26 @@ Verified on the test site, both bare and with Yoast installed:
 - a room's 301;
 - the Hotel node.
 
+### Ad pixels
+
+Meta and TikTok tracking come from the **official plugins** (Facebook for WooCommerce, TikTok for
+WooCommerce), not theme code. That was asked for directly; the theme-setting alternative was offered
+and turned down. Google is already handled by Site Kit (`GT-WKGR3CG3` and its WooCommerce events
+provider on the live site, along with Google for WooCommerce). The theme's only job is to make
+sure the hooks those plugins listen on fire on its own templates:
+
+- **`single-hotel.php` fires `woocommerce_after_single_product`** (1.13.3), with
+  `$GLOBALS['product']` reset to the hotel first, because the "Other hotels" cards may have left
+  another one in it. It is the hook both plugins hang **ViewContent** on, and the theme's own
+  template never fired it, so retargeting hotel viewers was impossible. WooCommerce core attaches
+  nothing to it. Do **not** add `woocommerce_before_single_product` too: core prints the notices
+  there, and they would be printed twice.
+- Purchase relies on `order-received.php` still firing `woocommerce_thankyou`, and InitiateCheckout
+  relies on `form-checkout.php`'s `woocommerce_before/after_checkout_form`. Every self-printed page
+  calls `wp_head()` / `wp_footer()`, which is where the base pixel goes. Keep all of these.
+- Verified locally with a probe mu-plugin on that hook: it printed hotel id 26 on its own page.
+  `roova/README.md` §23 is the client's setup guide.
+
 A Git Bash gotcha cost time here: `wp option update permalink_structure '/%postname%/'` from Git
 Bash stores a Windows path, because MSYS rewrites the argument. Set it with
 `wp eval 'update_option("permalink_structure", "/%postname%/");'` instead. `MSYS_NO_PATHCONV=1`
@@ -881,6 +905,76 @@ installs it, still reaches the editor content in the middle of the page.
   client asked for the title, the copy, the numbers, the map and the socials to be editable, and
   inventing settings for the rest would have handed them a wall of fields.
 
+### About us
+
+Who Roova Holidays is and the group behind it (ARK DE GLORY Hotels Group). Added at 1.14.0 from
+the `Roova About Us` design handoff, which is reference only and not in the repo.
+- `inc/about.php` owns the page.
+- `template-about.php` renders it.
+- `assets/css/about.css` is its only asset. There is no script: the one animation, `roova-ap-rise`
+  on the hero copy and the lockup, is CSS, and it is switched off under `prefers-reduced-motion`.
+- Every class is `.roova-ap__*`.
+
+The sections, top to bottom:
+1. The hero is split navy | cream. The cream half carries the logo lockup between two gold rings
+   and a teal glow.
+2. "Who we are", beside the parent-group card.
+3. "Why book direct", a numbered two-column list.
+4. A navy band: the promise, then the vision.
+5. Nine service cards.
+6. The page's editor content.
+7. The "Ready when you are" panel.
+
+- **The page is guaranteed:**
+  - `roova_ensure_about_page()` adopts, untrashes or creates `/about/` on `after_switch_theme`.
+  - It runs again once per release behind `roova_about_version`.
+  - The page ID is stored in `roova_about_page_id`.
+  - `roova_about_page_id()` insists on `publish`.
+  - `roova_is_about_page()` matches the **template**.
+  - This is the contact page's shape. The page is not put in any menu; the client adds it.
+- **Every word on the page is a Customizer setting** under *About page*. This was asked for
+  directly: "Customizer: all text". The stock copy is the handoff's, and it lives in **one** place:
+  - `roova_about_defaults()` holds it.
+  - `inc/customizer.php` loops over that function to register the settings.
+  - `roova_about_text()` falls back to the same function.
+
+  So the `get_theme_mod()` double-default trap cannot open here. `roova_about_text()` trims, and a
+  stored empty string wins over the default, so a cleared field removes its line. Section headings
+  printed as eyebrows ("Who we are", "Our parent group" and so on) are translatable strings, not
+  settings.
+- **The two lists are textareas, one item per line**, the format `contact_hours` and the popular
+  searches already use. Both go through `roova_about_rows()`.
+  - `about_why` is `Title | text`. `roova_about_why()` numbers the items itself (`01`…), so
+    deleting a line renumbers the rest.
+  - `about_services` is `icon | Title | text`, with the icon optional. In
+    `roova_about_services()`:
+    - a first part is only taken as an icon when it is a key of `roova_icon_library()` **and**
+      something follows it;
+    - an unknown word is kept as the title, so a typo never eats a heading;
+    - an icon-less card gets `check-circle`, the neutral fallback the amenity icons use;
+    - an empty icon slot (`| Title | text`) is dropped.
+
+  A pipe inside the text survives. `tests/test-about.php` covers all of it.
+- **"Who we are" splits into paragraphs at blank lines** (`roova_about_paragraphs()`), and the
+  Customizer description says so.
+- **The logo is `about_logo`, with the bundled `assets/images/roova-mark.png` as fallback.** That
+  file is the square R mark (222×222), drawn at 168px. It is not `the_custom_logo()`, for the reason
+  `auth_logo` is not: the header's logo is the reversed-out one, and it would vanish on cream.
+- **"Contact us" in the closing panel is drawn only while the contact page is published.**
+  `roova_contact_url()` falls back to the home page, and a button labelled Contact that opens the
+  homepage is worse than none. "Find a hotel" is `roova_search_url()`.
+- **The hero copy lines up with the 1120px column below it.** Its left padding is
+  `max(40px, calc(50vw - 520px))`, rather than a `max-width` pushed right. The navy half still
+  bleeds to the window's edge.
+- Nothing carries `data-roova-reveal`, the contact page's rule.
+- Its eyebrow is `.roova-ap__eyebrow`, not `.roova-eyebrow--ruled`, for the destination page's
+  reason. There is a `--dark` variant for the navy band.
+- Verified on the test site at 1440 and in the narrowest headless window (496px; Edge will not go
+  smaller):
+  - all 9 services and 5 reasons render;
+  - the hero h1 shares its left edge with the sections below at 1440, 1100 and 496;
+  - nothing scrolls sideways; the 560px ring is clipped by `.roova-ap__brand`.
+
 ### Templates
 
 `single-hotel.php` is routed by `template_include` (not a WooCommerce template override).
@@ -919,6 +1013,10 @@ its own navy header (the contact page's, through `roova_contact_page_header()`),
 bottom of the page to `get_footer()` — this is a browsing page, and `footer.php`'s three menu columns
 are the way on to the rest of the site. Because `footer.php` opens with `</main>`, the template must
 not close it. It renders the page's editor content too, under its sections. See *Destination page*.
+
+`template-about.php` is the tenth, and it is built the same way as the destination page: its own
+`<head>`, `roova_contact_page_header()`, then `get_footer()`. It does not close `<main>`, and it
+renders the page's editor content above its closing panel. See *About us*.
 
 `header.php` and `footer.php` are shared by every other page: one header and a cream footer of three
 menu columns — `footer`, `footer-2`, `footer-3` — whose headings are Customizer settings. Both print the
@@ -1633,7 +1731,7 @@ each text box.
 `roova_image_band()` again → `roova_coverage_map()`. Every section's copy is a Customizer setting.
 
 **`roova_ensure_home_page()` (`inc/setup.php`) gives the front page a page post**, so it shows up
-under Pages next to Checkout, My account, Sign in, Sign up, Find a room and Contact instead of being the one
+under Pages next to Checkout, My account, Sign in, Sign up, Find a room, Contact and About instead of being the one
 themed page with nothing to click on in the dashboard. `front-page.php` renders the front page
 regardless of Settings → Reading — WordPress falls back to it whether the setting is "your latest
 posts" or a static page — so this changes nothing a visitor sees; the Home page's own content is
@@ -1722,7 +1820,7 @@ Prefer a token over a literal; the handful of literals left are the multi-stop s
 
 Each page that prints its own document also carries its own stylesheet with its own token header (the navy header bar is the exception: it lives in `theme.css`, because hotel pages wear it too) —
 `checkout.css`, `auth.css`, `account.css`, `order.css`, `received.css`, `search.css`,
-`contact.css`, `destination.css`. The repetition is the convention here, not an
+`contact.css`, `destination.css`, `about.css`. The repetition is the convention here, not an
 oversight: the field shell in `account.css` is a deliberate second copy of `auth.css`'s, because the
 two are never loaded together and each page has to stand up alone.
 
@@ -1747,7 +1845,8 @@ its rules being kept in step by hand. See *Destination page*.
   also re-runs the once-per-release setup on the next `admin_init` (`roova_setup_version` for the
   checkout page and tax rates, `roova_auth_version` for the two account pages,
   `roova_home_version` for the front page, `roova_contact_version` for the contact page,
-  `roova_destination_version` for the destination page and its rewrite rules, `roova_seo_version`
+  `roova_destination_version` for the destination page and its rewrite rules, `roova_about_version`
+  for the About page, `roova_seo_version`
   for Yoast's sitemap cache).
   **Bump it for any CSS or JS change that ships to a live site.** Every asset is enqueued with
   `?ver=ROOVA_VERSION`, so an unchanged version means an unchanged URL: browsers, host caches and
