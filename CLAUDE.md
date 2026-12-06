@@ -24,7 +24,9 @@ without asking.
 macOS has no system PHP; this repo assumes Homebrew PHP at `/opt/homebrew/bin/php`. Windows has none
 either, and `bin/build.sh` / `bin/lint.sh` hardcode the Homebrew path — but `bin/testenv-win.sh`
 downloads a portable PHP to `.testenv/php/php.exe`, which runs the linter and every test script below
-(`.testenv/php/php.exe tests/test-vip.php`, `… -l roova/inc/attributes.php`).
+(`.testenv/php/php.exe tests/test-vip.php`, `… -l roova/inc/attributes.php`). To build the zip on
+Windows, put a `php` shim that execs `.testenv/php/php.exe` on `PATH` and run `bash bin/build.sh`.
+With no `zip` binary it packs through PHP's ZipArchive.
 
 ```bash
 bin/build.sh                              # lint, then package dist/roova.zip
@@ -218,6 +220,27 @@ Availability queries exclude anything past `expires_at` **in SQL**, so correctne
 cleanup cron firing on time — the cron is tidy-up only. Since a `pending` row holds nothing, its expiry
 (`roova_pending_order_minutes`, the Customizer's "Unpaid order expiry") is *only* tidy-up: it is when
 the row stops being listed as live on the Bookings screen.
+
+### Unpaid orders cancel silently
+
+WooCommerce's "Hold stock" cron (60 min on the live site) and the gateway's cancel link move an
+abandoned order from Pending payment to Cancelled. The guest had usually re-booked and paid by then,
+and a "your order has been cancelled" email made them think the paid stay was cancelled.
+`Roova_Orders` (1.14.1) handles it in two steps:
+
+- `mark_cancelled_unpaid()` runs at priority 1 on `woocommerce_order_status_pending_to_cancelled`
+  and `failed_to_cancelled`. It stamps `_roova_cancelled_unpaid` on an order with no
+  `date_paid`, through `save_meta_data()`. It is meta, not a static, because WooCommerce can defer
+  transactional emails to a later request.
+- `guard_customer_emails()` runs on `woocommerce_email_classes` at 999. It puts
+  `silence_unpaid_cancel_email()` on `woocommerce_email_enabled_{id}` for **every** email where
+  `is_customer_email()` is true, not just `customer_cancelled_order`. Core WooCommerce 11.3 sends the
+  customer nothing on pending → cancelled. The email the live site's guests got came from a plugin,
+  most likely YayMail, whose REST API needs a browser nonce, so it couldn't be checked. Admin emails
+  are untouched. `roova_silence_unpaid_cancel_email` lets a single email through.
+
+Verified locally with a stand-in plugin email on pending → cancelled: it was blocked for an unpaid
+order and still sent for a paid one, and the admin notice went out both times.
 
 ### Race protection
 

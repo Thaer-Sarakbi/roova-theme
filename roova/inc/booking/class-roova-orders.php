@@ -29,6 +29,92 @@ class Roova_Orders {
 		add_action( 'wp_trash_post', array( __CLASS__, 'on_post_trashed' ) );
 		add_action( 'before_delete_post', array( __CLASS__, 'on_post_trashed' ) );
 		add_action( 'woocommerce_before_delete_order_item', array( __CLASS__, 'on_order_item_deleted' ) );
+
+		// An unpaid order that times out (or that the guest abandons at the
+		// payment page) is cancelled by WooCommerce, not by anyone deciding to
+		// cancel a stay. Priority 1, so the mark is on the order before the
+		// email listeners on the same hook (priority 10) run.
+		add_action( 'woocommerce_order_status_pending_to_cancelled', array( __CLASS__, 'mark_cancelled_unpaid' ), 1, 2 );
+		add_action( 'woocommerce_order_status_failed_to_cancelled', array( __CLASS__, 'mark_cancelled_unpaid' ), 1, 2 );
+		// Late, so emails registered by other plugins (YayMail, gateways) are
+		// in the list too.
+		add_filter( 'woocommerce_email_classes', array( __CLASS__, 'guard_customer_emails' ), 999 );
+	}
+
+	/* ---------------------------------------------------------------------
+	 * Unpaid orders that get cancelled
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Put the unpaid-cancellation guard on every customer-facing email.
+	 *
+	 * The guest walked away from the payment page, usually to book again and
+	 * pay. An hour later WooCommerce cancels the abandoned order, and a
+	 * "your order has been cancelled" email lands next to the confirmation
+	 * of the stay they did pay for. Nothing they booked was cancelled.
+	 *
+	 * Core WooCommerce sends the customer nothing on pending → cancelled;
+	 * the email comes from whatever plugin added one. So the guard goes on
+	 * every customer email rather than one ID. The store's own "Cancelled
+	 * order" notice to the admin is not a customer email and is left alone.
+	 *
+	 * @param WC_Email[] $emails Registered emails.
+	 * @return WC_Email[]
+	 */
+	public static function guard_customer_emails( $emails ) {
+		foreach ( (array) $emails as $email ) {
+			if ( is_object( $email ) && ! empty( $email->id ) && method_exists( $email, 'is_customer_email' ) && $email->is_customer_email() ) {
+				add_filter( 'woocommerce_email_enabled_' . $email->id, array( __CLASS__, 'silence_unpaid_cancel_email' ), 20, 3 );
+			}
+		}
+		return $emails;
+	}
+
+	/**
+	 * Flag an order cancelled straight out of pending/failed, i.e. never paid.
+	 *
+	 * A flag on the order rather than a static: WooCommerce may defer
+	 * transactional emails and send them later from a fresh copy of the order.
+	 * save_meta_data() writes only the meta, so no status transition re-runs.
+	 *
+	 * @param int      $order_id Order ID.
+	 * @param WC_Order $order    Order.
+	 */
+	public static function mark_cancelled_unpaid( $order_id, $order = null ) {
+		if ( ! $order instanceof WC_Order ) {
+			$order = wc_get_order( $order_id );
+		}
+		if ( ! $order || $order->get_date_paid() ) {
+			return;
+		}
+		$order->update_meta_data( '_roova_cancelled_unpaid', 1 );
+		$order->save_meta_data();
+	}
+
+	/**
+	 * Refuse the cancellation email for an order that was never paid.
+	 *
+	 * @param bool          $enabled Whether the email is enabled.
+	 * @param WC_Order|null $order   The order the email is about.
+	 * @param WC_Email|null $email   The email.
+	 * @return bool
+	 */
+	public static function silence_unpaid_cancel_email( $enabled, $order = null, $email = null ) {
+		if ( ! $enabled || ! $order instanceof WC_Order ) {
+			return $enabled;
+		}
+		if ( ! $order->has_status( 'cancelled' ) || ! $order->get_meta( '_roova_cancelled_unpaid' ) || $order->get_date_paid() ) {
+			return $enabled;
+		}
+		/**
+		 * Whether to keep a customer email quiet for a never-paid order that
+		 * was cancelled. Return false to let a particular email through.
+		 *
+		 * @param bool     $silence Default true.
+		 * @param WC_Order $order   The cancelled order.
+		 * @param WC_Email $email   The email about to be sent.
+		 */
+		return apply_filters( 'roova_silence_unpaid_cancel_email', true, $order, $email ) ? false : $enabled;
 	}
 
 	/**

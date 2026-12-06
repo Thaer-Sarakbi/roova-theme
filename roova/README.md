@@ -515,6 +515,18 @@ held, and marking an upcoming stay Completed tells the guest it has already happ
 **Cancelled**, **Refunded** and **Failed** always show as cancelled and free the room. An unpaid
 order shows as **Payment due**.
 
+### Unpaid orders don't email the guest when they are cancelled
+
+When a guest leaves the payment page without paying, WooCommerce cancels that order on its own
+after the **Hold stock** time (WooCommerce → Settings → Products → Inventory, 60 minutes on this
+site). The guest has often booked again and paid in the meantime, so an email saying "your order
+has been cancelled" makes them think the booking they paid for was cancelled.
+
+The theme stops that email. If an order goes from **Pending payment** or **Failed** to
+**Cancelled** and was never paid, the guest gets no email about it. This covers WooCommerce's own
+emails and any added by a plugin such as YayMail. You still get the store's "Cancelled order"
+notice, and a paid booking you cancel still emails the guest as normal.
+
 ## 13. Menus and pages
 
 * Activating the theme creates a **Home** page and sets it as your site's front page under
