@@ -612,44 +612,10 @@
 	margin: 0;
 }
 
-/* --------------------------------------------------------------- Foot */
+/* --------------------------------------------------------------- Page content *
 
 .roova-sp__content {
 	margin-top: 48px;
-}
-
-.roova-sp__foot {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	flex-wrap: wrap;
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 24px 40px 40px;
-	border-top: 1px solid var(--roova-hairline);
-	font-size: .8rem;
-	color: var(--roova-faint);
-}
-
-.roova-sp__foot p {
-	margin: 0;
-}
-
-.roova-sp__foot-menu {
-	display: flex;
-	gap: 20px;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-
-.roova-sp__foot-menu a {
-	color: var(--roova-faint);
-}
-
-.roova-sp__foot-menu a:hover {
-	color: var(--roova-deep);
 }
 
 /* --------------------------------------------------------- Narrower */
@@ -755,8 +721,7 @@
 @media (max-width: 760px) {
 	.roova-sp__bar-inner,
 	.roova-sp__search,
-	.roova-sp__inner,
-	.roova-sp__foot {
+	.roova-sp__inner {
 		padding-left: 20px;
 		padding-right: 20px;
 	}

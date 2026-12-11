@@ -1210,6 +1210,364 @@ p {
 	border-color: var(--roova-gold);
 }
 
+/* ------------------------------------------------------------- Flash sale */
+
+/* Straight under the hero's search box. inc/flash-sale.php draws it. */
+.roova-flash {
+	padding: 64px 0 0;
+}
+
+.roova-flash__panel {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+	padding: 40px 36px 34px;
+	border-radius: 22px;
+	background: radial-gradient(120% 140% at 100% 0%, #154b68 0%, var(--roova-deep) 45%, #0a2c3f 100%);
+	box-shadow: 0 30px 60px -40px rgba(8, 38, 53, .7);
+	color: var(--roova-cream);
+}
+
+.roova-flash__glow {
+	position: absolute;
+	right: -120px;
+	top: -160px;
+	width: 420px;
+	height: 420px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(217, 167, 90, .22) 0%, rgba(217, 167, 90, 0) 70%);
+	pointer-events: none;
+}
+
+.roova-flash__head {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px 32px;
+	padding-bottom: 28px;
+	border-bottom: 1px solid rgba(251, 248, 243, .12);
+}
+
+.roova-flash__intro {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.roova-flash__tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.roova-flash__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px 6px 10px;
+	border-radius: 999px;
+	background: rgba(217, 167, 90, .14);
+	border: 1px solid rgba(217, 167, 90, .4);
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--roova-gold-light);
+	white-space: nowrap;
+}
+
+.roova-flash__badge svg {
+	flex: none;
+}
+
+.roova-flash__note {
+	font-size: 12.5px;
+	color: rgba(251, 248, 243, .7);
+}
+
+.roova-flash__title {
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	color: var(--roova-cream);
+	letter-spacing: -.02em;
+}
+
+.roova-flash__lead {
+	font-size: clamp(28px, 4vw, 40px);
+	line-height: 1.05;
+}
+
+.roova-flash__price {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.roova-flash__currency {
+	font-size: 22px;
+	font-style: italic;
+	color: var(--roova-gold-light);
+}
+
+.roova-flash__amount {
+	font-size: clamp(56px, 8vw, 76px);
+	line-height: .9;
+	font-weight: 500;
+	letter-spacing: -.03em;
+	color: var(--roova-gold-light);
+}
+
+.roova-flash__per {
+	font-family: var(--roova-font-body);
+	font-size: 13px;
+	letter-spacing: 0;
+	color: rgba(251, 248, 243, .7);
+}
+
+.roova-flash__timer {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.roova-flash__timer-label {
+	font-size: 10.5px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: rgba(251, 248, 243, .7);
+	white-space: nowrap;
+}
+
+.roova-flash__clock {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-variant-numeric: tabular-nums;
+}
+
+.roova-flash__unit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.roova-flash__digits {
+	min-width: 68px;
+	padding: 12px 10px;
+	border-radius: 12px;
+	background: var(--roova-cream);
+	color: var(--roova-deep);
+	font-family: var(--roova-font-display);
+	font-size: 34px;
+	line-height: 1;
+	text-align: center;
+	box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6);
+}
+
+.roova-flash__unit-label {
+	font-size: 10.5px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: rgba(251, 248, 243, .6);
+}
+
+.roova-flash__colon {
+	padding-top: 14px;
+	font-family: var(--roova-font-display);
+	font-size: 28px;
+	color: var(--roova-gold-light);
+}
+
+/* A refused flash booking says why, on a cream slip over the navy. */
+.roova-flash__notices {
+	position: relative;
+}
+
+.roova-flash__notices ul,
+.roova-flash__notices .woocommerce-error,
+.roova-flash__notices .woocommerce-message,
+.roova-flash__notices .woocommerce-info {
+	margin: 0;
+	padding: 12px 16px;
+	list-style: none;
+	border-radius: 10px;
+	background: var(--roova-cream);
+	color: var(--roova-ink);
+	font-size: 14px;
+}
+
+/* 4 → 2 → 1, never 3 and 1. */
+.roova-flash__grid {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.roova-flash-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 14px;
+	background: var(--roova-cream);
+	color: var(--roova-ink);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.roova-flash-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .5);
+}
+
+.roova-flash-card__media {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: var(--roova-sand);
+}
+
+.roova-flash-card__media img,
+.roova-flash-card__media .roova-hotel-card__placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	margin: 0;
+}
+
+.roova-flash-card__tag {
+	position: absolute;
+	left: 12px;
+	top: 12px;
+	padding: 5px 11px;
+	border-radius: 999px;
+	background: var(--roova-gold);
+	color: #fff;
+	font-size: 11.5px;
+	font-weight: 500;
+	pointer-events: none;
+}
+
+.roova-flash-card__body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px 16px 18px;
+}
+
+.roova-flash-card__title {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 19px;
+	line-height: 1.25;
+	letter-spacing: -.01em;
+}
+
+.roova-flash-card__title a {
+	color: var(--roova-ink);
+}
+
+.roova-flash-card__title a:hover {
+	color: var(--roova-gold);
+}
+
+.roova-flash-card__loc {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 14px;
+	margin: -6px 0 0;
+	font-size: 13px;
+	color: #6c7f86;
+}
+
+.roova-flash-card__place {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.roova-flash-card__place svg {
+	flex: none;
+	color: var(--roova-faint);
+}
+
+.roova-flash-card__form {
+	margin: auto 0 0;
+}
+
+.roova-flash-card__book {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 44px;
+	margin-top: auto;
+	border: 0;
+	border-radius: 8px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font-family: var(--roova-font-body);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background .25s ease;
+}
+
+.roova-flash-card__book:hover,
+.roova-flash-card__book:focus-visible {
+	background: var(--roova-gold);
+}
+
+.roova-flash-card__book.is-disabled,
+.roova-flash-card__book.is-disabled:hover {
+	background: rgba(13, 58, 82, .12);
+	color: var(--roova-soft);
+	cursor: default;
+}
+
+.roova-flash-card.is-sold-out .roova-flash-card__media img {
+	filter: grayscale(.7);
+}
+
+@media (max-width: 760px) {
+	.roova-flash__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.roova-flash__panel {
+		padding: 30px 22px 24px;
+	}
+}
+
+@media (max-width: 440px) {
+	.roova-flash__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.roova-flash-card,
+	.roova-flash-card:hover {
+		transform: none;
+		transition: none;
+	}
+}
+
 /* --------------------------------------------------------- Guarantees row */
 
 .roova-guarantees {
@@ -3215,107 +3573,268 @@ a.roova-contact__phone:focus-visible {
 
 /* -------------------------------------------------------------- Footer */
 
+/*
+ * The site footer (inc/footer.php), on every public page. Navy, cream text,
+ * light gold for hovers. Its own 1280px column rather than .wrap, as the
+ * handoff fixes it.
+ */
 .roova-footer {
-	background: var(--roova-sand);
-	border-top: 1px solid rgba(13, 58, 82, .1);
-	color: var(--roova-muted);
-	font-size: 13.5px;
+	--roova-ft-gold: #d9a75a;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font-family: var(--roova-font-body);
 }
 
-.roova-footer a {
-	color: var(--roova-soft);
+.roova-footer__wrap {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 64px 40px 0;
 }
 
-.roova-footer__top {
+.roova-footer__grid {
 	display: grid;
-	grid-template-columns: 1.4fr 1fr 1fr 1fr;
-	gap: 40px;
-	padding: 56px 0 28px;
+	grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr);
+	gap: 40px 32px;
+	padding-bottom: 48px;
+	border-bottom: 1px solid rgba(251, 248, 243, .12);
 }
 
-.roova-footer__brand strong {
-	display: block;
-	color: var(--roova-deep);
-	font-family: var(--roova-font-display);
-	font-weight: 400;
-	font-size: 24px;
-	line-height: 1.2;
-}
-
-.roova-footer__brand em {
-	font-style: normal;
-	color: var(--roova-gold);
-}
-
-.roova-footer__brand p {
-	margin: 12px 0 0;
-	max-width: 30ch;
-	line-height: 1.65;
-	color: var(--roova-muted);
-}
-
-.roova-footer__col {
+.roova-footer__brand {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 18px;
+	max-width: 320px;
+}
+
+.roova-footer__logo {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: var(--roova-cream);
+	text-decoration: none;
+}
+
+.roova-footer__tile {
+	width: 48px;
+	height: 48px;
+	flex: none;
+	border-radius: 12px;
+	background: var(--roova-cream);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.roova-footer__tile img {
+	width: 38px;
+	height: 38px;
+	object-fit: contain;
+	display: block;
+}
+
+.roova-footer__names {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.roova-footer__name {
+	font-family: var(--roova-font-display);
+	font-size: 23px;
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -.02em;
+	white-space: nowrap;
+}
+
+.roova-footer__sub {
+	font-size: 9.5px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--roova-ft-gold);
+	white-space: nowrap;
+}
+
+.roova-footer__blurb {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.7;
+	color: rgba(251, 248, 243, .7);
+	text-wrap: pretty;
+}
+
+.roova-footer__socials {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.roova-footer__social {
+	width: 38px;
+	height: 38px;
+	border: 1px solid rgba(251, 248, 243, .22);
+	border-radius: 50%;
+	color: var(--roova-cream);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background .25s ease, border-color .25s ease, color .25s ease;
+}
+
+.roova-footer__social:hover,
+.roova-footer__social:focus-visible {
+	background: var(--roova-ft-gold);
+	border-color: var(--roova-ft-gold);
+	color: var(--roova-deep);
+}
+
+.roova-footer__social svg {
+	width: 16px;
+	height: 16px;
+}
+
+.roova-footer__col,
+.roova-footer__support {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
 }
 
 .roova-footer__heading {
-	font-size: 11px;
-	letter-spacing: .16em;
+	font-size: 10.5px;
+	letter-spacing: .2em;
 	text-transform: uppercase;
-	color: #9aa8ad;
+	color: rgba(251, 248, 243, .5);
 	margin-bottom: 4px;
 }
 
-.roova-footer .roova-menu {
+.roova-footer__links {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 12px;
 }
 
-.roova-footer .roova-menu a,
-.roova-footer__col a {
-	display: inline-block;
-	transition: color .25s ease, transform .25s ease;
+/* Flex, or the li's 16px body strut adds space the design does not have. */
+.roova-footer__links > li {
+	display: flex;
 }
 
-.roova-footer .roova-menu a:hover,
-.roova-footer__col a:hover {
-	color: var(--roova-gold);
-	transform: translateX(3px);
+.roova-footer__links a,
+.roova-footer__contact {
+	font-size: 14px;
+	line-height: 1.3;
+	color: rgba(251, 248, 243, .86);
+	text-decoration: none;
+	transition: color .2s ease;
 }
 
 .roova-footer__contact {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
 	gap: 10px;
+	white-space: nowrap;
 }
 
-.roova-footer__contact span {
+/* Scoped with > : the label sits beside the icon, never inside a price. */
+.roova-footer__contact > svg {
+	width: 15px;
+	height: 15px;
+	flex: none;
+	color: var(--roova-ft-gold);
+}
+
+.roova-footer__links a:hover,
+.roova-footer__contact:hover,
+.roova-footer__legal a:hover {
+	color: var(--roova-ft-gold);
+}
+
+.roova-footer__status {
 	display: flex;
 	align-items: center;
 	gap: 8px;
+	margin-top: 4px;
+	font-size: 12.5px;
+	color: rgba(251, 248, 243, .6);
+}
+
+.roova-footer__status::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	flex: none;
+	border-radius: 50%;
+	background: #5fc79a;
 }
 
 .roova-footer__widgets {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 	gap: 24px;
-	padding: 0 0 24px;
+	padding: 32px 0;
+	border-bottom: 1px solid rgba(251, 248, 243, .12);
+	font-size: 13.5px;
+	color: rgba(251, 248, 243, .7);
+}
+
+.roova-footer__widgets a {
+	color: rgba(251, 248, 243, .86);
 }
 
 .roova-footer__bottom {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
-	gap: 16px;
-	padding: 20px 0 40px;
-	border-top: 1px solid var(--roova-hairline);
+	flex-wrap: wrap;
+	gap: 14px 28px;
+	padding: 22px 0 26px;
 	font-size: 12.5px;
-	color: var(--roova-faint);
+	color: rgba(251, 248, 243, .55);
+}
+
+.roova-footer__copy {
+	text-wrap: balance;
+}
+
+.roova-footer__legal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 22px;
+}
+
+.roova-footer__legal a {
+	color: rgba(251, 248, 243, .7);
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color .2s ease;
+}
+
+@media (max-width: 960px) {
+	.roova-footer__grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.roova-footer__brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 600px) {
+	.roova-footer__wrap {
+		padding-left: 22px;
+		padding-right: 22px;
+	}
+
+	.roova-footer__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.roova-footer__support {
+		grid-column: 1 / -1;
+	}
 }
 
 /* ---------------------------------------------------------- Responsive */
@@ -3399,11 +3918,6 @@ a.roova-contact__phone:focus-visible {
 
 	.roova-guarantees {
 		grid-template-columns: repeat(2, 1fr);
-		gap: 32px;
-	}
-
-	.roova-footer__top {
-		grid-template-columns: 1fr 1fr;
 		gap: 32px;
 	}
 }
@@ -3549,10 +4063,6 @@ a.roova-contact__phone:focus-visible {
 	.roova-section--map {
 		padding: 54px 0 60px;
 	}
-
-	.roova-footer__top {
-		padding-top: 40px;
-	}
 }
 
 @media (max-width: 560px) {
@@ -3572,7 +4082,6 @@ a.roova-contact__phone:focus-visible {
 	.roova-guarantees,
 	.roova-hotels-grid,
 	.roova-posts,
-	.roova-footer__top,
 	.roova-modal__amenities {
 		grid-template-columns: 1fr;
 	}
@@ -3584,11 +4093,6 @@ a.roova-contact__phone:focus-visible {
 
 	.roova-coverage__list {
 		grid-template-columns: 1fr;
-	}
-
-	.roova-footer__bottom {
-		flex-direction: column;
-		gap: 6px;
 	}
 }
 

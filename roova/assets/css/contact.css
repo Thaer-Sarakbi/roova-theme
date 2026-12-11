@@ -520,42 +520,6 @@ a.roova-cp__channel:hover {
 	transform: translateY(-3px);
 }
 
-/* ----------------------------------------------------------------- Foot */
-
-.roova-cp__foot {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	flex-wrap: wrap;
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 24px 40px 40px;
-	border-top: 1px solid var(--roova-hairline);
-	font-size: .8rem;
-	color: var(--roova-faint);
-}
-
-.roova-cp__foot p {
-	margin: 0;
-}
-
-.roova-cp__foot-menu {
-	display: flex;
-	gap: 20px;
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-
-.roova-cp__foot-menu a {
-	color: var(--roova-faint);
-}
-
-.roova-cp__foot-menu a:hover {
-	color: var(--roova-deep);
-}
-
 /* ------------------------------------------------------------- Narrower */
 
 @media (max-width: 1080px) {
@@ -602,8 +566,7 @@ a.roova-cp__channel:hover {
 	}
 
 	.roova-cp__hero-copy,
-	.roova-cp__inner,
-	.roova-cp__foot {
+	.roova-cp__inner {
 		padding-left: 20px;
 		padding-right: 20px;
 	}

@@ -39,7 +39,7 @@ Everything on it is edited from **Appearance → Customize → Roova hotel theme
 | Section headings, and switching the hotels, destinations or map sections off | **Homepage sections** |
 | The "Support" link beside the account control | **Header** |
 | The logo on the account pages, a photo each for their panels, the headlines and the two figures | **Sign in and sign up** |
-| Footer tagline, the three column headings, the bottom-right note | **Footer and contact** |
+| Footer: logo, brand name and line under it, short description, column headings, Guest support heading, WhatsApp link text, status line, copyright line, the three legal links | **Footer** |
 
 Photography does the heavy lifting here. The theme ships with three stand-in photos — the hero and
 both full-width bands — so a fresh install already looks like the design; choosing your own image in
@@ -542,10 +542,15 @@ notice, and a paid booking you cancel still emails the guest as normal.
 * The **Destination** page is one page that draws whichever town was linked to — you never need a
   page per destination. Leave it where it is; if you delete it, the theme puts it back on the next
   release, and while it is missing every destination link falls back to the filtered results page.
-* The footer has three link columns, each its own menu location — **Footer column 1 / 2 / 3**. The
-  design fills them with Stay (Our hotels, Destinations, Long stays), Guests (Manage booking, Contact
-  us, FAQ) and Company (About, Careers, Privacy). A column with no menu assigned is left out, and the
-  headings are set in the Customizer.
+* The footer has three link columns, each its own menu location — **Footer column 1 / 2 / 3**. A
+  column with **no menu assigned** shows the theme's own pages instead: Explore (Find a hotel,
+  Destinations), Company (About us, Contact us — each only while that page is published) and Your
+  account (Sign in and Create account for a visitor, then My bookings, RoovaVIP and Cashback rewards).
+  Assign a menu to replace a column with your own links. The headings are set in **Customize → Footer**.
+* The footer's **Guest support** column uses the phone, WhatsApp and email from **Contact page**, and
+  its round icons the links under **Social links** — an empty one is left out. **Terms of use**,
+  **Privacy policy** and **Cookie settings** in the bottom bar are a text and a URL each under
+  **Customize → Footer**; a link with no URL is hidden until you have the page to point it at.
 * The top right of the header is the **account control**: one button, reading "Sign in" for a visitor
   and "Manage account" — linking to **My account** — once they are signed in. See the next section.
 
@@ -859,10 +864,10 @@ template. Everything on it is filled in from **Appearance → Customize**, in tw
 | Page title | The big heading. |
 | Intro paragraph | The sentence under it. |
 | Phone number | The **Call us** card, and the gold Call button in the heading. Also used in the footer. (With no phone number, whichever card comes first takes that button.) |
-| WhatsApp number | The **WhatsApp** card. Include the country code; the link is built from the digits. |
+| WhatsApp number | The **WhatsApp** card. Include the country code; the link is built from the digits. Also the footer's "WhatsApp us" link. |
 | Email address | The **Email us** card. Also used in the footer. |
 | Note under each number | Optional small print — "Daily, 9am–9pm", "Replies within a day". |
-| Office address | One line per line of the address. Also used in the footer, joined with commas. |
+| Office address | One line per line of the address. Shown on the page, and used to place the map. |
 | Opening hours | One row per line, written `Days \| Time` — e.g. `Monday – Friday \| 9:00am – 6:00pm`. A line with no `\|` prints as a heading row on its own. |
 | Photograph | The picture beside the heading. Leave it empty and the heading simply runs full width. |
 | Find your office | A map with a search box. Type your company name or street, press **Search**, then drag the pin to the door. It fills in the address, the coordinates and the zoom below for you. Needs a Google Maps API key (**Customize → Google Maps**). |
@@ -895,7 +900,7 @@ Four things worth knowing:
   the Contact page — a paragraph, a form from a plugin, an Elementor section — is drawn between the
   office panel and the social links. The rest of the page comes from the fields above.
 
-The phone number, email address and office address are **shared with the footer**, so you only type
+The phone number, WhatsApp number and email address are **shared with the footer**, so you only type
 them once and the two can never disagree.
 
 ## 21. The About us page
@@ -995,7 +1000,32 @@ To check it works, install the **Meta Pixel Helper** or **TikTok Pixel Helper** 
 open a hotel page and look for the *ViewContent* event. You can also use *Test events* in the
 platform's own Events Manager.
 
-## 24. Developer notes
+## 24. Flash sale
+
+The homepage shows a **Flash sale** band straight under the search box. It works on its own:
+
+- **Every hour, on the hour**, it shows four rooms from four different hotels, and the countdown
+  runs to the top of the next hour. Then a new set appears. Hotels from the last hour are skipped
+  while there are enough others.
+- **Only double rooms are used:** any room with the word **Double** in its name ("Double Room",
+  "Deluxe Double"). To put a room in the sale, make sure its name contains "Double". To keep one
+  out, rename it.
+- **A room is only picked if it has a free unit tonight.** If it sells out during the hour, its card
+  says *Sold out*.
+- **Book now** books **tonight, 1 night, 1 room, 2 adults** at **30** in your store currency, and
+  goes straight to checkout. The guest cannot change any of these. The 30 is **all-in**: no tax is
+  added, VIP discounts do not apply, and coupons are refused.
+- **The photo and the hotel name** open the hotel page. Booking the same room there is charged at
+  its normal price.
+- A guest who pressed Book now has until 15 minutes after the hour ends to pay. After that the
+  flash room is removed from their checkout.
+
+Orders from the flash sale show **Rate: Flash sale** on the order line.
+
+**Appearance → Customize → Roova hotel theme → Flash sale** switches the band on or off and edits its wording
+(badge, note, headline, countdown label, button). The price is fixed at 30 and is not a setting.
+
+## 25. Developer notes
 
 * Bookings live in `{prefix}roova_bookings`; `Roova_Availability` is the only thing that reads it for
   availability decisions.

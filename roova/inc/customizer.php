@@ -428,7 +428,7 @@ function roova_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'roova_contact', array(
 		'title'       => __( 'Contact page', 'roova' ),
 		'panel'       => 'roova_panel',
-		'description' => __( 'The "Contact us" page, and the contact details the footer shows. Clear a channel to drop its card — an empty one is worse than none. The phone, email and address are shared with the footer.', 'roova' ),
+		'description' => __( 'The "Contact us" page, and the contact details the footer shows. Clear a channel to drop its card — an empty one is worse than none. The phone, WhatsApp and email are shared with the Guest support column of the footer.', 'roova' ),
 	) );
 
 	// The defaults are repeated at the call sites in inc/contact.php:
@@ -466,7 +466,7 @@ function roova_customize_register( $wp_customize ) {
 		'contact_address' => array(
 			__( 'Office address', 'roova' ),
 			'',
-			__( 'One line per line, as you would write it on an envelope. It is the map pin, the directions link and the line in the footer.', 'roova' ),
+			__( 'One line per line, as you would write it on an envelope. It is the office panel and the map pin.', 'roova' ),
 		),
 		'contact_hours'   => array(
 			__( 'Opening hours', 'roova' ),
@@ -659,27 +659,64 @@ function roova_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'roova_footer', array(
 		'title'       => __( 'Footer', 'roova' ),
 		'panel'       => 'roova_panel',
-		'description' => __( 'The phone, email and address the footer shows are set under Contact page. Column links live under Appearance > Menus.', 'roova' ),
+		'description' => __( 'The phone, WhatsApp and email under Guest support are set under Contact page, and the round icons under Social links. Column links live under Appearance > Menus: a column with no menu assigned shows the theme\'s own pages. Clear a field to hide its line; a legal link with no URL is hidden.', 'roova' ),
 	) );
 
-	$footer_fields = array(
-		'footer_tagline'   => array( __( 'Footer tagline', 'roova' ), __( 'Malaysian hotels, booked direct. Klang Valley and Malacca.', 'roova' ) ),
-		'footer_heading_1' => array( __( 'Column 1 heading', 'roova' ), __( 'Stay', 'roova' ) ),
-		'footer_heading_2' => array( __( 'Column 2 heading', 'roova' ), __( 'Guests', 'roova' ) ),
-		'footer_heading_3' => array( __( 'Column 3 heading', 'roova' ), __( 'Company', 'roova' ) ),
-		'footer_note'      => array( __( 'Bottom-right note', 'roova' ), __( 'Made in Malaysia', 'roova' ) ),
-	);
+	$wp_customize->add_setting( 'roova_footer_logo', array(
+		'default'           => 0,
+		'sanitize_callback' => 'absint',
+	) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'roova_footer_logo', array(
+		'label'       => __( 'Logo (in the cream tile)', 'roova' ),
+		'description' => __( 'A square mark works best. Empty uses the bundled R mark.', 'roova' ),
+		'section'     => 'roova_footer',
+		'mime_type'   => 'image',
+	) ) );
+
+	$footer_fields = function_exists( 'roova_footer_defaults' ) ? roova_footer_defaults() : array();
 
 	foreach ( $footer_fields as $key => $data ) {
 		$wp_customize->add_setting( 'roova_' . $key, array(
 			'default'           => $data[1],
-			'sanitize_callback' => 'sanitize_text_field',
+			'sanitize_callback' => 'url' === $data[2] ? 'esc_url_raw' : ( 'textarea' === $data[2] ? 'sanitize_textarea_field' : 'sanitize_text_field' ),
 		) );
 		$wp_customize->add_control( 'roova_' . $key, array(
 			'label'   => $data[0],
 			'section' => 'roova_footer',
-			'type'    => 'text',
+			'type'    => $data[2],
 		) );
+	}
+
+	/* ---------------------------------------------------------- Flash sale */
+	// The list lives in inc/flash-sale.php, which loads only with WooCommerce.
+	if ( function_exists( 'roova_flash_defaults' ) ) {
+		$wp_customize->add_section( 'roova_flash', array(
+			'title'       => __( 'Flash sale', 'roova' ),
+			'panel'       => 'roova_panel',
+			'description' => __( 'The band under the homepage search box. Every hour it shows four double rooms (any room with "Double" in its name) from four hotels, for one night tonight at a fixed price. Clear a field to hide its line.', 'roova' ),
+		) );
+
+		$wp_customize->add_setting( 'roova_flash_show', array(
+			'default'           => true,
+			'sanitize_callback' => 'wp_validate_boolean',
+		) );
+		$wp_customize->add_control( 'roova_flash_show', array(
+			'label'   => __( 'Show the flash sale', 'roova' ),
+			'section' => 'roova_flash',
+			'type'    => 'checkbox',
+		) );
+
+		foreach ( roova_flash_defaults() as $key => $data ) {
+			$wp_customize->add_setting( 'roova_' . $key, array(
+				'default'           => $data[1],
+				'sanitize_callback' => 'sanitize_text_field',
+			) );
+			$wp_customize->add_control( 'roova_' . $key, array(
+				'label'   => $data[0],
+				'section' => 'roova_flash',
+				'type'    => $data[2],
+			) );
+		}
 	}
 }
 add_action( 'customize_register', 'roova_customize_register' );

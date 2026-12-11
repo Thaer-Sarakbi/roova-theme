@@ -50,6 +50,12 @@ class Roova_Cart {
 	 * @return array|WP_Error
 	 */
 	public static function booking_from_request( $room_id ) {
+		// A flash card books tonight, one night, two adults — nothing read
+		// from the request, so nothing the guest can change.
+		if ( function_exists( 'roova_flash_requested' ) && roova_flash_requested() ) {
+			return roova_flash_booking( $room_id );
+		}
+
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- WooCommerce owns the add-to-cart request; these fields only describe the stay.
 		$check_in  = isset( $_REQUEST['roova_checkin'] ) ? roova_sanitize_date( sanitize_text_field( wp_unslash( $_REQUEST['roova_checkin'] ) ) ) : '';
 		$check_out = isset( $_REQUEST['roova_checkout'] ) ? roova_sanitize_date( sanitize_text_field( wp_unslash( $_REQUEST['roova_checkout'] ) ) ) : '';
@@ -305,7 +311,7 @@ class Roova_Cart {
 			return false;
 		}
 
-		$quantity     = max( 1, (int) $quantity );
+		$quantity     = ! empty( $booking['flash'] ) ? 1 : max( 1, (int) $quantity );
 		$single       = self::single_item_cart();
 		$existing_key = $single ? '' : self::find_matching_cart_item( $product_id, $booking );
 		$existing_qty = 0;
@@ -508,6 +514,13 @@ class Roova_Cart {
 			return;
 		}
 
+		if ( ! empty( $items[ $cart_item_key ]['roova_booking']['flash'] ) ) {
+			if ( 1 !== (int) $quantity ) {
+				$cart->set_quantity( $cart_item_key, 1, false );
+			}
+			return;
+		}
+
 		$result = Roova_Holds::update_hold_units( $cart_item_key, $quantity );
 
 		if ( is_wp_error( $result ) ) {
@@ -539,6 +552,14 @@ class Roova_Cart {
 	public static function set_prices( $cart ) {
 		foreach ( $cart->get_cart() as $item ) {
 			if ( empty( $item['roova_booking'] ) || empty( $item['data'] ) ) {
+				continue;
+			}
+
+			// A flash line is the flash price, all in: one night, one room, no
+			// tax on top. The price was fixed when the line went in.
+			if ( ! empty( $item['roova_booking']['flash'] ) ) {
+				$item['data']->set_price( (float) $item['roova_booking']['flash']['price'] );
+				$item['data']->set_tax_status( 'none' );
 				continue;
 			}
 
@@ -578,6 +599,13 @@ class Roova_Cart {
 			$data[] = array(
 				'key'   => __( 'Hotel', 'roova' ),
 				'value' => get_the_title( $hotel_id ),
+			);
+		}
+
+		if ( ! empty( $booking['flash'] ) ) {
+			$data[] = array(
+				'key'   => __( 'Rate', 'roova' ),
+				'value' => __( 'Flash sale', 'roova' ),
 			);
 		}
 
@@ -677,6 +705,11 @@ class Roova_Cart {
 			return $html;
 		}
 
+		// One room on a flash line, and nothing to choose.
+		if ( ! empty( $item['roova_booking']['flash'] ) ) {
+			return '1';
+		}
+
 		$booking   = $item['roova_booking'];
 		$available = Roova_Availability::available_units(
 			$booking['room_id'],
@@ -720,6 +753,13 @@ class Roova_Cart {
 
 			if ( ! $product || 'publish' !== $product->get_status() ) {
 				wc_add_notice( __( 'A room in your cart is no longer available and has been removed.', 'roova' ), 'error' );
+				WC()->cart->remove_cart_item( $cart_item_key );
+				continue;
+			}
+
+			// A flash line can be paid for until a short while after its hour.
+			if ( ! empty( $booking['flash'] ) && function_exists( 'roova_flash_line_expired' ) && roova_flash_line_expired( $booking['flash'] ) ) {
+				wc_add_notice( __( 'The flash sale for that room has ended, so it has been removed. A new set of flash rooms is on the homepage.', 'roova' ), 'error' );
 				WC()->cart->remove_cart_item( $cart_item_key );
 				continue;
 			}
@@ -795,6 +835,10 @@ class Roova_Cart {
 		}
 
 		$booking = $values['roova_booking'];
+
+		if ( ! empty( $booking['flash'] ) ) {
+			$line_item->add_meta_data( __( 'Rate', 'roova' ), __( 'Flash sale', 'roova' ), true );
+		}
 
 		$line_item->add_meta_data( __( 'Check in', 'roova' ), roova_format_date( $booking['check_in'] ), true );
 		$line_item->add_meta_data( __( 'Check out', 'roova' ), roova_format_date( $booking['check_out'] ), true );

@@ -41,6 +41,7 @@ php tests/test-stay-status.php            # upcoming / completed / cancelled / p
 php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
 php tests/test-seo.php                    # town URLs, titles, descriptions, sitemap XML, the Hotel schema node (62 assertions)
 php tests/test-about.php                  # About page: the two list textareas, paragraphs, a cleared field (53 assertions)
+php tests/test-flash-sale.php             # flash sale: double-room match, the hourly pick, hotel rotation, line expiry (31 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -48,7 +49,7 @@ bin/testenv.sh                            # build a throwaway WP+WooCommerce sit
 ```
 
 `test-availability.php`, `test-cashback.php`, `test-vip.php`, `test-received.php`, `test-search.php`,
-`test-contact.php`, `test-stay-status.php`, `test-destination.php`, `test-seo.php` and `test-about.php` are single flat scripts with a
+`test-contact.php`, `test-stay-status.php`, `test-destination.php`, `test-seo.php`, `test-about.php` and `test-flash-sale.php` are single flat scripts with a
 `check( $label, $actual, $expected )` helper — there is no test runner and no per-test filtering. Add
 assertions by calling `check()`; they exit non-zero on any failure. Each stubs the handful of
 WordPress functions the pure logic touches, so they run anywhere PHP does. `test-cashback.php` stubs
@@ -81,7 +82,7 @@ filtered list the cards show. See *Destination page*.
 
 ## Verifying real behaviour
 
-Lint and the ten test scripts cover syntax, include-time fatals, the pure booking maths, which
+Lint and the eleven test scripts cover syntax, include-time fatals, the pure booking maths, which
 state a booking is in, the cashback rules, what a VIP tier takes off a cart, who may see a confirmation, how the results
 page picks a landmark and orders its list, and what the contact page makes of the fields a client
 filled in. Anything
@@ -144,17 +145,24 @@ booking line and the cashback rules. `inc/review-us.php` comes after them; it as
 the order is for the reader rather than the parser. `inc/seo.php` follows it, because it reads the
 destination page's URL helpers (see *Search engines*).
 
+`inc/flash-sale.php` loads straight after `inc/ajax.php`. It is a plain function file (no `::init()`),
+reads `Roova_Availability` and the helpers at call time, and is reached from `Roova_Cart` and
+`inc/vip.php` only through `function_exists()`-guarded calls. See *Flash sale*.
+
 `inc/auth.php` is in the unconditional group on purpose: `header.php` calls `roova_account_control()`
 on every page, and signing in has to keep working on a site whose WooCommerce is switched off. Its
 WooCommerce calls are each guarded by `function_exists()`.
 
 `inc/contact.php` is unconditional for the same kind of reason: a reception phone number and an
 address are the last things that should vanish from a site whose shop is switched off, and nothing on
-that page touches WooCommerce at all. `footer.php` also calls `roova_contact_address_inline()` on
-every page.
+that page touches WooCommerce at all. The site footer reads its phone, WhatsApp, email and socials
+on every page.
 
 `inc/about.php` sits straight after it in the same group, for the same reason. The About page is
-copy and links and touches nothing in WooCommerce.
+copy and links and touches nothing in WooCommerce. `inc/footer.php` follows them: the footer is on
+every page and reads both files' helpers. Every WooCommerce-side helper it touches
+(`roova_destination_page_url()`, `roova_account_tab_url()`, `roova_vip_enabled()`,
+`roova_cashback_enabled()`) is guarded with `function_exists()`. See *Site footer*.
 
 ### Products
 
@@ -679,9 +687,8 @@ being one.
   rather than an error, because the URL is printed all over the site.
 - **The header is `roova_contact_page_header()`**, the same function the contact page and every hotel
   page already wear. Not a copy: a fourth navy bar would be a fourth thing to keep in step, and
-  `.roova-cp__bar-inner` is already in `theme.js`'s toggle selector. The **footer is `footer.php`**,
-  unlike the search and contact pages' slim ones — this is a browsing page, and the three menu
-  columns are the way on. `footer.php` opens with `</main>`, so the template must not close it.
+  `.roova-cp__bar-inner` is already in `theme.js`'s toggle selector. The **footer is `footer.php`**
+  (so `roova_site_footer()`, the same footer every public page wears). `footer.php` opens with `</main>`, so the template must not close it.
 - **The hotels are `roova_search_result_card()`**, the results page's own card, and `search.css`
   is enqueued here for it. That is a deliberate exception to "one stylesheet per page": a third copy
   of those rules is a third thing to keep in step, and the whole point of reusing the card is that a
@@ -824,6 +831,57 @@ Bash stores a Windows path, because MSYS rewrites the argument. Set it with
 `wp eval 'update_option("permalink_structure", "/%postname%/");'` instead. `MSYS_NO_PATHCONV=1`
 breaks the script's own paths.
 
+### Flash sale
+
+The homepage band straight under the hero's search box (1.16.0, from the "Roova Home — Flash sale"
+handoff, reference only). `inc/flash-sale.php` owns all of it: the pick, the section, the AJAX
+refresh, the coupon block. `front-page.php` calls `roova_flash_sale_section()` right after
+`roova_hero()`. Styles are `.roova-flash*` / `.roova-flash-card*` in `theme.css` (before the
+guarantees row), and `assets/js/flash-sale.js` is the countdown, enqueued on the front page only.
+Decisions asked for directly: **tonight** (not the searched date), **rooms named "Double"**,
+**RM30 all-in** (no tax, no VIP, no coupon), **Customizer on/off + copy, price fixed in code**.
+
+- **The timer reads 00 : MM : SS.** The hours box is static "00" (asked for directly); an offer never runs past one hour.
+- **The hour is the clock's hour**: `roova_flash_slot()` is `floor( time() / 3600 )`, so every
+  visitor counts down to the same top of the hour, and nothing needs a cron.
+- **The set is picked once per hour and stored** in the `roova_flash_sale` option (slot, rooms,
+  previous slot, previous rooms). `roova_flash_pick()` is pure and deterministic for a slot: hotels
+  ordered by `md5( slot + hotel )`, last hour's hotels moved to the back, one room per hotel by the
+  same kind of hash. Two requests racing at :00 therefore store the same set. Candidates are
+  published rooms matching `roova_flash_is_double()` (`/\bdouble\b/iu`, `roova_flash_room_keywords`;
+  "Doubletree" does not count) with a free unit **tonight**, at a published hotel.
+- **The flag travels inside `roova_booking['flash']`** (`slot`, `price`). The flash form posts
+  `roova_flash=1`, and `Roova_Cart::booking_from_request()` hands it to `roova_flash_booking()`,
+  which ignores every date, guest and quantity field in the request: tonight, 1 night, 2 adults, 1
+  room. It refuses a room not in this hour's set (or last hour's, within 60 s of the turn). The same
+  room booked from its hotel page has no flag, so it is priced normally. That is the whole of "flash
+  is not considered on the hotel page".
+- **Pricing is in `Roova_Cart::set_prices()`**: a flash line gets the stored price and
+  `set_tax_status( 'none' )`. `roova_vip_cart_reductions()` returns nothing for a cart holding a flash
+  line, which also suppresses checkout's member-price quote. `woocommerce_coupon_is_valid` throws
+  "Coupons cannot be used on a flash sale booking." Quantity is pinned to 1 at add
+  (`woocommerce_add_to_cart_quantity`), on the cart page, and in `quantity_input`.
+- **A flash line is payable until 15 minutes after its hour** (`roova_flash_checkout_grace`).
+  `revalidate_cart()` removes it after that with a notice. The order line carries a visible
+  **Rate: Flash sale** meta, and so does the cart's item data.
+- **Page caches**: the countdown is computed from the browser clock, not from the server's
+  printed time. If the page's `data-slot` is older than the current hour (a cached copy, or a tab
+  left open), `flash-sale.js` POSTs `action=roova_flash_sale` to admin-ajax and swaps the cards in,
+  retrying at most every 5 s. That endpoint has **no nonce** on purpose: a cached homepage carries a
+  stale one, and it returns the same public markup. The Book now form has no nonce for the same
+  reason. The server re-validates everything.
+- **The homepage prints no store notices**, so the section prints `wc_print_notices()` itself and
+  the form posts to `/#flash-sale`. A refused flash booking (sold out a second ago, hour turned)
+  lands back on the section with its reason.
+- Copy is `roova_flash_defaults()` → Customizer section `roova_flash` (registered in
+  `inc/customizer.php` behind `function_exists()`) → `roova_flash_text()`, the footer's
+  single-default pattern. `flash_show` switches it off; `roova_flash_price` / `roova_flash_count`
+  are developer filters only. No rooms → no section.
+- Verified on the test site: a flash add with tampered quantity/dates gave 1 × tonight × 2 adults at
+  $30.00, tax 0, landing on checkout; the same room from its hotel page was $210 + tax; a forged
+  flag on a non-flash room was refused with the notice in the section; a coupon was refused; the
+  section lays out at 1440 and 500 with nothing scrolling sideways.
+
 ### Contact us
 
 How a guest reaches roova itself, rather than one of its hotels. `inc/contact.php` owns the page,
@@ -843,9 +901,9 @@ installs it, still reaches the editor content in the middle of the page.
 - **Three of the fields already existed.** `contact_phone`, `contact_email` and `contact_address`
   were the footer's, and the page reuses them rather than adding a second set — a site cannot end up
   printing one number in the footer and another on the contact page. `contact_address` was widened
-  from one line to a textarea, so `footer.php` now reads it through
-  `roova_contact_address_inline()`, which joins the lines with commas; the raw value collapsed into
-  one run of spaces there.
+  from one line to a textarea. `roova_contact_address_inline()` joins its lines with commas for
+  one-line slots. The footer stopped printing the address at 1.15.0 (see *Site footer*); it now
+  shares the phone, WhatsApp and email instead.
 - **The page is guaranteed**, the same way the checkout, auth, account and Home pages are:
   `roova_ensure_contact_page()` adopts, untrashes or creates `/contact/` on `after_switch_theme` and
   again once per release behind `roova_contact_version`, and re-asserts `_wp_page_template` on the
@@ -998,6 +1056,59 @@ The sections, top to bottom:
   - the hero h1 shares its left edge with the sections below at 1440, 1100 and 496;
   - nothing scrolls sideways; the 560px ring is clipped by `.roova-ap__brand`.
 
+### Site footer
+
+`roova_site_footer()` in `inc/footer.php` draws it (1.15.0, from the `design_handoff_roova_footer`
+handoff). `footer.php` calls it. So do `template-search.php` and `template-contact.php`, in place of
+the slim `.roova-sp__foot` / `.roova-cp__foot` footers they used to print, whose CSS is gone (asked
+for directly: "every public page"). Checkout, the auth pages, the account pages and the confirmation
+keep their own footers. The styles are `.roova-footer*` under *Footer* in `theme.css`, which every
+one of those pages loads.
+
+The layout:
+- Navy, in its own 1280px column.
+- The brand: the logo in a cream tile, the name, the gold line under it, the description and the
+  round social icons.
+- Three link columns.
+- Guest support.
+- A bottom bar with the copyright and the legal links.
+
+- **Every word is a Customizer setting** under *Footer*. `roova_footer_defaults()` holds the stock
+  copy, `inc/customizer.php` loops over it to register the settings, and `roova_footer_text()` falls
+  back to it. That is the About page's rule, so the double-default trap cannot open. A stored empty
+  string hides its line. `footer_tagline` and `footer_heading_1..3` kept their keys, so a site that
+  saved them keeps its own text. The new defaults are the handoff's: Explore / Company / Your account.
+  `footer_note` ("Made in Malaysia") is gone, because the design has no place for it.
+- **The logo is `footer_logo`**, falling back to the bundled `assets/images/roova-mark.png`, which
+  is byte-for-byte the handoff's `roova-logo.png`. It is loaded eagerly; lazy loading left the tile
+  blank in a headless screenshot.
+- **A column is its menu location when one is assigned, and the theme's own pages when not**
+  (asked for directly). The fallbacks are `roova_footer_fallback_links()`:
+  - A link whose page is not published, or whose feature is off, is left out rather than sent home.
+    Company draws nothing at all with neither page.
+  - Sign in and Create account are for signed-out visitors only, and Create account also needs
+    `roova_registration_open()`.
+  - The handoff's **Landmarks** link is not drawn, because there is no landmarks page to link to.
+  - The account links are `?tab=` URLs (`roova_account_tab_url()`), not the handoff's `#vip` hash.
+    The account page already routes by query argument.
+  - The list is filterable: `roova_footer_fallback_links`.
+- **Guest support is `roova_contact_channels()`**, the Contact page's own phone, WhatsApp and email.
+  Each shows its value except WhatsApp, which reads `footer_whatsapp_label` ("WhatsApp us"). A
+  channel whose value cannot be a link is left out. The column drops entirely with no channels and no
+  status line. The socials are `roova_contact_socials()` with `roova_social_icon()`'s glyphs, which
+  are the handoff's paths.
+- **The legal links are three label + URL settings** (asked for directly; a menu location was offered
+  and turned down). A link with no URL is not drawn, which is the state a fresh install ships in.
+  "Cookie settings" is whatever URL the client pastes, typically a consent manager's `#` anchor.
+- **The widget area `roova-footer` still prints**, between the grid and the bottom bar. The live
+  site has nothing in it. A fresh WordPress install puts Archives and Categories there, which is why
+  the test site shows them.
+- `.roova-footer__links > li` is `display: flex`. Without it, the li's 16px body strut spaces the
+  links 37px apart against the design's 30px.
+- Responsive: 5 columns, then 3 at ≤960px (the brand takes a row), then 2 at ≤600px (Guest support
+  takes a row, side padding 22px). Verified on the home, results, contact and destination pages at
+  1440 and 496: nothing scrolls sideways.
+
 ### Templates
 
 `single-hotel.php` is routed by `template_include` (not a WooCommerce template override).
@@ -1041,9 +1152,9 @@ not close it. It renders the page's editor content too, under its sections. See 
 `<head>`, `roova_contact_page_header()`, then `get_footer()`. It does not close `<main>`, and it
 renders the page's editor content above its closing panel. See *About us*.
 
-`header.php` and `footer.php` are shared by every other page: one header and a cream footer of three
-menu columns — `footer`, `footer-2`, `footer-3` — whose headings are Customizer settings. Both print the
-site name through `roova_wordmark()`, which picks out a domain suffix in gold ("roova**.my**").
+`header.php` and `footer.php` are shared by every other page. `header.php` prints the site name
+through `roova_wordmark()`, which picks out a domain suffix in gold ("roova**.my**"). `footer.php`
+is `</main>` + `roova_site_footer()` + the room modal + `wp_footer()`; see *Site footer*.
 
 **A hotel page wears the contact page's navy bar instead** (asked for directly, as "exactly like
 the contact page"). `header.php` checks `roova_is_hotel_page()` (in `inc/helpers.php`, also what
@@ -1750,7 +1861,7 @@ each text box.
 ### The homepage
 
 `front-page.php` is a composition of template tags, in the order the design handoff fixes:
-`roova_hero()` → `roova_guarantees_row()` → `roova_image_band()` → hotels grid → destinations mosaic →
+`roova_hero()` → `roova_flash_sale_section()` → `roova_guarantees_row()` → `roova_image_band()` → hotels grid → destinations mosaic →
 `roova_image_band()` again → `roova_coverage_map()`. Every section's copy is a Customizer setting.
 
 **`roova_ensure_home_page()` (`inc/setup.php`) gives the front page a page post**, so it shows up

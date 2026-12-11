@@ -11,6 +11,12 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 roova_hero();
+
+// The flash sale sits straight under the search box (inc/flash-sale.php).
+if ( function_exists( 'roova_flash_sale_section' ) ) {
+	roova_flash_sale_section();
+}
+
 roova_guarantees_row();
 
 // Defaults here have to match the ones registered in the Customizer:

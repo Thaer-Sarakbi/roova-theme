@@ -9,9 +9,9 @@
  * phone number on a contact page is worse than an empty one: it rings somebody
  * else.
  *
- * The three details the footer already carries (roova_contact_phone,
- * roova_contact_email, roova_contact_address) are reused here rather than
- * duplicated. Two phone fields in one Customizer would guarantee that the
+ * The phone, WhatsApp and email the footer shows (roova_contact_phone,
+ * roova_contact_whatsapp, roova_contact_email) are the same settings, not
+ * a copy. Two phone fields in one Customizer would guarantee that the
  * footer and this page eventually disagree about how to reach the company.
  *
  * @package Roova
@@ -174,7 +174,7 @@ function roova_contact_address_lines() {
 /**
  * The same address on one line, for somewhere too tight to break it.
  *
- * The footer's contact row is a single inline line, and so is the `destination`
+ * A single-line slot for an address — such as the `destination`
  * a Google Maps link carries.
  *
  * @return string

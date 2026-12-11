@@ -874,6 +874,12 @@ function roova_vip_cart_reductions( $cart, $tier_name, $percent, $free ) {
 		return $lines;
 	}
 
+	// A flash sale booking is its price, all in: no tier comes off it, and the
+	// checkout quotes a guest no member price for it either.
+	if ( function_exists( 'roova_cart_has_flash' ) && roova_cart_has_flash( $cart ) ) {
+		return $lines;
+	}
+
 	/*
 	 * The line totals, not the subtotal: `line_total` is what each room costs
 	 * after any coupon, and it is settled before fees are calculated. Taking the

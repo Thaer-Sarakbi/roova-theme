@@ -63,31 +63,7 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 </main>
 
-<footer class="roova-cp__foot">
-	<p>
-		<?php
-		printf(
-			/* translators: 1: year, 2: site name */
-			esc_html__( '© %1$s %2$s', 'roova' ),
-			esc_html( gmdate( 'Y' ) ),
-			esc_html( get_bloginfo( 'name' ) )
-		);
-		?>
-	</p>
-
-	<?php
-	if ( has_nav_menu( 'footer' ) ) {
-		wp_nav_menu(
-			array(
-				'theme_location' => 'footer',
-				'container'      => false,
-				'depth'          => 1,
-				'menu_class'     => 'roova-cp__foot-menu',
-			)
-		);
-	}
-	?>
-</footer>
+<?php roova_site_footer(); ?>
 
 <?php wp_footer(); ?>
 </body>
