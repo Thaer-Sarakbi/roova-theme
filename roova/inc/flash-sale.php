@@ -241,6 +241,23 @@ function roova_flash_stay() {
 }
 
 /**
+ * Has this hotel been left out of the flash sale?
+ *
+ * The "Leave out of the flash sale" box on the Hotel Details tab
+ * (`_roova_flash_exclude`). A resort whose rooms cost several hundred a night
+ * should not be offered at RM30 just because a room there is called "Double".
+ *
+ * @param int $hotel_id Hotel ID.
+ * @return bool
+ */
+function roova_flash_hotel_excluded( $hotel_id ) {
+	$hotel_id = (int) $hotel_id;
+	$excluded = $hotel_id && 'yes' === get_post_meta( $hotel_id, '_roova_flash_exclude', true );
+
+	return (bool) apply_filters( 'roova_flash_hotel_excluded', $excluded, $hotel_id );
+}
+
+/**
  * Every double room on the site with a free unit tonight, by hotel.
  *
  * @return array hotel_id => int[] room IDs.
@@ -273,7 +290,7 @@ function roova_flash_candidates() {
 		}
 
 		$hotel_id = (int) roova_get_room_hotel_id( $room_id );
-		if ( ! $hotel_id || 'publish' !== get_post_status( $hotel_id ) ) {
+		if ( ! $hotel_id || 'publish' !== get_post_status( $hotel_id ) || roova_flash_hotel_excluded( $hotel_id ) ) {
 			continue;
 		}
 

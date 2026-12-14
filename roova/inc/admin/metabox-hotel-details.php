@@ -76,6 +76,13 @@ function roova_hotel_details_panel() {
 				'desc_tip'    => true,
 				'description' => __( 'The reception number, shown in the Contact section on the hotel page for a guest to tap and call. Leave it empty to leave that section off.', 'roova' ),
 			) );
+
+			woocommerce_wp_checkbox( array(
+				'id'          => '_roova_flash_exclude',
+				'label'       => __( 'Flash sale', 'roova' ),
+				'value'       => 'yes' === get_post_meta( $post->ID, '_roova_flash_exclude', true ) ? 'yes' : 'no',
+				'description' => __( 'Leave this hotel out of the homepage flash sale', 'roova' ),
+			) );
 			?>
 		</div>
 
@@ -439,6 +446,8 @@ function roova_save_hotel_details( $product ) {
 		$value = isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
 		$product->update_meta_data( $field, $value );
 	}
+
+	$product->update_meta_data( '_roova_flash_exclude', empty( $_POST['_roova_flash_exclude'] ) ? 'no' : 'yes' );
 
 	/*
 	 * A pasted Share link, kept only if it really is a Google Maps URL — it is

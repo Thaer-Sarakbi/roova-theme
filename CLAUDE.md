@@ -41,7 +41,7 @@ php tests/test-stay-status.php            # upcoming / completed / cancelled / p
 php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
 php tests/test-seo.php                    # town URLs, titles, descriptions, sitemap XML, the Hotel schema node (62 assertions)
 php tests/test-about.php                  # About page: the two list textareas, paragraphs, a cleared field (53 assertions)
-php tests/test-flash-sale.php             # flash sale: double-room match, the hourly pick, hotel rotation, line expiry (31 assertions)
+php tests/test-flash-sale.php             # flash sale: double-room match, excluded hotels, the hourly pick, hotel rotation, line expiry (35 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -799,6 +799,17 @@ they come from how the theme is built. It came out of an audit of the live site,
   backed by reviews on the page. The price range is the cheapest to the dearest room
   (`roova_seo_price_range()`). Check-in and check-out go through `roova_seo_time()`, because the live site stores "02:00 PM" and a fresh install "15:00"; both become 24-hour time, and anything else is dropped. Filters: `roova_hotel_schema`, `roova_print_hotel_schema`.
 
+**The live hotels' SEO titles carry a hand-typed minimum price** (2026-12-11, asked for directly as
+a dashboard edit, not theme code): each hotel's Yoast title field reads
+`{Hotel}, {Area} from {cheapest room} RM %%sep%% %%sitename%%` (number first, asked for directly), written through the REST API. It is
+plain text, so a room price change on the live site leaves the title wrong until someone edits it.
+AVANI Sepang Goldcoast Resort (product 1520, 2026-12-14) got the same treatment and more, all through
+the REST API: a description in the other hotels' layout, Yoast title/description/keyphrase, the name
+out of all caps, slug `avani-sepang-goldcoast-resort` (the old `…-family-suite` 301s via
+`_wp_old_slug`), alt text on all 62 images, and a new **Sepang** destination (term 219). Sepang is not
+in `roova_destination_gazetteer()` and its term has no `roova_lat`/`roova_lng` yet, so it has no pin
+on the coverage map until someone sets them on the term screen.
+
 Verified on the test site, both bare and with Yoast installed:
 - town titles, descriptions, canonicals and og tags, including for old `?roova_dest=` links and
   `?roova_lmcat=` pills;
@@ -849,7 +860,13 @@ Decisions asked for directly: **tonight** (not the searched date), **rooms named
   ordered by `md5( slot + hotel )`, last hour's hotels moved to the back, one room per hotel by the
   same kind of hash. Two requests racing at :00 therefore store the same set. Candidates are
   published rooms matching `roova_flash_is_double()` (`/\bdouble\b/iu`, `roova_flash_room_keywords`;
-  "Doubletree" does not count) with a free unit **tonight**, at a published hotel.
+  "Doubletree" does not count) with a free unit **tonight**, at a published hotel that is not
+  **left out** (1.16.2): a "Flash sale — Leave this hotel out" checkbox on the Hotel Details tab
+  stores `_roova_flash_exclude = yes`, read by `roova_flash_hotel_excluded()` (filter
+  `roova_flash_hotel_excluded`) inside `roova_flash_candidates()`. It takes effect at the next
+  hour's pick, since the current hour's set is already stored. Ticked on the live site for AVANI
+  Sepang Goldcoast Resort (1520), asked for directly — its rooms are not "Double" today, so this
+  is a guarantee for when one is added.
 - **The flag travels inside `roova_booking['flash']`** (`slot`, `price`). The flash form posts
   `roova_flash=1`, and `Roova_Cart::booking_from_request()` hands it to `roova_flash_booking()`,
   which ignores every date, guest and quantity field in the request: tonight, 1 night, 2 adults, 1

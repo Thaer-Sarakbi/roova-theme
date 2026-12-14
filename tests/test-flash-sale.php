@@ -17,6 +17,10 @@ function add_filter() {}
 function __( $text ) {
 	return $text;
 }
+$GLOBALS['roova_test_meta'] = array( 1520 => array( '_roova_flash_exclude' => 'yes' ), 62 => array( '_roova_flash_exclude' => 'no' ) );
+function get_post_meta( $id, $key, $single = false ) {
+	return isset( $GLOBALS['roova_test_meta'][ $id ][ $key ] ) ? $GLOBALS['roova_test_meta'][ $id ][ $key ] : '';
+}
 
 require __DIR__ . '/../roova/inc/flash-sale.php';
 
@@ -123,6 +127,13 @@ $end   = 11 * 3600;
 check( 'inside the hour', roova_flash_line_expired( $flash, $end - 1 ), false );
 check( 'inside the grace', roova_flash_line_expired( $flash, $end + 14 * 60 ), false );
 check( 'after the grace', roova_flash_line_expired( $flash, $end + 15 * 60 ), true );
+
+/* ------------------------------------------------------ excluded hotels */
+
+check( 'ticked hotel is excluded', roova_flash_hotel_excluded( 1520 ), true );
+check( 'unticked hotel is not', roova_flash_hotel_excluded( 62 ), false );
+check( 'never-saved hotel is not', roova_flash_hotel_excluded( 13 ), false );
+check( 'no hotel is not', roova_flash_hotel_excluded( 0 ), false );
 
 /* -------------------------------------------------------------- the cart */
 
