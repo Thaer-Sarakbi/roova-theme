@@ -94,6 +94,9 @@ function roova_icon_library() {
 		'bed'           => array( __( 'Bed', 'roova' ), '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18v2M21 18v2"/><path d="M3 12V8a2 2 0 0 1 2-2h4v6"/>' ),
 		'sofa'          => array( __( 'Seating area', 'roova' ), '<path d="M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v6H2z"/>' ),
 		'city-view'     => array( __( 'City view', 'roova' ), '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-4 3 3 5-5"/><circle cx="8" cy="8.5" r="1.2"/>' ),
+		'waves'         => array( __( 'Waterfront', 'roova' ), '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>' ),
+		'sunset'        => array( __( 'Sunset view', 'roova' ), '<path d="M12 10V2"/><path d="M4.93 10.93l1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="M16 6l-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>' ),
+		'car'           => array( __( 'By car', 'roova' ), '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>' ),
 		'sea-view'      => array( __( 'Sea view', 'roova' ), '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.8"/><path d="M3 15c2 0 2 1.4 4 1.4S11 15 13 15s2 1.4 4 1.4 2-1.4 4-1.4"/>' ),
 		'mountain-view' => array( __( 'Mountain view', 'roova' ), '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M4 17l5-6 3.5 4L15 12l5 5"/>' ),
 		'keycard'       => array( __( 'Key card access', 'roova' ), '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M13 10h6M13 14h4"/>' ),
@@ -117,6 +120,9 @@ function roova_icon_library() {
 		// The contact page: a message thread, the clipboard and the way there.
 		'chat'          => array( __( 'Message us', 'roova' ), '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5z"/>' ),
 		'copy'          => array( __( 'Copy', 'roova' ), '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/>' ),
+		// The results page's "Filter by map" card.
+		'map'           => array( __( 'Map', 'roova' ), '<path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.65-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.55 2.27a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9L8.1 3.45a2 2 0 0 1 1.8 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/>' ),
+		'rotate-ccw'    => array( __( 'Reset', 'roova' ), '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>' ),
 		'directions'    => array( __( 'Get directions', 'roova' ), '<path d="M3 11l19-9-9 19-2-8z"/>' ),
 
 		// Account chrome.

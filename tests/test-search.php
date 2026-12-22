@@ -230,5 +230,33 @@ check( 'an invented one falls back to recommended', roova_search_sort(), 'recomm
 $_GET = array();
 check( 'and the option list is the whitelist', array_keys( roova_search_sort_options() ), array( 'recommended', 'price-low', 'price-high', 'rating' ) );
 
+// ------------------------------------------------------------ Filter by map
+
+$roova_d = roova_search_map_distance( 3.1632, 101.6548, 3.1582, 101.6468 );
+check( 'distance is in metres, on Leaflet\'s sphere', (int) round( $roova_d ), 1048 );
+check( 'and zero to itself', roova_search_map_distance( 3.1, 101.6, 3.1, 101.6 ), 0.0 );
+
+$roova_map_hotels = array(
+	array( 'key' => '1', 'area_key' => 'd10', 'area' => 'Sri Hartamas', 'lat' => 3.1632, 'lng' => 101.6548 ),
+	array( 'key' => '2', 'area_key' => 'd10', 'area' => 'Sri Hartamas', 'lat' => 3.1582, 'lng' => 101.6468 ),
+	array( 'key' => '3', 'area_key' => 'd11', 'area' => 'Ampang', 'lat' => 3.15, 'lng' => 101.76 ),
+	array( 'key' => '4', 'area_key' => 'd10', 'area' => 'Sri Hartamas', 'lat' => null, 'lng' => null ),
+	array( 'key' => '5', 'area_key' => 'd12', 'area' => 'Lumut', 'lat' => null, 'lng' => null ),
+	array( 'key' => '6', 'area_key' => '', 'area' => '', 'lat' => 3.0, 'lng' => 101.0 ),
+);
+$roova_areas = roova_search_map_areas( $roova_map_hotels );
+
+check( 'one border per area with a placed hotel', array_column( $roova_areas, 'key' ), array( 'd10', 'd11' ) );
+check( 'an area with no pin at all gets no border', in_array( 'd12', array_column( $roova_areas, 'key' ), true ), false );
+check( 'a hotel with no destination belongs to no area', count( $roova_areas ), 2 );
+check( 'an area carries its name and nothing else to print', array_keys( $roova_areas[0] ), array( 'key', 'name', 'chip', 'lat', 'lng', 'radius' ) );
+check( 'but the centre is the placed hotels\' average', array( $roova_areas[0]['lat'], $roova_areas[0]['lng'] ), array( 3.1607, 101.6508 ) );
+check( 'radius is the farthest hotel plus 400 m', $roova_areas[0]['radius'], (int) round( $roova_d / 2 + 400 ) );
+check( 'and never under 450 m', $roova_areas[1]['radius'], 450 );
+check( 'the label is the area\'s name alone, no hotel count', $roova_areas[0]['name'], 'Sri Hartamas' );
+check( 'the selection chip names the area', $roova_areas[1]['chip'], 'All hotels in Ampang' );
+check( 'no hotels, no areas', roova_search_map_areas( array() ), array() );
+check( 'none pinned means no map', roova_search_map_areas( array( $roova_map_hotels[3], $roova_map_hotels[4] ) ), array() );
+
 printf( "\n%d checks, %d failures\n", $checks, $failures );
 exit( $failures > 0 ? 1 : 0 );

@@ -1025,7 +1025,59 @@ Orders from the flash sale show **Rate: Flash sale** on the order line.
 **Appearance → Customize → Roova hotel theme → Flash sale** switches the band on or off and edits its wording
 (badge, note, headline, countdown label, button). The price is fixed at 30 and is not a setting.
 
-## 25. Developer notes
+## 25. Featured resort (AVANI)
+
+The homepage has a large **AVANI Sepang Goldcoast Resort** card between "Our hotels" and "Explore our
+destinations". A small card with the same photo also pops up in the **bottom-left corner** of the site
+a moment after the site opens.
+
+- The popup appears when a guest **opens the site** (typed address, bookmark, a link from Google or
+  social media) or **reloads a page**. It does **not** appear when they click from one page of the
+  site to another, or use the Back button.
+- Closing it is not remembered, so it comes back on the next reload. Guests can close it with the ×
+  or the Esc key.
+- It does not appear on the resort's own page, on checkout, in My account, or on the sign-in and
+  sign-up pages.
+- Clicking anywhere on the popup (photo, text or "View resort") opens the resort. The section and
+  the popup both open the resort's hotel page, carrying the guest's dates with them.
+- The footer's **Explore** column has an **AVANI Resort** link to the same page. If you later assign
+  your own menu to Footer column 1, add the link to that menu yourself.
+
+**Appearance → Customize → Roova hotel theme → Featured resort** controls it:
+
+- **Hotel**: which hotel is featured. Left on the default, it uses the first hotel with "AVANI" in its
+  name.
+- The section and the popup each have their own on/off switch.
+- The photo, and every line of text. Highlights are written one per line as `icon | text`, for
+  example `waves | Villas built on stilts over the sea`.
+
+The stock description and highlights are placeholder copy written from the photo. Check them before
+relying on them.
+
+The second full-width photo band above the map has been removed from the homepage.
+
+## 26. Filter by map (search results)
+
+The "Find a room" page opens with a map of the destinations its hotels are in.
+Each destination is a dashed circle labelled with its name. There are no price
+pins and the map does not filter as it is moved: the area is the only filter.
+
+- **Clicking a circle or its name** shows only that destination's hotels. Click
+  it again, or press **Show all**, to undo it.
+- **Reset map** puts the map and the list back to every hotel.
+
+A destination's circle is drawn around the map pins on its hotels' Hotel
+Details tabs, so a destination none of whose hotels has a pin gets no circle.
+Its hotels are still listed, and still shown when another hotel in the same
+destination puts a circle on the map. The circles are not real town boundaries.
+
+**Map tiles.** The map uses CARTO's light grey tiles, which need a free key.
+Request one at carto.com/basemaps/apikey (commercial use is free up to 1 million
+tiles a month), then paste it into Appearance → Customize → Roova → Google
+Maps → "CARTO basemap key". Without a key the map still works, drawn on
+OpenStreetMap's own tiles in grey.
+
+## 27. Developer notes
 
 * Bookings live in `{prefix}roova_bookings`; `Roova_Availability` is the only thing that reads it for
   availability decisions.

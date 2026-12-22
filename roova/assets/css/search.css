@@ -219,6 +219,204 @@
 	color: var(--roova-deep);
 }
 
+/* ------------------------------------------------------ Filter by map */
+
+/*
+ * The map above the results (inc/search.php, assets/js/search-map.js). Printed
+ * hidden and unhidden by the script, so a blocked script or a failed CDN leaves
+ * no empty box. `isolation` keeps Leaflet's panes (z-index up to 1000) inside
+ * this block: without it they would paint over the search bar's destination,
+ * calendar and guest panels, which drop down over exactly this spot. The
+ * rounded corners clip here and nowhere else — nothing that opens a panel lives
+ * inside this box (see the overflow trap in CLAUDE.md).
+ */
+.roova-sp__map {
+	position: relative;
+	isolation: isolate;
+	height: 360px;
+	margin-bottom: 34px;
+	border: 1px solid rgba(13, 58, 82, .12);
+	border-radius: 14px;
+	overflow: hidden;
+	background: #eef0ee;
+	animation: roova-sp-rise .6s var(--roova-ease) both;
+}
+
+.roova-sp__map[hidden] {
+	display: none;
+}
+
+@keyframes roova-sp-rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.roova-sp__map-canvas {
+	position: absolute;
+	inset: 0;
+	background: #eef0ee;
+	font-family: var(--roova-font-body);
+}
+
+/*
+ * OpenStreetMap's own tiles, used when there is no CARTO key, are in full
+ * colour; this brings them close to CARTO's grey Positron the design is drawn
+ * on. The tiles alone — the borders and pins are in other panes.
+ */
+.roova-sp__map--grey .leaflet-tile-pane {
+	filter: grayscale(1) contrast(.82) brightness(1.08);
+}
+
+.roova-sp__map .leaflet-control-attribution {
+	font-family: var(--roova-font-body);
+	font-size: 10.5px;
+}
+
+/* The control card. */
+.roova-sp__map-card {
+	position: absolute;
+	top: 16px;
+	left: 16px;
+	z-index: 1000;
+	box-sizing: border-box;
+	width: min(300px, calc(100% - 32px));
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px 18px;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 18px 36px -20px rgba(8, 38, 53, .55), 0 1px 3px rgba(8, 38, 53, .08);
+}
+
+.roova-sp__map-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 10.5px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: #3d5a63;
+}
+
+.roova-sp__map-eyebrow .roova-icon {
+	flex: none;
+	color: var(--roova-gold);
+}
+
+.roova-sp__map-chip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	background: var(--roova-cream);
+	font-size: 12.5px;
+	color: var(--roova-ink);
+}
+
+.roova-sp__map-chip[hidden] {
+	display: none;
+}
+
+.roova-sp__map-chip > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.roova-sp__map-chip button,
+.roova-sp__map-foot button {
+	flex: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	font-family: var(--roova-font-body);
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--roova-deep);
+	cursor: pointer;
+}
+
+.roova-sp__map-chip button {
+	text-decoration: underline;
+}
+
+.roova-sp__map-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding-top: 10px;
+	border-top: 1px solid rgba(13, 58, 82, .08);
+	font-size: 12px;
+	color: #3d5a63;
+}
+
+.roova-sp__map-foot button {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.roova-sp__map-chip button:focus-visible,
+.roova-sp__map-foot button:focus-visible,
+.roova-zone-label button:focus-visible {
+	outline: 2px solid var(--roova-gold);
+	outline-offset: 2px;
+}
+
+/*
+ * The area label: a pill in the middle of each border, no arrow. It is a real
+ * button, so an area can be picked by its name as well as by its border, and
+ * from the keyboard. Leaflet makes tooltips click-through; this one is not.
+ */
+.leaflet-tooltip.roova-zone-label {
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	pointer-events: auto;
+}
+
+.roova-zone-label button {
+	display: block;
+	padding: 5px 11px;
+	border: 1px solid rgba(138, 95, 36, .35);
+	border-radius: 999px;
+	background: var(--roova-cream);
+	box-shadow: 0 6px 14px -8px rgba(8, 38, 53, .5);
+	font-family: var(--roova-font-body);
+	font-size: 11.5px;
+	font-weight: 500;
+	letter-spacing: .04em;
+	color: #8a5f24;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background .2s ease, color .2s ease;
+}
+
+.roova-zone-label button:hover,
+.roova-zone-label.is-active button {
+	background: #8a5f24;
+	border-color: #8a5f24;
+	color: #fff;
+}
+
+.leaflet-tooltip.roova-zone-label::before {
+	display: none;
+}
+
 /* ---------------------------------------------------------------- Sort */
 
 .roova-sp__sort {
@@ -295,6 +493,14 @@
 
 .roova-result--unavailable {
 	opacity: .78;
+}
+
+/*
+ * The map filters cards by toggling `hidden`; `display: grid` above would
+ * otherwise beat the UA stylesheet and keep drawing them.
+ */
+.roova-result[hidden] {
+	display: none;
 }
 
 /* Media */
@@ -766,6 +972,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.roova-sp__map {
+		animation: none;
+	}
+
+	.roova-zone-label button {
+		transition: none;
+	}
+
 	.roova-result,
 	.roova-result__cta .roova-icon {
 		transition: none;

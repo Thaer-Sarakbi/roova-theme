@@ -52,9 +52,9 @@ function roova_customize_register( $wp_customize ) {
 	) );
 
 	$hero_fields = array(
-		'hero_eyebrow'  => array( __( 'Eyebrow', 'roova' ), __( 'Klang Valley & Malacca', 'roova' ), 'text' ),
-		'hero_title'    => array( __( 'Headline', 'roova' ), __( 'Stay close to everywhere that matters', 'roova' ), 'text' ),
-		'hero_subtitle' => array( __( 'Sub-heading', 'roova' ), __( 'Honest rooms in the middle of things — airports, old towns, city edges. Booked direct, priced plainly.', 'roova' ), 'textarea' ),
+		'hero_eyebrow'  => array( __( 'Eyebrow', 'roova' ), __( 'Selangor · KL · Lumut · Port Dickson · Cameron Highlands', 'roova' ), 'text' ),
+		'hero_title'    => array( __( 'Headline', 'roova' ), __( 'Budget hotels & hotel murah in Selangor and KL', 'roova' ), 'text' ),
+		'hero_subtitle' => array( __( 'Sub-heading', 'roova' ), __( 'Book ARK, New Wave and De Glory hotels direct at the best price — near airports, Batu Caves, the coast and the highlands.', 'roova' ), 'textarea' ),
 	);
 
 	foreach ( $hero_fields as $key => $data ) {
@@ -152,8 +152,7 @@ function roova_customize_register( $wp_customize ) {
 	}
 
 	$band_images = array(
-		'band_image'  => __( 'Photo band image (above the hotels)', 'roova' ),
-		'band2_image' => __( 'Second photo band image (above the map)', 'roova' ),
+		'band_image' => __( 'Photo band image (above the hotels)', 'roova' ),
 	);
 
 	foreach ( $band_images as $key => $label ) {
@@ -232,6 +231,20 @@ function roova_customize_register( $wp_customize ) {
 		'label'   => __( 'Google Maps API key', 'roova' ),
 		'section' => 'roova_maps',
 		'type'    => 'text',
+	) );
+
+	// The results page's "Filter by map" is Leaflet, not Google, and its light
+	// grey tiles are CARTO's, which now carry an "API key required" watermark
+	// without a key. Empty falls back to OpenStreetMap's own tiles, greyed.
+	$wp_customize->add_setting( 'roova_carto_key', array(
+		'default'           => '',
+		'sanitize_callback' => 'sanitize_text_field',
+	) );
+	$wp_customize->add_control( 'roova_carto_key', array(
+		'label'       => __( 'CARTO basemap key (search results map)', 'roova' ),
+		'description' => __( 'Free from carto.com/basemaps/apikey (commercial use is free up to 1 million tiles a month). Without it the search results map uses OpenStreetMap tiles in grey.', 'roova' ),
+		'section'     => 'roova_maps',
+		'type'        => 'text',
 	) );
 
 	/* ------------------------------------------------------------- Header */
@@ -714,6 +727,72 @@ function roova_customize_register( $wp_customize ) {
 			$wp_customize->add_control( 'roova_' . $key, array(
 				'label'   => $data[0],
 				'section' => 'roova_flash',
+				'type'    => $data[2],
+			) );
+		}
+	}
+
+	/* ------------------------------------------------------ Featured resort */
+	// The list lives in inc/avani.php, which loads only with WooCommerce.
+	if ( function_exists( 'roova_avani_defaults' ) ) {
+		$wp_customize->add_section( 'roova_avani', array(
+			'title'       => __( 'Featured resort', 'roova' ),
+			'panel'       => 'roova_panel',
+			'description' => __( 'The resort section under "Our hotels" on the homepage, and the small card in the bottom-left corner of every page. The card opens on every page load, except on the resort\'s own page, checkout, My account and the sign-in pages. Clear a field to hide its line.', 'roova' ),
+		) );
+
+		$roova_hotel_choices = array( 0 => __( '— Any hotel with "AVANI" in its name —', 'roova' ) );
+		if ( function_exists( 'roova_get_hotel_ids' ) ) {
+			foreach ( roova_get_hotel_ids() as $roova_hotel_id ) {
+				$roova_hotel_choices[ $roova_hotel_id ] = get_the_title( $roova_hotel_id );
+			}
+		}
+
+		$wp_customize->add_setting( 'roova_avani_hotel', array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		) );
+		$wp_customize->add_control( 'roova_avani_hotel', array(
+			'label'   => __( 'Hotel', 'roova' ),
+			'section' => 'roova_avani',
+			'type'    => 'select',
+			'choices' => $roova_hotel_choices,
+		) );
+
+		$roova_switches = array(
+			'avani_show'       => __( 'Show the homepage section', 'roova' ),
+			'avani_popup_show' => __( 'Show the corner popup', 'roova' ),
+		);
+		foreach ( $roova_switches as $key => $label ) {
+			$wp_customize->add_setting( 'roova_' . $key, array(
+				'default'           => true,
+				'sanitize_callback' => 'roova_sanitize_checkbox',
+			) );
+			$wp_customize->add_control( 'roova_' . $key, array(
+				'label'   => $label,
+				'section' => 'roova_avani',
+				'type'    => 'checkbox',
+			) );
+		}
+
+		$wp_customize->add_setting( 'roova_avani_image', array(
+			'default'           => '',
+			'sanitize_callback' => 'absint',
+		) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'roova_avani_image', array(
+			'label'     => __( 'Photo', 'roova' ),
+			'section'   => 'roova_avani',
+			'mime_type' => 'image',
+		) ) );
+
+		foreach ( roova_avani_defaults() as $key => $data ) {
+			$wp_customize->add_setting( 'roova_' . $key, array(
+				'default'           => $data[1],
+				'sanitize_callback' => 'textarea' === $data[2] ? 'sanitize_textarea_field' : 'sanitize_text_field',
+			) );
+			$wp_customize->add_control( 'roova_' . $key, array(
+				'label'   => $data[0],
+				'section' => 'roova_avani',
 				'type'    => $data[2],
 			) );
 		}

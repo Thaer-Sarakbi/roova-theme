@@ -1568,6 +1568,299 @@ p {
 	}
 }
 
+/* ------------------------------------------------------- Featured resort */
+/* inc/avani.php: the homepage "#avani" card and the corner popup. */
+
+.roova-section--avani {
+	padding: 80px 0 0;
+}
+
+.roova-avani {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+	border-radius: 22px;
+	overflow: hidden;
+	background: var(--roova-paper);
+	border: 1px solid rgba(13, 58, 82, .08);
+	box-shadow: 0 30px 60px -40px rgba(8, 38, 53, .45);
+}
+
+.roova-avani__media {
+	position: relative;
+	display: block;
+	min-height: 440px;
+	overflow: hidden;
+	background: var(--roova-deep);
+}
+
+.roova-avani__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform .8s var(--roova-ease);
+}
+
+.roova-avani__media:hover img {
+	transform: scale(1.04);
+}
+
+.roova-avani__pill {
+	position: absolute;
+	left: 20px;
+	top: 20px;
+	padding: 6px 13px;
+	border-radius: 999px;
+	background: rgba(8, 38, 53, .72);
+	color: var(--roova-cream);
+	font-size: 11px;
+	letter-spacing: .06em;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+.roova-avani__body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 52px 52px 48px;
+}
+
+/* A darker gold than --roova-gold: 11.5px text on white needs AA. */
+.roova-avani__eyebrow {
+	display: block;
+	font-size: 11.5px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: #8a5f24;
+	margin-bottom: 14px;
+}
+
+.roova-avani__title {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: clamp(32px, 4vw, 44px);
+	line-height: 1.06;
+	letter-spacing: -.02em;
+	color: var(--roova-deep);
+	text-wrap: balance;
+}
+
+.roova-avani__text {
+	margin: 20px 0 0;
+	max-width: 46ch;
+	font-size: 15.5px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+.roova-avani__list {
+	list-style: none;
+	margin: 26px 0 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	font-size: 14px;
+	color: var(--roova-ink);
+}
+
+.roova-avani__list > li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.roova-avani__list .roova-icon {
+	flex: none;
+	color: var(--roova-gold);
+}
+
+.roova-avani__cta {
+	margin-top: 34px;
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 14px 24px;
+	border-radius: 999px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font-size: 14.5px;
+	font-weight: 500;
+	transition: background .3s ease, transform .3s var(--roova-ease);
+}
+
+.roova-avani__cta:hover,
+.roova-avani__cta:focus-visible {
+	background: var(--roova-ink);
+	color: var(--roova-cream);
+	transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+	.roova-section--avani {
+		padding: 54px 0 0;
+	}
+
+	.roova-avani__media {
+		min-height: 300px;
+	}
+
+	.roova-avani__body {
+		padding: 32px 24px 34px;
+	}
+}
+
+/* The popup: non-modal, no backdrop, fixed bottom left. */
+@keyframes roova-pop-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px) scale(.97);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.roova-promo {
+	position: fixed;
+	left: 24px;
+	bottom: 24px;
+	z-index: 100;
+	width: min(380px, calc(100% - 48px));
+	display: flex;
+	align-items: stretch;
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--roova-cream);
+	border: 1px solid rgba(13, 58, 82, .1);
+	box-shadow: 0 28px 56px -24px rgba(4, 22, 32, .55), 0 2px 6px rgba(4, 22, 32, .08);
+	animation: roova-pop-in .5s var(--roova-ease) both;
+}
+
+/* An author display beats the UA's [hidden] rule; say what hidden means. */
+.roova-promo[hidden] {
+	display: none;
+}
+
+.roova-promo__media {
+	position: relative;
+	flex: 0 0 116px;
+	min-height: 132px;
+	background: var(--roova-deep);
+}
+
+.roova-promo__media img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.roova-promo__body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 18px 44px 16px 18px;
+}
+
+.roova-promo__eyebrow {
+	font-size: 10.5px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--roova-soft);
+}
+
+.roova-promo__title {
+	margin: 8px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 20px;
+	line-height: 1.2;
+	letter-spacing: -.01em;
+	color: var(--roova-deep);
+	text-wrap: balance;
+}
+
+.roova-promo__link {
+	margin-top: auto;
+	padding-top: 14px;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--roova-deep);
+	transition: color .25s ease;
+}
+
+/* The whole card is the link: the anchor's ::after is stretched over the
+   popup (its fixed box is the containing block), so the eyebrow and the
+   title open the resort too. The close button sits above it. */
+.roova-promo__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.roova-promo:hover .roova-promo__link,
+.roova-promo__link:focus-visible {
+	color: #8a5f24;
+}
+
+.roova-promo__close {
+	position: absolute;
+	z-index: 2;
+	right: 10px;
+	top: 10px;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--roova-soft);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: background .2s ease, color .2s ease;
+}
+
+.roova-promo__close:hover,
+.roova-promo__close:focus-visible {
+	background: rgba(13, 58, 82, .08);
+	color: var(--roova-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.roova-promo {
+		animation: none;
+	}
+
+	.roova-avani__media img,
+	.roova-avani__cta {
+		transition: none;
+	}
+}
+
+@media print {
+	.roova-promo {
+		display: none !important;
+	}
+}
+
 /* --------------------------------------------------------- Guarantees row */
 
 .roova-guarantees {

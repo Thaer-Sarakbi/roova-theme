@@ -87,6 +87,10 @@ function roova_footer_fallback_links( $location ) {
 			if ( function_exists( 'roova_destination_page_url' ) && roova_destination_page_url() ) {
 				$links[] = array( __( 'Destinations', 'roova' ), roova_destination_page_url() );
 			}
+			// The featured resort (inc/avani.php); no hotel, no link.
+			if ( function_exists( 'roova_avani_url' ) && roova_avani_url() ) {
+				$links[] = array( __( 'AVANI Resort', 'roova' ), roova_avani_url() );
+			}
 			break;
 
 		case 'footer-2':

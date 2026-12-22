@@ -327,8 +327,8 @@ function roova_about_logo() {
 	}
 
 	printf(
-		'<img class="roova-ap__mark" src="%1$s" alt="%2$s" width="222" height="222" loading="eager" decoding="async" />',
-		esc_url( ROOVA_URI . 'assets/images/roova-mark.png' ),
+		'<img class="roova-ap__mark" src="%1$s" alt="%2$s" width="400" height="400" loading="eager" decoding="async" />',
+		esc_url( ROOVA_URI . 'assets/images/about-logo.png' ),
 		esc_attr( $alt )
 	);
 }

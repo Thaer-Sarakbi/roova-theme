@@ -335,3 +335,265 @@ function roova_sort_search_results( $results, $sort = '' ) {
 
 	return $results;
 }
+
+/* -------------------------------------------------------------------------
+ * Filter by map
+ *
+ * The map above the results (the "roova Search Results, filter by map"
+ * handoff). Leaflet with CARTO's light tiles, asked for directly over the
+ * Google Maps the rest of the site uses: it needs no key, so the block shows on
+ * every install. Everything it filters is already on the page — the map only
+ * hides cards the server has drawn, so the list is whole with the script
+ * blocked or the CDN down, and the sort stays a query argument.
+ *
+ * An "area" is the hotel's first destination term. There is no boundary data
+ * for a town, so its border is a circle drawn around its hotels.
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Distance between two points in metres, on Leaflet's own sphere (6371 km), so
+ * a radius worked out here draws the circle Leaflet would have.
+ *
+ * @param float $lat1 Latitude of the first point.
+ * @param float $lng1 Longitude of the first point.
+ * @param float $lat2 Latitude of the second point.
+ * @param float $lng2 Longitude of the second point.
+ * @return float
+ */
+function roova_search_map_distance( $lat1, $lng1, $lat2, $lng2 ) {
+	$rad  = M_PI / 180;
+	$sin1 = sin( ( $lat2 - $lat1 ) * $rad / 2 );
+	$sin2 = sin( ( $lng2 - $lng1 ) * $rad / 2 );
+	$a    = $sin1 * $sin1 + cos( $lat1 * $rad ) * cos( $lat2 * $rad ) * $sin2 * $sin2;
+
+	return 6371000 * 2 * atan2( sqrt( $a ), sqrt( 1 - $a ) );
+}
+
+/**
+ * Group the map's hotels into areas, one border each.
+ *
+ * Pure: takes the hotels as roova_search_map_hotels() returns them. The circle
+ * can only be drawn around hotels that have a pin, so an area none of whose
+ * hotels is placed gets no border at all rather than one guessed at. Clicking
+ * a border still shows every hotel in the area, placed or not.
+ *
+ * Centre: the average of the placed hotels. Radius: the farthest of them plus
+ * 400 m, and never under 450 m — the handoff's numbers.
+ *
+ * @param array[] $hotels Map hotels: key, area_key, area, lat, lng.
+ * @return array[] Areas in the order first met: key, name, chip, lat, lng, radius.
+ */
+function roova_search_map_areas( $hotels ) {
+	$groups = array();
+
+	foreach ( $hotels as $hotel ) {
+		if ( empty( $hotel['area_key'] ) ) {
+			continue;
+		}
+
+		$key = $hotel['area_key'];
+		if ( ! isset( $groups[ $key ] ) ) {
+			$groups[ $key ] = array(
+				'name'   => $hotel['area'],
+				'placed' => array(),
+			);
+		}
+
+		if ( null !== $hotel['lat'] && null !== $hotel['lng'] ) {
+			$groups[ $key ]['placed'][] = $hotel;
+		}
+	}
+
+	$areas = array();
+
+	foreach ( $groups as $key => $group ) {
+		$placed = $group['placed'];
+		if ( ! $placed ) {
+			continue;
+		}
+
+		$lat = array_sum( array_column( $placed, 'lat' ) ) / count( $placed );
+		$lng = array_sum( array_column( $placed, 'lng' ) ) / count( $placed );
+
+		$far = 0;
+		foreach ( $placed as $hotel ) {
+			$far = max( $far, roova_search_map_distance( $lat, $lng, $hotel['lat'], $hotel['lng'] ) );
+		}
+
+		$areas[] = array(
+			'key'    => $key,
+			'name'   => $group['name'],
+			/* translators: %s: area name */
+			'chip'   => sprintf( __( 'All hotels in %s', 'roova' ), $group['name'] ),
+			'lat'    => round( $lat, 6 ),
+			'lng'    => round( $lng, 6 ),
+			'radius' => (int) round( max( 450, $far + 400 ) ),
+		);
+	}
+
+	return $areas;
+}
+
+/**
+ * Every hotel on the results page, as the map needs it.
+ *
+ * All of them, not only the ones with a pin: the script filters the cards by
+ * this list, and a hotel with no coordinates still belongs to its area.
+ * Coordinates are taken only when both are numbers — roova_map_places()'s rule.
+ *
+ * @param array[] $results roova_search_hotels() results.
+ * @return array[]
+ */
+function roova_search_map_hotels( $results ) {
+	$hotels = array();
+
+	foreach ( $results as $result ) {
+		$hotel_id = absint( $result['hotel_id'] );
+		if ( ! $hotel_id ) {
+			continue;
+		}
+
+		$details = roova_get_hotel_details( $hotel_id );
+		$terms   = roova_get_hotel_destinations( $hotel_id );
+		$placed  = is_numeric( $details['lat'] ) && is_numeric( $details['lng'] );
+
+		$hotels[] = array(
+			'key'      => (string) $hotel_id,
+			'area_key' => $terms ? 'd' . $terms[0]->term_id : '',
+			'area'     => $terms ? html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '',
+			'lat'      => $placed ? (float) $details['lat'] : null,
+			'lng'      => $placed ? (float) $details['lng'] : null,
+		);
+	}
+
+	return $hotels;
+}
+
+/**
+ * Leaflet, pinned to one release with an integrity hash on each file — the
+ * coverage map's d3 rule. roova_script_integrity() and
+ * roova_style_integrity() patch the hashes onto the tags.
+ *
+ * @return array{script: array, style: array}
+ */
+function roova_leaflet_assets() {
+	return array(
+		'script' => array(
+			'src'       => 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+			'integrity' => 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH',
+		),
+		'style'  => array(
+			'src'       => 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+			'integrity' => 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H',
+		),
+	);
+}
+
+/**
+ * Which tiles the map is drawn on.
+ *
+ * CARTO's light_all ("Positron") is the handoff's look, but CARTO watermarks
+ * every keyless tile with "API key required" since autumn 2026, whatever site
+ * asks for it. So: the client's CARTO key when there is one, and otherwise
+ * OpenStreetMap's own tiles, which search.css greys to sit close to Positron.
+ *
+ * @return array{url: string, subdomains: string, attribution: string, grey: bool}
+ */
+function roova_search_map_tiles() {
+	$osm  = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+	$key  = trim( (string) roova_option( 'carto_key', '' ) );
+
+	$tiles = $key
+		? array(
+			'url'         => 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=' . rawurlencode( $key ),
+			'subdomains'  => 'abcd',
+			'attribution' => $osm . ' &copy; <a href="https://carto.com/attributions">CARTO</a>',
+			'grey'        => false,
+		)
+		: array(
+			'url'         => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+			'subdomains'  => '',
+			'attribution' => $osm,
+			'grey'        => true,
+		);
+
+	return apply_filters( 'roova_search_map_tiles', $tiles );
+}
+
+/**
+ * The "Filter by map" block above the results.
+ *
+ * Printed `hidden`; search-map.js unhides it once Leaflet is there to draw
+ * into, so a blocked script or a failed CDN leaves no empty grey box. Its
+ * assets are enqueued from here rather than on wp_enqueue_scripts: only now is
+ * it known whether any area can be drawn, and WordPress prints a script or
+ * style enqueued mid-page in the footer.
+ *
+ * The map filters by area and nothing else (asked for directly): no price
+ * pins, no "update as I move the map", and so no empty state — an area is only
+ * drawn around hotels that are on the list.
+ *
+ * @param array[] $hotels roova_search_map_hotels().
+ * @return bool Whether the block was drawn.
+ */
+function roova_search_map_section( $hotels ) {
+	$areas = roova_search_map_areas( $hotels );
+	if ( ! apply_filters( 'roova_search_map', true ) || ! $areas ) {
+		return false;
+	}
+
+	$leaflet = roova_leaflet_assets();
+	// No ?ver= — the URL is pinned, and the hash covers exactly what it serves.
+	wp_enqueue_style( 'roova-leaflet', $leaflet['style']['src'], array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_enqueue_script( 'roova-leaflet', $leaflet['script']['src'], array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_enqueue_script( 'roova-search-map', ROOVA_URI . 'assets/js/search-map.js', array( 'roova-leaflet' ), ROOVA_VERSION, true );
+
+	$total = count( $hotels );
+	$data  = array(
+		'tiles'  => roova_search_map_tiles(),
+		'hotels' => $hotels,
+		'areas'  => $areas,
+		'i18n'   => array(
+			'countAll'  => sprintf(
+				/* translators: %s: number of hotels */
+				_n( '%s hotel', '%s hotels', $total, 'roova' ),
+				number_format_i18n( $total )
+			),
+			'countSome' => sprintf(
+				/* translators: 1: hotels shown, 2: hotels in all */
+				_n( '%1$s of %2$s hotel', '%1$s of %2$s hotels', $total, 'roova' ),
+				'{n}',
+				number_format_i18n( $total )
+			),
+		),
+	);
+	?>
+	<section class="roova-sp__map" aria-label="<?php esc_attr_e( 'Filter hotels by map', 'roova' ); ?>" data-roova-search-map hidden>
+		<div class="roova-sp__map-canvas" data-roova-map-canvas></div>
+
+		<div class="roova-sp__map-card">
+			<div class="roova-sp__map-eyebrow">
+				<?php roova_the_icon( 'map', 16 ); ?>
+				<span><?php esc_html_e( 'Filter by map', 'roova' ); ?></span>
+			</div>
+
+			<div class="roova-sp__map-chip" data-roova-map-chip hidden>
+				<span data-roova-map-chip-name></span>
+				<button type="button" data-roova-map-show-all><?php esc_html_e( 'Show all', 'roova' ); ?></button>
+			</div>
+
+			<div class="roova-sp__map-foot">
+				<span><?php esc_html_e( 'Tap an area to see its hotels', 'roova' ); ?></span>
+				<button type="button" data-roova-map-reset>
+					<?php roova_the_icon( 'rotate-ccw', 13 ); ?>
+					<?php esc_html_e( 'Reset map', 'roova' ); ?>
+				</button>
+			</div>
+		</div>
+
+		<script type="application/json" data-roova-map-data><?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ); ?></script>
+	</section>
+	<?php
+
+	return true;
+}

@@ -35,7 +35,7 @@ php tests/test-availability.php           # booking logic, and the room order on
 php tests/test-cashback.php               # cashback rules and balances (42 assertions, no WordPress)
 php tests/test-vip.php                    # VIP tiers, free nights and the discount (78 assertions, no WordPress)
 php tests/test-received.php               # confirmation: who may see it, cashback forecast, next steps (52 assertions)
-php tests/test-search.php                 # results page: the featured landmark and the sort order (21 assertions)
+php tests/test-search.php                 # results page: the featured landmark, the sort order, the map's areas (34 assertions)
 php tests/test-contact.php                # contact channels, address, hours, map query, socials (69 assertions)
 php tests/test-stay-status.php            # upcoming / completed / cancelled / payment due for a booking (12 assertions)
 php tests/test-destination.php            # destination page: which town, the landmark filter, the pills, the pins (53 assertions)
@@ -148,6 +148,7 @@ destination page's URL helpers (see *Search engines*).
 `inc/flash-sale.php` loads straight after `inc/ajax.php`. It is a plain function file (no `::init()`),
 reads `Roova_Availability` and the helpers at call time, and is reached from `Roova_Cart` and
 `inc/vip.php` only through `function_exists()`-guarded calls. See *Flash sale*.
+`inc/avani.php` follows it, also a plain function file. See *Featured resort*.
 
 `inc/auth.php` is in the unconditional group on purpose: `header.php` calls `roova_account_control()`
 on every page, and signing in has to keep working on a site whose WooCommerce is switched off. Its
@@ -441,6 +442,50 @@ promise the site makes rather than a field to fill in.
 - `roova_search_result_card()` reads the guest score through `roova_hotel_rating()`, the 0–5 figure
   every other surface prints. The handoff draws a ten-point score; two numbers for one thing on one
   site is worse than a number that does not match a mockup.
+
+### Filter by map
+
+The map above the results on `template-search.php` (1.18.0, from the `roova-search-map-handoff/`
+handoff, reference only). The PHP is at the foot of `inc/search.php`, the script is
+`assets/js/search-map.js`, and the styles are `.roova-sp__map*` and
+`.roova-zone-label` in `search.css`.
+
+- **Leaflet 1.9.4, not Google Maps** (asked for directly, over the Google Maps every other map uses).
+  It comes from unpkg with SRI hashes: `roova_leaflet_assets()`, patched on by
+  `roova_script_integrity()` and the new `roova_style_integrity()`. **It is enqueued from inside
+  `roova_search_map_section()`**, not on `wp_enqueue_scripts`, because only the template knows
+  whether any area can be drawn. WordPress prints a mid-page enqueue in the footer.
+- **CARTO tiles need a key now.** `light_all` without one serves an "API KEY REQUIRED" watermark on
+  every tile, whatever the Referer (checked 2026-12-18). `roova_search_map_tiles()` uses CARTO with
+  the Customizer's `carto_key` (Maps section, `?key=`). With no key it uses
+  `tile.openstreetmap.org`, and `.roova-sp__map--grey` puts a grayscale filter on the tile pane.
+  **The keyed CARTO URL has not been tested**, because there is no key yet. Filter:
+  `roova_search_map_tiles`.
+- **Areas only, since 1.18.1** (asked for directly: "remove prices from map, remove number of
+  hotels, keep only area and make it clickable"). There are no price pins, no "update results as
+  I move the map" checkbox and no empty state, and an area's label is its name alone. Clicking
+  the circle *or* its label selects the area, fits the map to it and hides every other card;
+  clicking it again, "Show all" or "Reset map" undoes it. The results header's count
+  ("2 of 3 hotels") still follows the filter, because it describes the list.
+- **An area is the hotel's first `pa_destination` term** (asked for directly). There is no boundary
+  data, so each area is a circle. `roova_search_map_areas()` is pure and tested: the centre is the
+  average of the placed hotels and the radius is max(450 m, farthest + 400 m). An area with no
+  placed hotel gets no circle, and a list with no circle at all gets no map.
+- **The label is a `<button>` passed to `bindTooltip()` as an element.** Leaflet makes tooltips
+  `pointer-events: none`, so `.leaflet-tooltip.roova-zone-label` turns that back on, and the
+  button calls `L.DomEvent.disableClickPropagation()` so the circle under it does not toggle the
+  area a second time. Being a button also makes an area reachable from the keyboard, which a
+  circle path is not. `aria-pressed` and the tooltip's `.is-active` mark the selection.
+- **The script only hides server-drawn cards** (`.roova-result[data-roova-hotel]`, with a
+  `.roova-result[hidden]` rule, which is the `hidden` trap). The sort stays a query argument.
+- **Leaflet adds no layer to a map with no view.** So `fitAll()` runs before any layer is added,
+  and every bound is computed from the data (`LatLng.toBounds( radius * 2 )`), never from drawn
+  layers.
+- The section is printed `hidden` and unhidden by the script, so a failed CDN leaves no grey box.
+  `isolation: isolate` keeps Leaflet's z-indexes (up to 1000) under the search bar's drop-down panels.
+- Verified in headless Edge at 1440 and 496: no pins and no checkbox, name-only labels, a label
+  click and a circle click each narrowing the list and the chip, a second click and Reset
+  restoring it, nothing scrolling sideways.
 
 ### Taxonomies
 
@@ -760,7 +805,7 @@ they come from how the theme is built. It came out of an audit of the live site,
 
 - **A page per town.** To Yoast, all twenty towns were one page, "Destination", with one canonical
   URL. `roova_seo_destination_meta()` gives each town:
-  - a title, through **`wpseo_replacements`** (`%%title%%` becomes "Hotels in Ampang"), so the
+  - a title, through **`wpseo_replacements`** (`%%title%%` becomes "Budget Hotels in Ampang | Hotel Murah Ampang" since 1.17.4), so the
     client's own title template, separator and site name stay intact;
   - a description, canonical URL and og:url, through `wpseo_metadesc`, `wpseo_canonical` and their
     og/twitter twins;
@@ -809,6 +854,36 @@ out of all caps, slug `avani-sepang-goldcoast-resort` (the old `…-family-suite
 `_wp_old_slug`), alt text on all 62 images, and a new **Sepang** destination (term 219). Sepang is not
 in `roova_destination_gazetteer()` and its term has no `roova_lat`/`roova_lng` yet, so it has no pin
 on the coverage map until someone sets them on the term screen.
+
+**The live homepage's Yoast title and description were rewritten from Search Console data**
+(2026-12-16, asked for directly, REST API on page 1272). Title: `Hotel Murah & Budget Hotels in
+Selangor & KL %%sep%% %%sitename%%`; description names ARK, New Wave and De Glory and the main towns.
+The previous values were `Cheap hotels in Malaysia, 30 RM Only%%sep%% %%sitename%%` / "Find the best
+cheap hotels in Malaysia…". Why: the site's clicks come from hotel-name queries, the Malay generic
+terms (`hotel murah`, `hotel bajet`, `hotel murah selangor`) rank top 3, and the hotels are in
+Selangor rather than central KL. The focus keyphrase was left at "Cheap hotels in Malaysia". The
+same data showed town queries ("hotels near batu caves", "hotel lumut", "hotel seri kembangan")
+stuck on pages 2–3, which is the destination pages' job.
+
+The homepage hero's **default copy** was changed to match, in 1.17.4: eyebrow "Selangor · KL · Lumut
+· Port Dickson · Cameron Highlands", H1 "Budget hotels & hotel murah in Selangor and KL", sub-line
+naming ARK, New Wave and De Glory. It was changed as defaults (both `inc/customizer.php` and
+`roova_hero()`) rather than as theme mods, because theme mods cannot be written through the REST API.
+That only reaches the live site because it had never saved the hero fields in the Customizer; a
+saved value would win over any default. The photo band's `band_eyebrow` still defaults to "Klang
+Valley & Malacca", on purpose.
+
+**Town pages target area searches** (1.17.4, asked for directly), because the Search Console export
+showed guests searching by area ("budget hotel ampang", "hotel murah ampang", "hotels near batu
+caves") far more than by hotel name. `roova_destination_seo_title()` returns "Budget Hotels in
+{Town} | Hotel Murah {Town}", and the destination page's `<h1>` reads "Budget hotels in {Town}"
+instead of the bare name. Yoast cannot hold a title or description per town, because every town is
+the one Destination page. So the keywords also went into the **term descriptions** on the live site
+(2026-12-17, wc/v3 terms batch): each opening "Hotels in X" became "Budget hotels and hotel murah
+in X". Batu Caves reads "Budget hotels near Batu Caves (hotel murah Batu Caves)", and Sepang got a
+new opening sentence. That description is both the meta description (first 155 characters) and the
+hero lede. Serendah's slug is still the misspelled `serandah`. Renaming it would break every link
+already printed, because `roova_destination_page_term()` has no redirect for an old slug.
 
 Verified on the test site, both bare and with Yoast installed:
 - town titles, descriptions, canonicals and og tags, including for old `?roova_dest=` links and
@@ -898,6 +973,57 @@ Decisions asked for directly: **tonight** (not the searched date), **rooms named
   $30.00, tax 0, landing on checkout; the same room from its hotel page was $210 + tax; a forged
   flag on a non-flash room was refused with the notice in the section; a coupon was refused; the
   section lays out at 1440 and 500 with nothing scrolling sideways.
+
+### Featured resort
+
+`inc/avani.php` (1.17.0, from the `roova-home-handoff/` v2 handoff, reference only). It has two parts,
+and both point at one hotel product.
+- **`roova_avani_section()`** draws the `#avani` card on the homepage, between the hotels grid and the
+  mosaic: the photo on the left with a location pill, and on the right the eyebrow, the name, the
+  description, three icon highlights and a "View resort" pill button.
+- **`roova_avani_popup()`** prints the bottom-left promo card on `wp_footer`. Every page calls
+  `wp_footer()`, including the ones that print their own document.
+
+The styles are `.roova-avani*` / `.roova-promo*` in `theme.css`, before the guarantees row. The
+popup's script is `assets/js/avani-promo.js`, enqueued only where the popup prints.
+
+- **Which hotel:** `roova_avani_hotel_id()`. It takes the Customizer's `avani_hotel` select when that
+  is a published hotel. Otherwise it takes the first hotel with "avani" in its title, so the live site
+  (product 1520) needs no setup. There is also a `roova_avani_hotel_id` filter. No hotel means no
+  section and no popup. The name printed is the hotel's own title unless `avani_title` is filled in.
+- **The popup opens only on a reload or a fresh arrival, not on clicks between pages** (asked for
+  directly, 1.17.2). `avani-promo.js` reads the Navigation Timing type: `reload` shows it,
+  `back_forward` never does, and `navigate` shows it unless `document.referrer` is this site's own
+  origin. So a typed URL, a bookmark, a new browser or a link from another site all count as fresh. The
+  decision is client-side on purpose, because a page cache serves the same HTML for every kind of
+  visit. Closing it is not remembered either, which overrides the handoff's suggestion to remember a
+  dismissal, so nothing is stored. Verified in headless Edge: fresh → shown, same-site referrer →
+  hidden, reload of that same page → shown. **The whole card is one link** (1.17.3, asked for
+  directly): `.roova-promo__link::after` is stretched over the popup, so the eyebrow and title open the
+  resort too, and `.roova-promo__close` sits above it at `z-index: 2`. It is printed `hidden`, and the script
+  unhides it after `data-delay` (1200 ms, `roova_avani_popup_delay`). × and Esc close it. With the
+  script blocked it never appears. `.roova-promo[hidden]` restates `display: none`, which is the
+  `.roova-btn[hidden]` trap.
+- **The popup is left off** the featured hotel's own page (asked for directly), and off checkout
+  (including order-received and order-pay), `is_account_page()` and the auth pages, where it would sit
+  over a form. `roova_avani_popup_enabled()` decides this and is filterable.
+- **Copy:** `roova_avani_defaults()` → Customizer section `roova_avani` → `roova_avani_text()`. This is
+  the footer's and flash sale's single-default pattern. The highlights are one textarea of
+  `icon | text` lines (`roova_avani_parse_highlights()`). The icon is taken only when it is a library
+  key, so an unknown word stays part of the text, with `check-circle` standing in. `waves`, `sunset` and
+  `car` were added to `roova_icon_library()` for the stock three. The photo is `avani_image`, falling
+  back to the bundled `assets/images/avani-resort.jpg` (the handoff's, 1200×1200).
+- Both links go through `roova_criteria_url()`, so the guest's dates travel with them, as they do from
+  a hotel card.
+- **The footer's Explore column has an "AVANI Resort" link** (1.17.1, asked for directly), after
+  Destinations, through `roova_avani_url()`. It is in `roova_footer_fallback_links( 'footer' )`, so it
+  shows only while no menu is assigned to Footer column 1. That is the live site's state (checked
+  2026-12-15). A client who assigns a menu there adds the link themselves.
+- Verified on the test site, pointed at a test hotel because it has no AVANI:
+  - the section order;
+  - the popup at 24/24px, 380 wide, at 1440 and 500 with nothing scrolling sideways;
+  - shown after the delay, then closed by Esc and by ×;
+  - absent on the featured hotel's page and present on another hotel's.
 
 ### Contact us
 
@@ -1055,8 +1181,10 @@ The sections, top to bottom:
   A pipe inside the text survives. `tests/test-about.php` covers all of it.
 - **"Who we are" splits into paragraphs at blank lines** (`roova_about_paragraphs()`), and the
   Customizer description says so.
-- **The logo is `about_logo`, with the bundled `assets/images/roova-mark.png` as fallback.** That
-  file is the square R mark (222×222), drawn at 168px. It is not `the_custom_logo()`, for the reason
+- **The logo is `about_logo`, with the bundled `assets/images/about-logo.png` as fallback** (1.17.5,
+  asked for directly). That file is the blue-green R/arrow/bed mark the client supplied, trimmed,
+  with its white background made transparent, at 400×400. It is drawn at 168px. It is its own
+  file on purpose: the footer still falls back to `roova-mark.png`. It is not `the_custom_logo()`, for the reason
   `auth_logo` is not: the header's logo is the reversed-out one, and it would vanish on cream.
 - **"Contact us" in the closing panel is drawn only while the contact page is published.**
   `roova_contact_url()` falls back to the home page, and a button labelled Contact that opens the
@@ -1878,8 +2006,10 @@ each text box.
 ### The homepage
 
 `front-page.php` is a composition of template tags, in the order the design handoff fixes:
-`roova_hero()` → `roova_flash_sale_section()` → `roova_guarantees_row()` → `roova_image_band()` → hotels grid → destinations mosaic →
-`roova_image_band()` again → `roova_coverage_map()`. Every section's copy is a Customizer setting.
+`roova_hero()` → `roova_flash_sale_section()` → `roova_guarantees_row()` → `roova_image_band()` → hotels grid →
+`roova_avani_section()` → destinations mosaic → `roova_coverage_map()`. Every section's copy is a Customizer setting.
+The second `roova_image_band()` above the map was removed at 1.17.0 (the v2 home handoff), and its
+`band2_image` Customizer control with it; `band-2.jpg` is no longer used on the homepage.
 
 **`roova_ensure_home_page()` (`inc/setup.php`) gives the front page a page post**, so it shows up
 under Pages next to Checkout, My account, Sign in, Sign up, Find a room, Contact and About instead of being the one

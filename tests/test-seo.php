@@ -83,8 +83,8 @@ $GLOBALS['roova_permalinks'] = '/%postname%/';
 
 /* --------------------------------------------------------- title and description */
 
-check( 'the title names the town', roova_destination_seo_title( 'Ampang' ), 'Hotels in Ampang' );
-check( 'entities in a term name are decoded once', roova_destination_seo_title( 'Kuala &amp; Selangor' ), 'Hotels in Kuala & Selangor' );
+check( 'the title names the town', roova_destination_seo_title( 'Ampang' ), 'Budget Hotels in Ampang | Hotel Murah Ampang' );
+check( 'entities in a term name are decoded once', roova_destination_seo_title( 'Kuala &amp; Selangor' ), 'Budget Hotels in Kuala & Selangor | Hotel Murah Kuala & Selangor' );
 
 $own = 'Ampang is a leafy district on the eastern edge of Kuala Lumpur, close to the Petronas Towers.';
 check( 'a description the client wrote is used', roova_destination_seo_description( 'Ampang', "<p>$own</p>", 3 ), $own );

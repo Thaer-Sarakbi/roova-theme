@@ -1,7 +1,8 @@
 <?php
 /**
- * Homepage: hero and search, guarantees, a photo band, the hotel collection,
- * the destination mosaic, a second band and the coverage map.
+ * Homepage: hero and search, the flash sale, guarantees, a photo band, the
+ * hotel collection, the featured resort, the destination mosaic and the
+ * coverage map.
  *
  * @package Roova
  */
@@ -70,6 +71,11 @@ roova_image_band( array(
 	<?php endif; ?>
 
 	<?php
+	// The featured resort (inc/avani.php), between the hotels and the mosaic.
+	if ( function_exists( 'roova_avani_section' ) ) {
+		roova_avani_section();
+	}
+
 	$roova_destinations = roova_get_destinations();
 	if ( roova_option( 'show_destinations', true ) && $roova_destinations ) :
 		?>
@@ -91,13 +97,7 @@ roova_image_band( array(
 		</section>
 	<?php endif; ?>
 
-	<?php
-	roova_image_band( array(
-		'image_id' => (int) roova_option( 'band2_image', 0 ),
-		'fallback' => 'band-2.jpg',
-		'class'    => 'roova-band--tall',
-	) );
-	?>
+	<?php // The second photo band that sat here was removed in the v2 home design. ?>
 
 	<?php if ( roova_show_coverage_map() ) : ?>
 		<?php roova_coverage_map(); ?>

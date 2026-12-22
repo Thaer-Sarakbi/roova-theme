@@ -665,7 +665,10 @@ function roova_destination_hero( $term ) {
 				<span><?php echo esc_html( $term->name ); ?></span>
 			</nav>
 
-			<h1><?php echo esc_html( $term->name ); ?></h1>
+			<h1><?php
+				/* translators: %s: destination name. */
+				echo esc_html( sprintf( __( 'Budget hotels in %s', 'roova' ), $term->name ) );
+			?></h1>
 
 			<?php if ( $intro ) : ?>
 				<p class="roova-dp__lede"><?php echo esc_html( $intro ); ?></p>

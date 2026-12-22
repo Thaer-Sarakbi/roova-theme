@@ -352,6 +352,10 @@ function roova_map_libraries() {
  */
 function roova_script_integrity( $tag, $handle ) {
 	$libraries = roova_map_libraries();
+	if ( function_exists( 'roova_leaflet_assets' ) ) {
+		$leaflet                    = roova_leaflet_assets();
+		$libraries['roova-leaflet'] = $leaflet['script'];
+	}
 	if ( ! isset( $libraries[ $handle ] ) ) {
 		return $tag;
 	}
@@ -363,6 +367,28 @@ function roova_script_integrity( $tag, $handle ) {
 	);
 }
 add_filter( 'script_loader_tag', 'roova_script_integrity', 10, 2 );
+
+/**
+ * The same for Leaflet's stylesheet, the one pinned style.
+ *
+ * @param string $tag    Link tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function roova_style_integrity( $tag, $handle ) {
+	if ( 'roova-leaflet' !== $handle || ! function_exists( 'roova_leaflet_assets' ) ) {
+		return $tag;
+	}
+
+	$leaflet = roova_leaflet_assets();
+
+	return str_replace(
+		' href=',
+		sprintf( ' integrity="%s" crossorigin="anonymous" href=', esc_attr( $leaflet['style']['integrity'] ) ),
+		$tag
+	);
+}
+add_filter( 'style_loader_tag', 'roova_style_integrity', 10, 2 );
 
 /**
  * Data handed to the front-end script.

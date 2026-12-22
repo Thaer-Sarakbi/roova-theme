@@ -20,6 +20,7 @@ $roova_results  = roova_has_woocommerce() ? roova_search_hotels( $roova_criteria
 $roova_results  = roova_has_woocommerce() ? roova_sort_search_results( $roova_results ) : $roova_results;
 $roova_nights   = roova_nights( $roova_criteria['check_in'], $roova_criteria['check_out'] );
 $roova_resolved = roova_has_woocommerce() ? roova_resolve_destination( $roova_criteria['destination'] ) : array( 'term' => null );
+$roova_map      = roova_has_woocommerce() ? roova_search_map_hotels( $roova_results ) : array();
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -42,6 +43,14 @@ $roova_resolved = roova_has_woocommerce() ? roova_resolve_destination( $roova_cr
 		<?php if ( function_exists( 'woocommerce_output_all_notices' ) ) : ?>
 			<div class="roova-notices"><?php woocommerce_output_all_notices(); ?></div>
 		<?php endif; ?>
+
+		<?php
+		// "Filter by map": hidden until search-map.js draws it, and absent when
+		// no hotel on the list has a pin. See roova_search_map_section().
+		if ( roova_has_woocommerce() ) {
+			roova_search_map_section( $roova_map );
+		}
+		?>
 
 		<header class="roova-sp__head">
 			<div>

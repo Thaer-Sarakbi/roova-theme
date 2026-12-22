@@ -73,9 +73,9 @@ function roova_hero() {
 	 * setting's own default.
 	 */
 	$image_id = (int) roova_option( 'hero_image', 0 );
-	$eyebrow  = roova_option( 'hero_eyebrow', __( 'Klang Valley & Malacca', 'roova' ) );
-	$title    = roova_option( 'hero_title', __( 'Stay close to everywhere that matters', 'roova' ) );
-	$subtitle = roova_option( 'hero_subtitle', __( 'Honest rooms in the middle of things — airports, old towns, city edges. Booked direct, priced plainly.', 'roova' ) );
+	$eyebrow  = roova_option( 'hero_eyebrow', __( 'Selangor · KL · Lumut · Port Dickson · Cameron Highlands', 'roova' ) );
+	$title    = roova_option( 'hero_title', __( 'Budget hotels & hotel murah in Selangor and KL', 'roova' ) );
+	$subtitle = roova_option( 'hero_subtitle', __( 'Book ARK, New Wave and De Glory hotels direct at the best price — near airports, Batu Caves, the coast and the highlands.', 'roova' ) );
 	$popular  = roova_popular_searches();
 	?>
 	<section class="roova-hero">
@@ -1400,7 +1400,7 @@ function roova_search_result_card( $result, $criteria = null ) {
 	$score   = function_exists( 'roova_hotel_rating' ) ? roova_hotel_rating( $hotel_id ) : 0.0;
 	$reviews = $summary['count'] > 0 ? (int) $summary['count'] : (int) $details['review_count'];
 	?>
-	<article class="roova-result <?php echo $result['has_availability'] ? '' : 'roova-result--unavailable'; ?>">
+	<article class="roova-result <?php echo $result['has_availability'] ? '' : 'roova-result--unavailable'; ?>" data-roova-hotel="<?php echo esc_attr( $hotel_id ); ?>">
 		<div class="roova-result__media">
 			<a class="roova-result__photo" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true">
 				<?php

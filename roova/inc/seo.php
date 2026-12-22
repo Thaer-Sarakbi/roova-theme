@@ -55,7 +55,10 @@ function roova_seo_trim( $text, $max = 155 ) {
 }
 
 /**
- * The search title for a town: "Hotels in Ampang".
+ * The search title for a town: "Budget Hotels in Ampang | Hotel Murah Ampang".
+ *
+ * Both the English and the Malay phrase, because Search Console showed guests
+ * searching by area in both ("budget hotel ampang", "hotel murah ampang").
  *
  * The site name and separator are the SEO plugin's to add; this is only the
  * part that replaces the page's own title.
@@ -64,8 +67,8 @@ function roova_seo_trim( $text, $max = 155 ) {
  * @return string
  */
 function roova_destination_seo_title( $name ) {
-	/* translators: %s: destination name, e.g. "Ampang". */
-	return sprintf( __( 'Hotels in %s', 'roova' ), html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ) );
+	/* translators: %1$s: destination name, e.g. "Ampang". Keep the local-language phrase guests search with. */
+	return sprintf( __( 'Budget Hotels in %1$s | Hotel Murah %1$s', 'roova' ), html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ) );
 }
 
 /**

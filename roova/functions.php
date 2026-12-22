@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOVA_VERSION', '1.16.2' );
+define( 'ROOVA_VERSION', '1.18.1' );
 define( 'ROOVA_DIR', trailingslashit( get_template_directory() ) );
 define( 'ROOVA_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -71,6 +71,7 @@ if ( roova_has_woocommerce() ) {
 
 	roova_require( 'inc/ajax.php' );
 	roova_require( 'inc/flash-sale.php' );
+	roova_require( 'inc/avani.php' );
 	roova_require( 'inc/woocommerce.php' );
 	roova_require( 'inc/checkout.php' );
 
