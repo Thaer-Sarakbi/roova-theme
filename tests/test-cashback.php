@@ -343,5 +343,29 @@ check( 'and is marked applied', $rows[0]['state'], 'Applied' );
 check( 'an earning reads as an addition', $rows[2]['sign'], '+' );
 check( 'the hotel name is read back from the site', $rows[2]['label'], 'Stay at Ampang Point Star Hotel' );
 
+/* ------------------------------------------------------- credits by hand */
+
+$user = reset_state(
+	array( array( 'id' => 'any', 'amount' => 40, 'nights' => 2, 'hotel' => 0, 'created' => '2026-01-01', 'clear_days' => 0 ) ),
+	array( stay( '900-1', 101, '2026-06-01', '2026-06-05' ) )
+);
+
+roova_cashback_ledger( $user );
+roova_cashback_record( $user, array( 'key' => 'manual-earn-a', 'type' => 'earn', 'amount' => 10, 'label' => 'Goodwill credit', 'earned' => '2026-08-01', 'clears' => '2026-08-01' ) );
+roova_cashback_record( $user, array( 'key' => 'manual-earn-b', 'type' => 'earn', 'amount' => 5, 'label' => 'Later', 'earned' => '2026-08-01', 'clears' => '2099-01-01' ) );
+
+$balances = roova_cashback_balances( $user );
+check( 'a credit added by hand is available from its date', $balances['available'], 50.0 );
+check( 'one dated in the future waits as pending', $balances['pending'], 5.0 );
+check( 'and neither counts as a stay', $balances['stays'], 1 );
+
+$user++;
+$GLOBALS['roova_user_meta'][ $user ] = $GLOBALS['roova_user_meta'][ $user - 1 ];
+check( 'a credit by hand survives the stay sync', roova_cashback_balances( $user )['available'], 50.0 );
+
+check( 'removing an entry reports it', roova_cashback_remove( $user, 'manual-earn-a' ), true );
+check( 'and takes it off the balance', roova_cashback_balances( $user )['available'], 40.0 );
+check( 'removing a key that is not there does nothing', roova_cashback_remove( $user, 'nope' ), false );
+
 printf( "\n%d checks, %d failures\n", $checks, $failures );
 exit( $failures > 0 ? 1 : 0 );

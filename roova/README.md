@@ -852,6 +852,20 @@ the theme keeps the figure and shows it, and your front desk honours it, exactly
 written benefits work. (A RoovaVIP tier's **checkout discount** and **free nights** are the exception
 to that rule — those really do come off the total.) So only offer what you will actually pay out.
 
+**Adding or deducting cashback by hand.** Open **Users → (the member) → Edit** and scroll to
+**Cashback rewards**. It shows the member's balances and full history. To change it:
+
+* **Add credit** — enter an amount and a note the member will see (for example "Goodwill credit").
+  **Available from** is today by default. Pick a later date and the amount shows as *Pending* until
+  then.
+* **Deduct (redeemed)** — use this when the front desk has honoured some of the balance. A deduction
+  can't be more than the available balance.
+* Click **Update User** to save.
+* An entry added by hand can be taken off again with its **Remove** box. Cashback from a stay can't
+  be removed here, because it follows the booking.
+
+The **Users** list also has a **Cashback** column showing each member's available balance.
+
 ## 20. The contact page
 
 Activating the theme creates a **Contact** page (`/contact/`) and gives it the "Contact us" page
@@ -1147,7 +1161,8 @@ check it with HR before the page is promoted.
   be right. Filters: `roova_cashback_enabled`, `roova_cashback_rewards`, `roova_cashback_sync`,
   `roova_cashback_reward_matches`, `roova_cashback_icons`. `roova_cashback_record()` writes a
   redemption into a member's ledger for a site that spends the balance itself; the action
-  `roova_cashback_earned` fires when a stay earns.
+  `roova_cashback_earned` fires when a stay earns, and `roova_cashback_manual_entry` when an admin
+  adds or deducts cashback on a user's profile.
 * The homepage map draws real Natural Earth geometry with d3-geo and topojson, loaded from a CDN
   (pinned versions, checked with subresource integrity) only on the page that shows it. If they do
   not load, the town list beside the map still renders and still links.

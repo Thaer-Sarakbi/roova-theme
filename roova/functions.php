@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOVA_VERSION', '1.19.0' );
+define( 'ROOVA_VERSION', '1.19.1' );
 define( 'ROOVA_DIR', trailingslashit( get_template_directory() ) );
 define( 'ROOVA_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -114,6 +114,7 @@ if ( roova_has_woocommerce() ) {
 		roova_require( 'inc/admin/vip-settings.php' );
 		roova_require( 'inc/admin/vip-user-profile.php' );
 		roova_require( 'inc/admin/cashback-settings.php' );
+		roova_require( 'inc/admin/cashback-user-profile.php' );
 	}
 
 	Roova_Schema::init();

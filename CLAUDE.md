@@ -32,7 +32,7 @@ With no `zip` binary it packs through PHP's ZipArchive.
 bin/build.sh                              # lint, then package dist/roova.zip
 bin/lint.sh                               # php -l over every theme file
 php tests/test-availability.php           # booking logic, and the room order on a hotel page (47 assertions, no WordPress)
-php tests/test-cashback.php               # cashback rules and balances (42 assertions, no WordPress)
+php tests/test-cashback.php               # cashback rules and balances (49 assertions, no WordPress)
 php tests/test-vip.php                    # VIP tiers, free nights and the discount (78 assertions, no WordPress)
 php tests/test-received.php               # confirmation: who may see it, cashback forecast, next steps (52 assertions)
 php tests/test-search.php                 # results page: the featured landmark, the sort order, the map's areas (34 assertions)
@@ -1959,6 +1959,18 @@ handoff's fourth Activity row has a shape without anything in the theme inventin
 - **There are no default offers**, unlike VIP. The handoff's four name a specific hotel and two of
   them describe rules this model cannot express, so shipping them would invent promises on the
   client's behalf. A fresh install reads three honest zeroes.
+- **An admin can add or deduct cashback by hand** on Users → Edit user
+  (`inc/admin/cashback-user-profile.php`, 1.19.1, asked for directly). The screen shows the balances
+  and the ledger, and has a form: Add credit / Deduct, amount, note, "Available from" date. A
+  deduction above the available balance is refused. The entries go through
+  `roova_cashback_record()` with keys starting `manual-`. Only those can be removed (with
+  `roova_cashback_remove()`), because a stay's earning would be written again by the next sync. The
+  sync leaves manual keys alone, since they are not stay keys. The form is **checked on
+  `user_profile_update_errors` and written on `profile_update`**, so a profile save refused for
+  another reason writes no cashback. Gated on `edit_users`, like the VIP pin. The Users list gets a
+  Cashback column. `roova_cashback_balances()['stays']` now counts only entries with an `order_id`,
+  so a manual credit does not read as a stay. Verified on the test site: credit, future-dated credit
+  (pending), over-balance deduction refused, deduction, removal, column.
 - The tab shows **even with no offers configured**, because a member who earned from an offer that
   has since ended still needs somewhere to read their balance.
 - The validity line repeats the handoff's own gotcha: the icon is `flex: none` and the date sits in

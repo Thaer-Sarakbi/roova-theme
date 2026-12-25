@@ -676,6 +676,31 @@ function roova_cashback_record( $user_id, $entry ) {
 }
 
 /**
+ * Take one entry out of a member's ledger.
+ *
+ * For correcting an entry written by hand. An earning that came from a stay
+ * would simply be written again by the next `roova_cashback_sync()`, so the
+ * profile screen only offers this for manual entries.
+ *
+ * @param int    $user_id User ID.
+ * @param string $key     Entry key.
+ * @return bool Whether anything was removed.
+ */
+function roova_cashback_remove( $user_id, $key ) {
+	$user_id = absint( $user_id );
+	$ledger  = roova_cashback_sanitize_ledger( get_user_meta( $user_id, ROOVA_CASHBACK_META, true ) );
+
+	if ( ! $user_id || ! isset( $ledger[ $key ] ) ) {
+		return false;
+	}
+
+	unset( $ledger[ $key ] );
+	update_user_meta( $user_id, ROOVA_CASHBACK_META, $ledger );
+
+	return true;
+}
+
+/**
  * Has an entry cleared into the spendable balance yet?
  *
  * Read off the calendar rather than off a stored flag, so no scheduled task has
@@ -739,7 +764,11 @@ function roova_cashback_balances( $user_id = 0 ) {
 		}
 
 		$totals['earned'] += $entry['amount'];
-		$totals['stays']++;
+
+		// A credit added by hand is not a stay, so "Across N stays" leaves it out.
+		if ( $entry['order_id'] ) {
+			$totals['stays']++;
+		}
 
 		if ( roova_cashback_entry_cleared( $entry ) ) {
 			$totals['available'] += $entry['amount'];
