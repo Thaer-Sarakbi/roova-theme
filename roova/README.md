@@ -1077,7 +1077,53 @@ tiles a month), then paste it into Appearance → Customize → Roova → Google
 Maps → "CARTO basemap key". Without a key the map still works, drawn on
 OpenStreetMap's own tiles in grey.
 
-## 27. Developer notes
+## 27. Join us (careers) page
+
+The theme creates a **Join us** page at `/join-us/` and links it from the footer's
+Company column as **Careers** (unless you assign your own menu to that column, in which case add
+the page to it). Everything about it is run from the dashboard's **Careers** menu.
+
+**Adding a job:** Careers → Add job. Give it a title, then fill in the *Job
+details* box:
+
+- **Category** — the team chip it is listed under (Front office, Housekeeping,
+  Sales & marketing and Technology come ready; add more under Careers →
+  Categories).
+- **Description** — plain text. Leave a blank line between paragraphs. The first
+  paragraph is also the short line under the job in the list and in the preview
+  WhatsApp, Facebook and LinkedIn show when the job is shared.
+- **Location** — one of your destinations (Products → Attributes → Destination).
+- **Type** — always Full-time.
+- **Time** — Day shift, Night shift or Office hours.
+
+Publish it and it appears on the page straight away. To take a job down,
+move it to Draft or the bin. Drag order is not available; the newest job is
+listed first.
+
+**Each job has its own link** (for example `/join-us/front-desk-executive/`).
+Opening it shows the careers page with that job's application form open, so it
+is the link to share. The share buttons on the page use it.
+
+**Applications** arrive under Careers → Applications, newest first, with the
+applicant's name, the job, email, phone and a **Download** link for the CV. Open
+one to read the "Why Roova?" answer, reply by email, or delete it. Each one is
+also emailed to the address set in Customize → Roova → Join us page → "Send
+applications to" (the site's admin email if empty), with the CV attached, and
+the applicant gets a short "we received your application" email.
+
+- CVs must be PDF or Word, up to 5 MB, and are kept in a private folder that
+  cannot be opened from the web, only downloaded by a logged-in editor.
+- **Applications and their CVs are deleted automatically 12 months after they
+  arrive**, which is what the consent checkbox promises. If you change that
+  wording, tell your developer so the period can be changed to match.
+- The same connection can send 5 applications an hour, which keeps spam out.
+
+**The page's words** (headline, introduction, benefits, hiring steps, reply
+time, consent text) and the team photo are under Appearance → Customize →
+Roova → Join us page. All of the stock text is example copy from the design:
+check it with HR before the page is promoted.
+
+## 28. Developer notes
 
 * Bookings live in `{prefix}roova_bookings`; `Roova_Availability` is the only thing that reads it for
   availability decisions.

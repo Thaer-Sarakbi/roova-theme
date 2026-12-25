@@ -42,6 +42,7 @@ php tests/test-destination.php            # destination page: which town, the la
 php tests/test-seo.php                    # town URLs, titles, descriptions, sitemap XML, the Hotel schema node (62 assertions)
 php tests/test-about.php                  # About page: the two list textareas, paragraphs, a cleared field (53 assertions)
 php tests/test-flash-sale.php             # flash sale: double-room match, excluded hotels, the hourly pick, hotel rotation, line expiry (35 assertions)
+php tests/test-careers.php                # Join us: shifts, summary, team/location filters and chip counts, share links, form rules (66 assertions)
 php tests/test-load.php [admin|no-wc]     # loads every file against WP stubs; catches include-time fatals
 python3 bin/makepot.py roova roova/languages/roova.pot   # regenerate translations after string changes
 php bin/makepot.php roova roova/languages/roova.pot      # identical output, for machines without Python
@@ -49,7 +50,7 @@ bin/testenv.sh                            # build a throwaway WP+WooCommerce sit
 ```
 
 `test-availability.php`, `test-cashback.php`, `test-vip.php`, `test-received.php`, `test-search.php`,
-`test-contact.php`, `test-stay-status.php`, `test-destination.php`, `test-seo.php`, `test-about.php` and `test-flash-sale.php` are single flat scripts with a
+`test-contact.php`, `test-stay-status.php`, `test-destination.php`, `test-seo.php`, `test-about.php`, `test-flash-sale.php` and `test-careers.php` are single flat scripts with a
 `check( $label, $actual, $expected )` helper — there is no test runner and no per-test filtering. Add
 assertions by calling `check()`; they exit non-zero on any failure. Each stubs the handful of
 WordPress functions the pure logic touches, so they run anywhere PHP does. `test-cashback.php` stubs
@@ -82,7 +83,7 @@ filtered list the cards show. See *Destination page*.
 
 ## Verifying real behaviour
 
-Lint and the eleven test scripts cover syntax, include-time fatals, the pure booking maths, which
+Lint and the twelve test scripts cover syntax, include-time fatals, the pure booking maths, which
 state a booking is in, the cashback rules, what a VIP tier takes off a cart, who may see a confirmation, how the results
 page picks a landmark and orders its list, and what the contact page makes of the fields a client
 filled in. Anything
@@ -164,6 +165,10 @@ copy and links and touches nothing in WooCommerce. `inc/footer.php` follows them
 every page and reads both files' helpers. Every WooCommerce-side helper it touches
 (`roova_destination_page_url()`, `roova_account_tab_url()`, `roova_vip_enabled()`,
 `roova_cashback_enabled()`) is guarded with `function_exists()`. See *Site footer*.
+
+`inc/careers.php` comes straight after `inc/footer.php`, still unconditional, with
+`inc/admin/careers-admin.php` behind `is_admin()` beside it. It reuses `inc/about.php`'s list
+parsers, and it reads the destination attribute only when that taxonomy exists. See *Join us*.
 
 ### Products
 
@@ -1186,6 +1191,7 @@ The sections, top to bottom:
   with its white background made transparent, at 400×400. It is drawn at 168px. It is its own
   file on purpose: the footer still falls back to `roova-mark.png`. It is not `the_custom_logo()`, for the reason
   `auth_logo` is not: the header's logo is the reversed-out one, and it would vanish on cream.
+- **The closing panel also has a "Join us" button to the careers page** (asked for directly), drawn only while that page is published.
 - **"Contact us" in the closing panel is drawn only while the contact page is published.**
   `roova_contact_url()` falls back to the home page, and a button labelled Contact that opens the
   homepage is worse than none. "Find a hotel" is `roova_search_url()`.
@@ -1200,6 +1206,98 @@ The sections, top to bottom:
   - all 9 services and 5 reasons render;
   - the hero h1 shares its left edge with the sections below at 1440, 1100 and 496;
   - nothing scrolls sideways; the 560px ring is clipped by `.roova-ap__brand`.
+
+### Join us (careers)
+
+`inc/careers.php` (1.19.0, from the `roova-join-us-handoff/` handoff, reference only) renders the
+page through `template-careers.php`, with `assets/css/careers.css` and `assets/js/careers.js`
+loaded only there. `inc/admin/careers-admin.php` holds the dashboard screens. Decisions asked for
+directly: **applications stored by the theme, no form plugin**; **one plain-text description per
+job, no duties/requirements lists**; **a real URL per job**; **no general "send your CV"
+application** (the handoff's `general` pseudo-job is gone, and the empty state says "Try another
+team or location" only).
+
+- **Two post types under a "Careers" menu.** `roova_job` is public: title, a single
+  `roova_job_team` category (non-public taxonomy, chosen from a select in the *Job details* box,
+  because `meta_box_cb` is off), `_roova_job_description` (plain textarea), `_roova_job_location`
+  (a `pa_destination` term ID) and `_roova_job_shift` (`day | night | office`). Every job is
+  full-time, which is `roova_careers_type_label()`, not a field. `roova_application` is not
+  public and has `create_posts => do_not_allow`, so only the form makes one. Its edit screen is
+  read-only (details box, plus Reply / Delete in place of the publish box).
+- **A job's URL is the page's path plus its slug** (`/join-us/front-desk-executive/`). The CPT's
+  rewrite slug is `get_page_uri()` of the Join us page, and `roova_careers_template()` routes
+  `is_singular( 'roova_job' )` to `template-careers.php`, which draws the page with that job's
+  popup open. The rules are reset by deleting `rewrite_rules` in `roova_careers_setup()`, once per
+  release behind `roova_careers_version`, and when the page is saved. The share links, the
+  popup's URL (`history.replaceState`) and Yoast's job sitemap all use that URL.
+- **Link previews.** With Yoast, a job's empty meta description is filled with its summary
+  (`wpseo_metadesc` / og / twitter), and the hero photo is added as the og:image. Without an SEO
+  plugin, `roova_careers_meta_tags()` prints description, og:* and twitter:card itself. The
+  summary is the description's first paragraph, cut at a word near 180 characters
+  (`roova_careers_summary()`).
+- **The page works with the script blocked**, the theme's usual rule. Team chips are links
+  (`?roova_team=`) and the location is a GET form (`?roova_loc=`), filtered on the server by
+  `roova_careers_filter()`. Job titles and Apply are links to the job's own URL, and the popup
+  form posts there. The script does the same in place: it hides rows, recounts the chips (counts
+  are within the selected location), opens the popup, and posts the form to admin-ajax
+  (`roova_job_apply`). The share toggle, Copy link and More options (`navigator.share`) are
+  printed `hidden` and unhidden by the script.
+- **One popup for every job.** `roova_careers_popup()` prints every job's details panel (only one
+  shown) and one form whose `job_id` and `action` the script swaps. Escape closes an open share
+  menu first, then the popup. Tab is trapped inside, focus goes to the close button and back to
+  the opener, and the overlay click closes it. `.roova-cr-locked` on `<body>` stops the page
+  scrolling, and is printed server-side when the popup is drawn open.
+- **No nonce on the form, on purpose.** The page is cached (LiteSpeed on the live site), and a
+  cached nonce would turn real applicants away. The form is anonymous, so a forged post can do
+  nothing a real one cannot. A hidden honeypot field (`website`, answered with a fake success)
+  and a limit of 5 successful applications per IP per hour (`roova_careers_rate_limit`,
+  transient keyed on a salted hash of the IP) keep bots out instead.
+- **Validation lives in one place.** `roova_careers_validate()` is pure. `roova_careers_messages()`
+  is handed to the script, which repeats the rules word for word. Errors show only after the
+  first submit. The server then also checks the file's content with
+  `wp_check_filetype_and_ext()` (pdf/doc/docx, 5 MB, `roova_careers_max_cv_bytes`).
+- **The script-blocked path:** success redirects to `?roova_applied={token}`, a 15-minute
+  transient naming the first name, role and email, so a reload cannot repost. That response and
+  any error re-render send no-cache headers and `litespeed_control_set_nocache`, because they
+  carry someone's name and email. Errors and typed values go through `roova_careers_state()`, the
+  `roova_auth_state()` shape.
+- **CVs are not in the media library.** They go to `uploads/roova-applications/` with a
+  deny-all `.htaccess`, an empty `index.php` and a random 20-character filename prefix (so nginx,
+  which ignores .htaccess, still cannot be guessed at). They are downloaded only through
+  `admin-post.php?action=roova_application_cv`, which checks a nonce and `edit_post`.
+  `before_delete_post` deletes the file with its application.
+- **Applications are deleted after 12 months** by the daily `roova_careers_cleanup` cron
+  (`roova_careers_retention_months`, 0 keeps everything), because the consent text promises it.
+  A client who edits that text should have the period changed to match.
+- **Emails:** the team gets each application at the Customizer's `careers_email` (falling back to
+  the admin email) with the CV attached and `Reply-To` set to the applicant. The applicant gets a
+  plain "we received it" email. Locally each application takes about 3 s, which is the two
+  `wp_mail()` calls.
+- **Copy** is `roova_careers_defaults()` → Customizer section *Join us page* →
+  `roova_careers_text()`, the About page's single-default pattern. Benefits are
+  `icon | Title | text` lines read by `roova_about_services()`, and steps are `Title | text` lines
+  read by `roova_about_why()`, so the parsers are reused rather than copied (which is why
+  `inc/careers.php` loads after `inc/about.php`). `careers_reply_days` feeds the note, the success
+  line and the email. The hero's hotel count (`roova_get_hotel_ids()`) and areas count (destinations with a hotel, `roova_get_destinations()`, 21 on the live site on 2026-12-22, asked for directly) are live and each hidden at 0.
+  The photo is `careers_image`, falling back to the bundled `checkout.jpg`. All the stock text is
+  the handoff's placeholder copy and needs HR's sign-off.
+- Icons added to `roova_icon_library()`: `trending-up`, `graduation-cap`, `utensils`, `award`,
+  `sun-moon`, `share-2`, `share`, `arrow-down`, `send`, `upload`, `link`. `whatsapp` and
+  `telegram` were added to `roova_social_icon()` (not to `roova_social_networks()`, so they
+  are not social account fields). The AVANI promo popup is kept off the careers page.
+- **Open roles sit on a full-width sand band** (`.roova-cr__band`, `--roova-sand`, asked for directly), so `template-careers.php` splits the column into `--top` (benefits), the band (roles) and `--bottom` (steps, editor content). The band has no `overflow`, so the last row's share menu can hang past its bottom edge.
+- The footer's Company fallback column gained a "Careers" link (asked for directly) while the page is published. The live site has no menu in that column (checked 2026-12-22), so it shows there.
+- Verified on the test site:
+  - the page and a job URL, with the popup open server-side and the og tags printed;
+  - filters both ways, with chip counts per location;
+  - share menu, Esc and focus handling;
+  - client errors, then an AJAX application landing in the thank-you panel;
+  - the no-JS post: errors kept with typed values, success redirect with no-cache headers;
+  - a fake PDF refused by the content check;
+  - the rate limit tripping;
+  - both emails (the team's with the attachment);
+  - the admin list, filter, view and CV download (400 when logged out);
+  - layout at 1440 and 496 with nothing scrolling sideways.
 
 ### Site footer
 
@@ -1296,6 +1394,10 @@ not close it. It renders the page's editor content too, under its sections. See 
 `template-about.php` is the tenth, and it is built the same way as the destination page: its own
 `<head>`, `roova_contact_page_header()`, then `get_footer()`. It does not close `<main>`, and it
 renders the page's editor content above its closing panel. See *About us*.
+
+`template-careers.php` is the eleventh, built the same way. It is also what a single `roova_job`
+URL renders, through `roova_careers_template()`, so the page's editor content is drawn only when
+`is_page()`. See *Join us*.
 
 `header.php` and `footer.php` are shared by every other page. `header.php` prints the site name
 through `roova_wordmark()`, which picks out a domain suffix in gold ("roova**.my**"). `footer.php`
@@ -2101,7 +2203,7 @@ Prefer a token over a literal; the handful of literals left are the multi-stop s
 
 Each page that prints its own document also carries its own stylesheet with its own token header (the navy header bar is the exception: it lives in `theme.css`, because hotel pages wear it too) —
 `checkout.css`, `auth.css`, `account.css`, `order.css`, `received.css`, `search.css`,
-`contact.css`, `destination.css`, `about.css`. The repetition is the convention here, not an
+`contact.css`, `destination.css`, `about.css`, `careers.css`. The repetition is the convention here, not an
 oversight: the field shell in `account.css` is a deliberate second copy of `auth.css`'s, because the
 two are never loaded together and each page has to stand up alone.
 
@@ -2127,7 +2229,8 @@ its rules being kept in step by hand. See *Destination page*.
   checkout page and tax rates, `roova_auth_version` for the two account pages,
   `roova_home_version` for the front page, `roova_contact_version` for the contact page,
   `roova_destination_version` for the destination page and its rewrite rules, `roova_about_version`
-  for the About page, `roova_seo_version`
+  for the About page, `roova_careers_version` for the Join us page, its categories and its job
+  URLs' rewrite rules, `roova_seo_version`
   for Yoast's sitemap cache).
   **Bump it for any CSS or JS change that ships to a live site.** Every asset is enqueued with
   `?ver=ROOVA_VERSION`, so an unchanged version means an unchanged URL: browsers, host caches and

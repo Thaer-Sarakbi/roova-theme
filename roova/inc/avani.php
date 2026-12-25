@@ -288,7 +288,8 @@ function roova_avani_popup_enabled() {
 	if (
 		( function_exists( 'is_checkout' ) && is_checkout() ) ||
 		( function_exists( 'is_account_page' ) && is_account_page() ) ||
-		( function_exists( 'roova_is_auth_page' ) && roova_is_auth_page() )
+		( function_exists( 'roova_is_auth_page' ) && roova_is_auth_page() ) ||
+		( function_exists( 'roova_is_careers_page' ) && roova_is_careers_page() )
 	) {
 		$show = false;
 	}

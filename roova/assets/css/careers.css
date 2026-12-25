@@ -1,0 +1,1201 @@
+/**
+ * The Join us page.
+ *
+ * Loaded only there and on a role's own URL (see roova_enqueue_careers_assets),
+ * on top of theme.css, which carries the navy header and the footer. Its own
+ * token header, the convention every page with its own stylesheet follows;
+ * each token is one of the handoff's colours.
+ */
+
+.roova-careers-page {
+	--roova-cr-line: rgba(13, 58, 82, .12);
+	--roova-cr-divider: rgba(13, 58, 82, .1);
+	--roova-cr-field: rgba(13, 58, 82, .22);
+	--roova-cr-warm: #fdfcfa;
+	--roova-cr-gold-dark: #8a5f24;
+	--roova-cr-navy-hover: #0a2c3f;
+	--roova-cr-error: #a3322a;
+	--roova-cr-ok: #0d6b4f;
+	--roova-cr-ok-bg: #e6f1ec;
+	--roova-cr-on-navy: rgba(251, 248, 243, .8);
+	--roova-cr-on-navy-faint: rgba(251, 248, 243, .7);
+}
+
+/* The popup holds the page still behind it. */
+.roova-cr-locked {
+	overflow: hidden;
+}
+
+@keyframes roova-cr-rise {
+	from { opacity: 0; transform: translateY(16px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes roova-cr-pop {
+	from { opacity: 0; transform: translateY(18px) scale(.98); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes roova-cr-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.roova-cr {
+	color: var(--roova-ink);
+	background: #fff;
+}
+
+.roova-cr :is(a, button):focus-visible {
+	outline: 2px solid var(--roova-gold);
+	outline-offset: 2px;
+}
+
+.roova-cr :is(input, select, textarea):focus-visible {
+	outline: 2px solid var(--roova-gold);
+	outline-offset: 1px;
+	border-color: var(--roova-deep);
+}
+
+.roova-cr__inner {
+	max-width: 1120px;
+	margin: 0 auto;
+	padding: 84px 40px 96px;
+}
+
+/* -------------------------------------------------------------- Eyebrows */
+
+.roova-cr__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	font-size: 10.5px;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: var(--roova-soft);
+}
+
+.roova-cr__eyebrow::before {
+	content: '';
+	width: 24px;
+	height: 1px;
+	background: var(--roova-gold);
+	flex: none;
+}
+
+.roova-cr__eyebrow--dark {
+	letter-spacing: .22em;
+	color: var(--roova-cr-on-navy-faint);
+	white-space: nowrap;
+}
+
+.roova-cr__eyebrow--dark::before {
+	width: 28px;
+	background: var(--roova-gold-light);
+}
+
+.roova-cr__h2 {
+	margin: 14px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 34px;
+	line-height: 1.15;
+	letter-spacing: -.02em;
+	color: var(--roova-deep);
+}
+
+/* ------------------------------------------------------------------ Hero */
+
+.roova-cr__hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+	align-items: stretch;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-cr__hero-copy {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 22px;
+	width: 100%;
+	max-width: 640px;
+	margin-left: auto;
+	padding: 72px 40px;
+	box-sizing: border-box;
+	animation: roova-cr-rise .7s var(--roova-ease) both;
+}
+
+.roova-cr__hero h1 {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 48px;
+	line-height: 1.04;
+	letter-spacing: -.025em;
+	color: var(--roova-cream);
+	text-wrap: balance;
+}
+
+.roova-cr__lede {
+	margin: 0;
+	max-width: 48ch;
+	font-size: 15.5px;
+	line-height: 1.7;
+	color: var(--roova-cr-on-navy);
+	text-wrap: pretty;
+}
+
+.roova-cr__hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 6px;
+}
+
+.roova-cr__hero-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 14px 22px;
+	border-radius: 8px;
+	background: var(--roova-gold-light);
+	color: var(--roova-ink);
+	font-size: 14.5px;
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background .25s ease;
+}
+
+.roova-cr__hero-btn:hover {
+	background: #e6b96d;
+	color: var(--roova-ink);
+}
+
+.roova-cr__stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 34px;
+	margin: 14px 0 0;
+	padding-top: 24px;
+	border-top: 1px solid rgba(251, 248, 243, .14);
+}
+
+.roova-cr__stats > div {
+	display: flex;
+	flex-direction: column;
+}
+
+.roova-cr__stats dt {
+	font-family: var(--roova-font-display);
+	font-size: 30px;
+	line-height: 1;
+	color: var(--roova-cream);
+}
+
+.roova-cr__stats dd {
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: var(--roova-cr-on-navy-faint);
+}
+
+.roova-cr__hero-media {
+	position: relative;
+	min-height: 460px;
+	background: var(--roova-cr-navy-hover);
+}
+
+.roova-cr__hero-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* -------------------------------------------------------------- Benefits */
+
+.roova-cr__perk-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 30px;
+}
+
+.roova-cr__perk {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 26px 26px 24px;
+	border: 1px solid var(--roova-cr-line);
+	border-radius: 14px;
+	background: #fff;
+	transition: box-shadow .3s ease, border-color .3s ease;
+}
+
+.roova-cr__perk:hover {
+	box-shadow: 0 22px 42px -32px rgba(8, 38, 53, .45);
+	border-color: rgba(13, 58, 82, .22);
+}
+
+.roova-cr__perk-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 11px;
+	background: var(--roova-cream);
+	color: var(--roova-gold);
+}
+
+.roova-cr__perk h3 {
+	margin: 4px 0 0;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 20px;
+	color: var(--roova-ink);
+}
+
+.roova-cr__perk p {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------ Open roles */
+
+.roova-cr__inner--top {
+	padding-bottom: 88px;
+}
+
+.roova-cr__inner--bottom {
+	padding-top: 88px;
+}
+
+/*
+ * Open roles on a full-width sand band. Text on it keeps AA: --roova-soft
+ * 6.4:1, the dark gold team label 4.8:1, the navy title 10.5:1.
+ */
+.roova-cr__band {
+	background: var(--roova-sand);
+	border-top: 1px solid var(--roova-hairline);
+	border-bottom: 1px solid var(--roova-hairline);
+}
+
+.roova-cr__band > .roova-cr__inner {
+	padding-top: 80px;
+	padding-bottom: 88px;
+}
+
+.roova-cr__roles {
+	/* The hero's "See open roles" lands with the band's top edge in view. */
+	scroll-margin-top: 104px;
+}
+
+.roova-cr__band .roova-cr__list,
+.roova-cr__band .roova-cr__role,
+.roova-cr__band .roova-cr__empty {
+	border-color: rgba(13, 58, 82, .14);
+}
+
+.roova-cr__band .roova-cr__role:hover {
+	background: rgba(255, 255, 255, .6);
+}
+
+.roova-cr__band .roova-cr__chip-count {
+	background: var(--roova-sand);
+}
+
+.roova-cr__inner--bottom .roova-cr__steps {
+	margin-top: 0;
+}
+
+.roova-cr__roles-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.roova-cr__loc {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.roova-cr__loc label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 12.5px;
+	color: var(--roova-soft);
+}
+
+.roova-cr__loc label > span {
+	white-space: nowrap;
+}
+
+.roova-cr__loc select {
+	padding: 10px 13px;
+	border: 1px solid rgba(13, 58, 82, .2);
+	border-radius: 8px;
+	background: #fff;
+	font: inherit;
+	font-size: 13.5px;
+	color: var(--roova-ink);
+	cursor: pointer;
+}
+
+.roova-cr__loc-go {
+	padding: 10px 14px;
+	border: 1px solid var(--roova-deep);
+	border-radius: 8px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font: inherit;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.roova-cr__loc-go[hidden] {
+	display: none;
+}
+
+.roova-cr__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 24px;
+}
+
+.roova-cr__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 9px 15px;
+	border: 1px solid rgba(13, 58, 82, .18);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--roova-soft);
+	font-size: 13px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.roova-cr__chip:hover {
+	border-color: var(--roova-deep);
+	color: var(--roova-deep);
+}
+
+.roova-cr__chip[aria-pressed="true"] {
+	border-color: var(--roova-deep);
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-cr__chip-count {
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--roova-cream);
+	color: var(--roova-soft);
+	font-size: 11.5px;
+}
+
+.roova-cr__chip[aria-pressed="true"] .roova-cr__chip-count {
+	background: rgba(251, 248, 243, .18);
+	color: var(--roova-cream);
+}
+
+.roova-cr__list {
+	margin-top: 22px;
+	border-top: 1px solid var(--roova-cr-line);
+}
+
+.roova-cr__role {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 24px;
+	padding: 22px 4px;
+	border-bottom: 1px solid var(--roova-cr-divider);
+	transition: background .25s ease;
+}
+
+.roova-cr__role[hidden] {
+	display: none;
+}
+
+.roova-cr__role:hover {
+	background: var(--roova-cr-warm);
+}
+
+.roova-cr__role-info {
+	min-width: 0;
+}
+
+.roova-cr__role-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px;
+}
+
+.roova-cr__role-head h3 {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-weight: 500;
+	font-size: 21px;
+	letter-spacing: -.01em;
+}
+
+.roova-cr__role-head h3 a {
+	color: var(--roova-deep);
+	text-decoration: none;
+}
+
+.roova-cr__role-head h3 a:hover {
+	color: var(--roova-cr-gold-dark);
+}
+
+.roova-cr__team {
+	font-size: 11px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--roova-cr-gold-dark);
+}
+
+.roova-cr__summary {
+	margin: 8px 0 0;
+	max-width: 70ch;
+	font-size: 13.5px;
+	line-height: 1.65;
+	color: var(--roova-soft);
+}
+
+.roova-cr__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin-top: 10px;
+	font-size: 12.5px;
+	color: var(--roova-soft);
+}
+
+.roova-cr__meta > span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.roova-cr__meta svg {
+	flex: none;
+	color: var(--roova-gold);
+}
+
+.roova-cr__role-actions {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.roova-cr__share-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--roova-cr-field);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--roova-deep);
+	cursor: pointer;
+	transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.roova-cr__share-btn[hidden] {
+	display: none;
+}
+
+.roova-cr__share-btn:hover,
+.roova-cr__share-btn[aria-expanded="true"] {
+	border-color: var(--roova-deep);
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-cr__apply {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 20px;
+	border-radius: 8px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background .25s ease;
+}
+
+.roova-cr__apply:hover {
+	background: var(--roova-cr-navy-hover);
+	color: var(--roova-cream);
+}
+
+/* The share menu under a row. */
+.roova-cr__share-menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 30;
+	width: 232px;
+	padding: 8px;
+	border: 1px solid var(--roova-cr-line);
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 24px 48px -20px rgba(8, 38, 53, .45);
+	animation: roova-cr-pop .25s var(--roova-ease) both;
+}
+
+.roova-cr__share-menu[hidden] {
+	display: none;
+}
+
+.roova-cr__share-head {
+	padding: 6px 10px 8px;
+	font-size: 10.5px;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--roova-soft);
+}
+
+.roova-cr__share-menu > a,
+.roova-cr__share-menu > button {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	width: 100%;
+	padding: 9px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	font: inherit;
+	font-size: 13.5px;
+	color: var(--roova-ink);
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.roova-cr__share-menu > button[hidden] {
+	display: none;
+}
+
+.roova-cr__share-menu > a:hover,
+.roova-cr__share-menu > button:hover {
+	background: var(--roova-cream);
+	color: var(--roova-deep);
+}
+
+.roova-cr__share-menu svg {
+	flex: none;
+	color: var(--roova-gold);
+}
+
+.roova-cr__copy-idle,
+.roova-cr__copy-done {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+}
+
+.roova-cr__copy-idle[hidden],
+.roova-cr__copy-done[hidden] {
+	display: none;
+}
+
+/* Empty state. */
+.roova-cr__empty {
+	padding: 44px 24px;
+	border-bottom: 1px solid var(--roova-cr-divider);
+	text-align: center;
+	font-size: 14px;
+	color: var(--roova-soft);
+}
+
+.roova-cr__empty[hidden] {
+	display: none;
+}
+
+.roova-cr__empty p {
+	margin: 8px 0 0;
+}
+
+.roova-cr__empty .roova-cr__empty-title {
+	margin: 0;
+	font-family: var(--roova-font-display);
+	font-size: 22px;
+	color: var(--roova-deep);
+}
+
+.roova-cr__clear {
+	display: inline-block;
+	margin-top: 18px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--roova-deep);
+	text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- Steps */
+
+.roova-cr__steps {
+	margin-top: 88px;
+}
+
+.roova-cr__step-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0 32px;
+	margin: 30px 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--roova-cr-line);
+}
+
+.roova-cr__step-grid li {
+	padding: 24px 0;
+}
+
+.roova-cr__step-num {
+	font-family: var(--roova-font-display);
+	font-size: 22px;
+	color: var(--roova-gold);
+}
+
+.roova-cr__step-grid strong {
+	display: block;
+	margin-top: 10px;
+	font-size: 15.5px;
+	font-weight: 500;
+	color: var(--roova-ink);
+}
+
+.roova-cr__step-grid p {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+.roova-cr__content {
+	margin-top: 72px;
+}
+
+/* ---------------------------------------------------------------- Popup */
+
+.roova-cr__overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(4, 22, 32, .6);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+	animation: roova-cr-fade .3s ease both;
+}
+
+.roova-cr__overlay[hidden] {
+	display: none;
+}
+
+.roova-cr__dialog {
+	position: relative;
+	width: 100%;
+	max-width: 980px;
+	max-height: calc(100vh - 48px);
+	max-height: calc(100dvh - 48px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 40px 80px -30px rgba(4, 22, 32, .7);
+	animation: roova-cr-pop .45s var(--roova-ease) both;
+}
+
+.roova-cr__close {
+	position: absolute;
+	top: 16px;
+	right: 16px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: var(--roova-cream);
+	color: var(--roova-deep);
+}
+
+.roova-cr__close:hover {
+	background: #efe8dc;
+	color: var(--roova-deep);
+}
+
+.roova-cr__modal {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.roova-cr__job-col {
+	padding: 38px 36px 36px;
+	background: var(--roova-cream);
+	border-right: 1px solid var(--roova-hairline);
+}
+
+.roova-cr__job[hidden] {
+	display: none;
+}
+
+.roova-cr__pill {
+	display: inline-flex;
+	padding: 6px 12px;
+	border: 1px solid rgba(138, 95, 36, .3);
+	border-radius: 999px;
+	background: #fff;
+	font-size: 11px;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--roova-cr-gold-dark);
+}
+
+.roova-cr__job h2 {
+	margin: 16px 0 0;
+	padding-right: 30px;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 32px;
+	line-height: 1.1;
+	letter-spacing: -.02em;
+	color: var(--roova-deep);
+	text-wrap: balance;
+}
+
+.roova-cr__job .roova-cr__meta {
+	gap: 6px 16px;
+	margin-top: 14px;
+}
+
+.roova-cr__share-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 18px;
+}
+
+.roova-cr__share-row > span:first-child {
+	margin-right: 4px;
+	font-size: 12px;
+	color: var(--roova-soft);
+}
+
+.roova-cr__share-row > a,
+.roova-cr__share-row > button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid rgba(13, 58, 82, .14);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--roova-deep);
+	cursor: pointer;
+	transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.roova-cr__share-row > button[hidden] {
+	display: none;
+}
+
+.roova-cr__share-row > a:hover,
+.roova-cr__share-row > button:hover {
+	border-color: var(--roova-deep);
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+}
+
+.roova-cr__copied {
+	font-size: 12px;
+	color: var(--roova-cr-ok);
+}
+
+.roova-cr__desc p {
+	margin: 22px 0 0;
+	font-size: 14.5px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+	text-wrap: pretty;
+}
+
+.roova-cr__desc p + p {
+	margin-top: 12px;
+}
+
+.roova-cr__form-col {
+	padding: 38px 36px 34px;
+}
+
+.roova-cr__form-col [hidden] {
+	display: none;
+}
+
+.roova-cr__form-title {
+	margin: 0;
+	padding-right: 40px;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 24px;
+	color: var(--roova-deep);
+}
+
+.roova-cr__form-note {
+	margin: 6px 0 0;
+	font-size: 13px;
+	line-height: 1.6;
+	color: var(--roova-soft);
+}
+
+.roova-cr__form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	margin: 20px 0 0;
+}
+
+.roova-cr__form-error {
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 8px;
+	background: rgba(163, 50, 42, .08);
+	font-size: 13px;
+	color: var(--roova-cr-error);
+}
+
+/* Off-screen, not display:none — some bots skip hidden fields. */
+.roova-cr__hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.roova-cr__field {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	min-width: 0;
+}
+
+.roova-cr__label {
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--roova-ink);
+}
+
+.roova-cr__optional {
+	font-weight: 400;
+	color: var(--roova-soft);
+}
+
+.roova-cr__field input[type="text"],
+.roova-cr__field input[type="email"],
+.roova-cr__field input[type="tel"],
+.roova-cr__field textarea {
+	min-width: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--roova-cr-field);
+	border-radius: 8px;
+	background: #fff;
+	font: inherit;
+	font-size: 14.5px;
+	color: var(--roova-ink);
+}
+
+.roova-cr__field textarea {
+	line-height: 1.6;
+	resize: vertical;
+}
+
+.roova-cr__field input[aria-invalid="true"] {
+	border-color: var(--roova-cr-error);
+}
+
+.roova-cr__pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 15px;
+}
+
+.roova-cr__drop {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 13px 16px;
+	border: 1px dashed rgba(13, 58, 82, .3);
+	border-radius: 8px;
+	background: var(--roova-cr-warm);
+	cursor: pointer;
+}
+
+.roova-cr__drop:focus-within {
+	outline: 2px solid var(--roova-gold);
+	outline-offset: 1px;
+}
+
+.roova-cr__drop.is-invalid {
+	border-color: var(--roova-cr-error);
+}
+
+.roova-cr__drop > svg {
+	flex: none;
+	color: var(--roova-gold);
+}
+
+.roova-cr__drop-text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.roova-cr__drop-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 14px;
+	color: var(--roova-ink);
+}
+
+.roova-cr__drop-hint {
+	font-size: 12px;
+	color: var(--roova-soft);
+}
+
+.roova-cr__drop input[type="file"] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	overflow: hidden;
+}
+
+.roova-cr__consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: var(--roova-soft);
+	cursor: pointer;
+}
+
+.roova-cr__consent input {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	margin: 2px 0 0;
+	accent-color: var(--roova-deep);
+}
+
+.roova-cr__error {
+	font-size: 12px;
+	color: var(--roova-cr-error);
+}
+
+.roova-cr__submit {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	margin-top: 2px;
+	padding: 15px 22px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--roova-deep);
+	color: var(--roova-cream);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background .25s ease;
+}
+
+.roova-cr__submit:hover {
+	background: var(--roova-cr-navy-hover);
+}
+
+.roova-cr__submit[disabled] {
+	opacity: .7;
+	cursor: progress;
+}
+
+.roova-cr__done {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	padding-top: 20px;
+	animation: roova-cr-rise .5s var(--roova-ease) both;
+}
+
+.roova-cr__done-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--roova-cr-ok-bg);
+	color: var(--roova-cr-ok);
+}
+
+.roova-cr__done h3 {
+	margin: 0;
+	padding-right: 40px;
+	font-family: var(--roova-font-display);
+	font-weight: 400;
+	font-size: 26px;
+	color: var(--roova-deep);
+}
+
+.roova-cr__done p {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.7;
+	color: var(--roova-soft);
+}
+
+.roova-cr__done strong {
+	font-weight: 500;
+	color: var(--roova-ink);
+}
+
+.roova-cr__back {
+	margin-top: 6px;
+	padding: 12px 20px;
+	border: 1px solid rgba(13, 58, 82, .28);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 14px;
+	color: var(--roova-deep);
+	text-decoration: none;
+}
+
+.roova-cr__back:hover {
+	border-color: var(--roova-deep);
+	color: var(--roova-deep);
+}
+
+/* ----------------------------------------------------------- Responsive */
+
+@media (max-width: 960px) {
+	.roova-cr__hero,
+	.roova-cr__modal,
+	.roova-cr__role {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.roova-cr__hero-copy {
+		max-width: none;
+		margin-left: 0;
+	}
+
+	.roova-cr__hero-media {
+		min-height: 280px;
+	}
+
+	.roova-cr__hero h1 {
+		font-size: 38px;
+	}
+
+	.roova-cr__perk-grid,
+	.roova-cr__step-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.roova-cr__role {
+		gap: 14px;
+	}
+
+	.roova-cr__job-col {
+		border-right: 0;
+		border-bottom: 1px solid var(--roova-cr-divider);
+	}
+
+	/* Stacked, the menu opens from the share button on the left. */
+	.roova-cr__share-menu {
+		right: auto;
+		left: 0;
+	}
+}
+
+@media (max-width: 600px) {
+	.roova-cr__inner {
+		padding-left: 22px;
+		padding-right: 22px;
+	}
+
+	.roova-cr__hero-copy {
+		padding: 56px 22px;
+	}
+
+	.roova-cr__perk-grid,
+	.roova-cr__step-grid,
+	.roova-cr__pair {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.roova-cr__overlay {
+		padding: 12px;
+	}
+
+	.roova-cr__dialog {
+		max-height: calc(100vh - 24px);
+		max-height: calc(100dvh - 24px);
+	}
+
+	.roova-cr__job-col,
+	.roova-cr__form-col {
+		padding: 26px 22px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.roova-cr *,
+	.roova-cr__overlay,
+	.roova-cr__dialog {
+		animation: none !important;
+		transition: none !important;
+	}
+}

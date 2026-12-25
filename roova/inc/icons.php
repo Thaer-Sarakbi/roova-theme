@@ -168,6 +168,19 @@ function roova_icon_library() {
 		'no-fees'       => array( __( 'No booking fees', 'roova' ), '<path d="M5 3v18l2-1.2 2 1.2 2-1.2 2 1.2 2-1.2 2 1.2V3l-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2z"/><path d="M9 9h6M9 13h4"/>' ),
 		'instant'       => array( __( 'Instant confirmation', 'roova' ), '<path d="M13 2L4 13h7l-1 9 9-11h-7l1-9z"/>' ),
 		'support'       => array( __( 'Support', 'roova' ), '<path d="M3 12a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/><path d="M3 12v5a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3"/><path d="M21 17v1a4 4 0 0 1-4 4h-4"/>' ),
+
+		// The Join us page (inc/careers.php).
+		'trending-up'    => array( __( 'Growth', 'roova' ), '<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>' ),
+		'graduation-cap' => array( __( 'Training', 'roova' ), '<path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>' ),
+		'utensils'       => array( __( 'Meals', 'roova' ), '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>' ),
+		'award'          => array( __( 'Recognition', 'roova' ), '<path d="M15.48 12.89l1.51 8.53a.5.5 0 0 1-.81.47l-3.58-2.69a1 1 0 0 0-1.2 0l-3.59 2.69a.5.5 0 0 1-.81-.47l1.51-8.53"/><circle cx="12" cy="8" r="6"/>' ),
+		'sun-moon'       => array( __( 'Shift', 'roova' ), '<path d="M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>' ),
+		'share-2'        => array( __( 'Share', 'roova' ), '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>' ),
+		'share'          => array( __( 'More ways to share', 'roova' ), '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>' ),
+		'arrow-down'     => array( __( 'Down', 'roova' ), '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>' ),
+		'send'           => array( __( 'Send', 'roova' ), '<path d="M22 2l-7 20-4-9-9-4z"/><path d="M22 2L11 13"/>' ),
+		'upload'         => array( __( 'Upload', 'roova' ), '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>' ),
+		'link'           => array( __( 'Link', 'roova' ), '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' ),
 	);
 
 	/**

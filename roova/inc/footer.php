@@ -97,6 +97,9 @@ function roova_footer_fallback_links( $location ) {
 			if ( roova_about_page_id() ) {
 				$links[] = array( __( 'About us', 'roova' ), roova_about_url() );
 			}
+			if ( function_exists( 'roova_careers_page_id' ) && roova_careers_page_id() ) {
+				$links[] = array( __( 'Careers', 'roova' ), roova_careers_url() );
+			}
 			if ( roova_contact_page_id() ) {
 				$links[] = array( __( 'Contact us', 'roova' ), roova_contact_url() );
 			}

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ROOVA_VERSION', '1.18.1' );
+define( 'ROOVA_VERSION', '1.19.0' );
 define( 'ROOVA_DIR', trailingslashit( get_template_directory() ) );
 define( 'ROOVA_URI', trailingslashit( get_template_directory_uri() ) );
 
@@ -47,6 +47,14 @@ roova_require( 'inc/verification.php' );
 roova_require( 'inc/contact.php' );
 roova_require( 'inc/about.php' );
 roova_require( 'inc/footer.php' );
+
+// Join us: roles and the applications sent for them. It reads the About
+// page's list parsers (roova_about_services(), roova_about_why()), so it loads
+// after inc/about.php; nothing in it needs WooCommerce.
+roova_require( 'inc/careers.php' );
+if ( is_admin() ) {
+	roova_require( 'inc/admin/careers-admin.php' );
+}
 
 if ( roova_has_woocommerce() ) {
 	roova_require( 'inc/attributes.php' );

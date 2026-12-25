@@ -582,6 +582,9 @@ function roova_about_cta() {
 			<?php if ( $has_contact ) : ?>
 				<a class="roova-btn roova-btn--ghost" href="<?php echo esc_url( roova_contact_url() ); ?>"><?php esc_html_e( 'Contact us', 'roova' ); ?></a>
 			<?php endif; ?>
+			<?php if ( function_exists( 'roova_careers_page_id' ) && roova_careers_page_id() ) : ?>
+				<a class="roova-btn roova-btn--ghost" href="<?php echo esc_url( roova_careers_url() ); ?>"><?php esc_html_e( 'Join us', 'roova' ); ?></a>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php

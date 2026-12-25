@@ -22,7 +22,7 @@ msgstr ""
 msgid "Back to the homepage"
 msgstr ""
 
-#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-about.php:29 template-contact.php:33 template-destination.php:53 template-signin.php:30 template-signup.php:33 view-order.php:45
+#: account.php:34 checkout.php:44 header.php:27 order-received.php:85 template-about.php:29 template-careers.php:31 template-contact.php:33 template-destination.php:53 template-signin.php:30 template-signup.php:33 view-order.php:45
 msgid "Skip to content"
 msgstr ""
 
@@ -78,19 +78,19 @@ msgstr ""
 msgid "Explore our destinations"
 msgstr ""
 
-#: functions.php:128
+#: functions.php:136
 msgid "Roova needs WooCommerce."
 msgstr ""
 
-#: functions.php:131
+#: functions.php:139
 msgid "Hotels, rooms, bookings and checkout all run on WooCommerce. %s to finish setting up the theme."
 msgstr ""
 
-#: functions.php:132
+#: functions.php:140
 msgid "Install WooCommerce"
 msgstr ""
 
-#: header.php:54 inc/contact.php:508 inc/setup.php:43 inc/template-tags.php:1222
+#: header.php:54 inc/contact.php:512 inc/setup.php:43 inc/template-tags.php:1222
 msgid "Primary menu"
 msgstr ""
 
@@ -98,7 +98,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: header.php:94 inc/contact.php:528 inc/template-tags.php:1242
+#: header.php:94 inc/contact.php:532 inc/template-tags.php:1242
 msgid "Menu"
 msgstr ""
 
@@ -142,7 +142,7 @@ msgstr ""
 msgid "Order %s — your voucher is below."
 msgstr ""
 
-#: order-received.php:95 inc/footer.php:114 woocommerce/checkout/thankyou.php:29
+#: order-received.php:95 inc/footer.php:117 woocommerce/checkout/thankyou.php:29
 msgid "My bookings"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 msgid "Photo %1$d of %2$d"
 msgstr ""
 
-#: single-hotel.php:165 inc/avani.php:32
+#: single-hotel.php:165 inc/avani.php:32 inc/admin/careers-admin.php:89
 msgid "Description"
 msgstr ""
 
@@ -286,7 +286,7 @@ msgstr ""
 msgid "Welcome back"
 msgstr ""
 
-#: template-signin.php:43 template-signin.php:104 template-signup.php:89 template-signup.php:202 inc/auth.php:36 inc/auth.php:890 inc/footer.php:109 inc/reviews.php:1153
+#: template-signin.php:43 template-signin.php:104 template-signup.php:89 template-signup.php:202 inc/auth.php:36 inc/auth.php:890 inc/footer.php:112 inc/reviews.php:1153
 msgid "Sign in"
 msgstr ""
 
@@ -406,7 +406,7 @@ msgstr ""
 msgid "I agree to the %1$s and %2$s."
 msgstr ""
 
-#: template-signup.php:195 inc/footer.php:111
+#: template-signup.php:195 inc/footer.php:114
 msgid "Create account"
 msgstr ""
 
@@ -582,8 +582,12 @@ msgstr ""
 msgid "Find a hotel"
 msgstr ""
 
-#: inc/about.php:583 inc/contact.php:70 inc/contact.php:565 inc/footer.php:101
+#: inc/about.php:583 inc/contact.php:70 inc/contact.php:569 inc/footer.php:104
 msgid "Contact us"
+msgstr ""
+
+#: inc/about.php:586 inc/careers.php:454
+msgid "Join us"
 msgstr ""
 
 #: inc/account-tabs.php:42 inc/icons.php:130
@@ -910,11 +914,11 @@ msgstr ""
 msgid "Likes"
 msgstr ""
 
-#: inc/account.php:218 inc/footer.php:119 inc/admin/cashback-settings.php:33 inc/admin/cashback-settings.php:85
+#: inc/account.php:218 inc/footer.php:122 inc/admin/cashback-settings.php:33 inc/admin/cashback-settings.php:85
 msgid "Cashback rewards"
 msgstr ""
 
-#: inc/account.php:458 inc/checkout.php:618
+#: inc/account.php:458 inc/careers.php:941 inc/checkout.php:618
 msgid "%1$s — %2$s"
 msgstr ""
 
@@ -1100,7 +1104,7 @@ msgstr ""
 msgid "Sold out"
 msgstr ""
 
-#: inc/assets.php:461 inc/avani.php:344 inc/icons.php:113 inc/template-tags.php:1121
+#: inc/assets.php:461 inc/avani.php:345 inc/careers.php:1655 inc/icons.php:113 inc/template-tags.php:1121
 msgid "Close"
 msgstr ""
 
@@ -1252,7 +1256,7 @@ msgstr ""
 msgid "Button text"
 msgstr ""
 
-#: inc/avani.php:45 inc/avani.php:47 inc/avani.php:340
+#: inc/avani.php:45 inc/avani.php:47 inc/avani.php:341
 msgid "View resort"
 msgstr ""
 
@@ -1272,8 +1276,482 @@ msgstr ""
 msgid "Overwater villas and infinity pool at %s"
 msgstr ""
 
-#: inc/avani.php:331
+#: inc/avani.php:332
 msgid "Overwater villa at %s"
+msgstr ""
+
+#: inc/careers.php:37
+msgid "Day shift"
+msgstr ""
+
+#: inc/careers.php:38
+msgid "Night shift"
+msgstr ""
+
+#: inc/careers.php:39
+msgid "Office hours"
+msgstr ""
+
+#: inc/careers.php:61
+msgid "Full-time"
+msgstr ""
+
+#: inc/careers.php:129
+msgid "All teams"
+msgstr ""
+
+#: inc/careers.php:176
+msgid "We're hiring: %1$s in %2$s at %3$s."
+msgstr ""
+
+#: inc/careers.php:179
+msgid "We're hiring: %1$s at %2$s."
+msgstr ""
+
+#: inc/careers.php:200 inc/contact.php:277
+msgid "WhatsApp"
+msgstr ""
+
+#: inc/careers.php:205 inc/contact.php:413
+msgid "Facebook"
+msgstr ""
+
+#: inc/careers.php:210 inc/contact.php:417
+msgid "LinkedIn"
+msgstr ""
+
+#: inc/careers.php:215 inc/contact.php:414
+msgid "X"
+msgstr ""
+
+#: inc/careers.php:220
+msgid "Telegram"
+msgstr ""
+
+#: inc/careers.php:225 inc/careers.php:1713 inc/contact.php:289 inc/admin/careers-admin.php:230 inc/admin/careers-admin.php:367
+msgid "Email"
+msgstr ""
+
+#: inc/careers.php:227 inc/order.php:263
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: inc/careers.php:259
+msgid "Please enter your name."
+msgstr ""
+
+#: inc/careers.php:260
+msgid "Please enter a valid email."
+msgstr ""
+
+#: inc/careers.php:261
+msgid "Please attach your CV."
+msgstr ""
+
+#: inc/careers.php:262
+msgid "Please attach a PDF or Word file."
+msgstr ""
+
+#: inc/careers.php:263
+msgid "Your CV must be 5 MB or smaller."
+msgstr ""
+
+#: inc/careers.php:264
+msgid "Please agree so we can consider your application."
+msgstr ""
+
+#: inc/careers.php:265
+msgid "This role is no longer open."
+msgstr ""
+
+#: inc/careers.php:266
+msgid "We have had several applications from this connection. Please try again in an hour."
+msgstr ""
+
+#: inc/careers.php:267
+msgid "We could not save your application. Please try again."
+msgstr ""
+
+#: inc/careers.php:350
+msgid "Build your career in hospitality with us"
+msgstr ""
+
+#: inc/careers.php:351
+msgid "Roova Holidays runs hotels across Selangor, Kuala Lumpur and beyond. We are hiring friendly, reliable people to work at our hotels and in our office. Find a job that suits you and apply in a few minutes."
+msgstr ""
+
+#: inc/careers.php:352
+msgid "What you get when you join"
+msgstr ""
+
+#: inc/careers.php:354
+msgid "bed-double | Staff stays | Special rates for you and your family at every Roova hotel, so you know what our guests experience."
+msgstr ""
+
+#: inc/careers.php:355
+msgid "trending-up | Grow with the group | Move between hotels and teams across ARK DE GLORY Hotels Group as you build your career."
+msgstr ""
+
+#: inc/careers.php:356
+msgid "graduation-cap | Training from day one | On-the-job training for every new joiner, plus courses in guest service, languages and leadership."
+msgstr ""
+
+#: inc/careers.php:357
+msgid "utensils | Meals on shift | Staff meals during your shift at our hotels, and a team that eats together."
+msgstr ""
+
+#: inc/careers.php:358
+msgid "award | Recognition | Guest compliments are shared and rewarded. Great service gets noticed here."
+msgstr ""
+
+#: inc/careers.php:360
+msgid "Find your place at Roova"
+msgstr ""
+
+#: inc/careers.php:361
+msgid "Four steps, no surprises"
+msgstr ""
+
+#: inc/careers.php:363
+msgid "Apply | Send your details and CV. It takes about five minutes."
+msgstr ""
+
+#: inc/careers.php:364
+msgid "First chat | A short call with our people team to get to know you and answer your questions."
+msgstr ""
+
+#: inc/careers.php:365
+msgid "Meet the team | Visit the hotel or HQ and meet the manager you'd work with. For some roles, a short task."
+msgstr ""
+
+#: inc/careers.php:366
+msgid "Offer | We aim to give you a decision within two weeks of your first chat."
+msgstr ""
+
+#: inc/careers.php:369
+msgid "I agree that Roova Holidays may keep my details for 12 months to consider me for this and future roles."
+msgstr ""
+
+#: inc/careers.php:581 inc/careers.php:584
+msgid "Jobs"
+msgstr ""
+
+#: inc/careers.php:582 inc/admin/careers-admin.php:229 inc/admin/careers-admin.php:366
+msgid "Job"
+msgstr ""
+
+#: inc/careers.php:583 inc/footer.php:101
+msgid "Careers"
+msgstr ""
+
+#: inc/careers.php:585 inc/careers.php:586
+msgid "Add job"
+msgstr ""
+
+#: inc/careers.php:587
+msgid "Edit job"
+msgstr ""
+
+#: inc/careers.php:588
+msgid "New job"
+msgstr ""
+
+#: inc/careers.php:589
+msgid "View job"
+msgstr ""
+
+#: inc/careers.php:590
+msgid "Search jobs"
+msgstr ""
+
+#: inc/careers.php:591
+msgid "No jobs yet."
+msgstr ""
+
+#: inc/careers.php:592
+msgid "No jobs in the bin."
+msgstr ""
+
+#: inc/careers.php:611 inc/careers.php:613
+msgid "Categories"
+msgstr ""
+
+#: inc/careers.php:612 inc/admin/amenity-icons.php:423 inc/admin/amenity-icons.php:520 inc/admin/amenity-icons.php:646 inc/admin/careers-admin.php:67
+msgid "Category"
+msgstr ""
+
+#: inc/careers.php:614
+msgid "Add category"
+msgstr ""
+
+#: inc/careers.php:615
+msgid "Edit category"
+msgstr ""
+
+#: inc/careers.php:616
+msgid "Search categories"
+msgstr ""
+
+#: inc/careers.php:617
+msgid "No categories yet."
+msgstr ""
+
+#: inc/careers.php:632 inc/careers.php:634 inc/admin/careers-admin.php:165
+msgid "Applications"
+msgstr ""
+
+#: inc/careers.php:633 inc/careers.php:635 inc/admin/careers-admin.php:349
+msgid "Application"
+msgstr ""
+
+#: inc/careers.php:636
+msgid "Search applications"
+msgstr ""
+
+#: inc/careers.php:637
+msgid "No applications yet."
+msgstr ""
+
+#: inc/careers.php:672
+msgid "Front office"
+msgstr ""
+
+#: inc/careers.php:672
+msgid "Housekeeping"
+msgstr ""
+
+#: inc/careers.php:672
+msgid "Sales & marketing"
+msgstr ""
+
+#: inc/careers.php:672
+msgid "Technology"
+msgstr ""
+
+#: inc/careers.php:998
+msgid "New application for %s."
+msgstr ""
+
+#: inc/careers.php:1001
+msgid "Name: %s"
+msgstr ""
+
+#: inc/careers.php:1003
+msgid "Email: %s"
+msgstr ""
+
+#: inc/careers.php:1005
+msgid "Phone: %s"
+msgstr ""
+
+#: inc/careers.php:1009 inc/careers.php:1737 inc/admin/careers-admin.php:381
+msgid "Why Roova?"
+msgstr ""
+
+#: inc/careers.php:1013
+msgid "The CV is attached. Every application is under Careers → Applications:"
+msgstr ""
+
+#: inc/careers.php:1019
+msgid "Job application: %1$s — %2$s"
+msgstr ""
+
+#: inc/careers.php:1028 inc/verification.php:259 woocommerce/emails/roova-review-us.php:41 woocommerce/emails/plain/roova-review-us.php:25
+msgid "Hi %s,"
+msgstr ""
+
+#: inc/careers.php:1031
+msgid "Thank you for applying for %1$s at %2$s. Your application is with our people team."
+msgstr ""
+
+#: inc/careers.php:1033 inc/careers.php:1648
+msgid "We reply to every application within %d working day."
+msgid_plural "We reply to every application within %d working days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/careers.php:1041
+msgid "We received your application: %1$s"
+msgstr ""
+
+#: inc/careers.php:1372
+msgid "Join us · Careers"
+msgstr ""
+
+#: inc/careers.php:1378
+msgid "See open roles"
+msgstr ""
+
+#: inc/careers.php:1382
+msgid "hotel"
+msgid_plural "hotels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/careers.php:1385
+msgid "area"
+msgid_plural "areas"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/careers.php:1387
+msgid "open role"
+msgid_plural "open roles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/careers.php:1388
+msgid "front desks to staff"
+msgstr ""
+
+#: inc/careers.php:1418
+msgid "Why Roova"
+msgstr ""
+
+#: inc/careers.php:1445
+msgid "Share %s job"
+msgstr ""
+
+#: inc/careers.php:1447 inc/careers.php:1451
+msgid "Share this job"
+msgstr ""
+
+#: inc/careers.php:1459 inc/careers.php:1675
+msgid "Copy link"
+msgstr ""
+
+#: inc/careers.php:1460 inc/careers.php:1794
+msgid "Link copied"
+msgstr ""
+
+#: inc/careers.php:1463
+msgid "More options"
+msgstr ""
+
+#: inc/careers.php:1488
+msgid "Open roles"
+msgstr ""
+
+#: inc/careers.php:1494 inc/icons.php:108 inc/reviews.php:43 inc/template-tags.php:915 inc/template-tags.php:978 inc/admin/careers-admin.php:96 inc/admin/careers-admin.php:163 inc/admin/metabox-hotel-details.php:108
+msgid "Location"
+msgstr ""
+
+#: inc/careers.php:1496
+msgid "All locations"
+msgstr ""
+
+#: inc/careers.php:1505 inc/admin/bookings-page.php:358
+msgid "Show"
+msgstr ""
+
+#: inc/careers.php:1511
+msgid "Filter by team"
+msgstr ""
+
+#: inc/careers.php:1546
+msgid "Apply for %1$s, %2$s"
+msgstr ""
+
+#: inc/careers.php:1546
+msgid "Apply for %s"
+msgstr ""
+
+#: inc/careers.php:1547 inc/template-tags.php:1305 woocommerce/checkout/form-coupon.php:33 woocommerce/checkout/form-coupon.php:34
+msgid "Apply"
+msgstr ""
+
+#: inc/careers.php:1555
+msgid "No open roles here right now"
+msgstr ""
+
+#: inc/careers.php:1556
+msgid "Try another team or location."
+msgstr ""
+
+#: inc/careers.php:1557
+msgid "Clear filters"
+msgstr ""
+
+#: inc/careers.php:1559
+msgid "No open roles right now"
+msgstr ""
+
+#: inc/careers.php:1560
+msgid "Please check back soon."
+msgstr ""
+
+#: inc/careers.php:1578
+msgid "How we hire"
+msgstr ""
+
+#: inc/careers.php:1668 inc/icons.php:178
+msgid "Share"
+msgstr ""
+
+#: inc/careers.php:1671
+msgid "Share by email"
+msgstr ""
+
+#: inc/careers.php:1671
+msgid "Share on %s"
+msgstr ""
+
+#: inc/careers.php:1675
+msgid "Copy link to this job"
+msgstr ""
+
+#: inc/careers.php:1692
+msgid "Apply for this role"
+msgstr ""
+
+#: inc/careers.php:1702
+msgid "Website"
+msgstr ""
+
+#: inc/careers.php:1706 inc/order.php:341
+msgid "Full name"
+msgstr ""
+
+#: inc/careers.php:1718 inc/admin/careers-admin.php:231 inc/admin/careers-admin.php:368
+msgid "Phone"
+msgstr ""
+
+#: inc/careers.php:1724
+msgid "CV or résumé"
+msgstr ""
+
+#: inc/careers.php:1728
+msgid "Choose a file"
+msgstr ""
+
+#: inc/careers.php:1729
+msgid "PDF or Word, up to 5 MB"
+msgstr ""
+
+#: inc/careers.php:1737 woocommerce/checkout/form-shipping.php:53
+msgid "(optional)"
+msgstr ""
+
+#: inc/careers.php:1750
+msgid "Send application"
+msgstr ""
+
+#: inc/careers.php:1760
+msgid "Thanks, %s — we've got it"
+msgstr ""
+
+#: inc/careers.php:1767
+msgid "Your application for %1$s is with our people team. We'll reply to %2$s within %3$d working day."
+msgid_plural "Your application for %1$s is with our people team. We'll reply to %2$s within %3$d working days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/careers.php:1774
+msgid "Back to open roles"
+msgstr ""
+
+#: inc/careers.php:1795
+msgid "Sending…"
 msgstr ""
 
 #: inc/cashback.php:260 inc/cashback.php:266 inc/admin/cashback-settings.php:48
@@ -1418,16 +1896,8 @@ msgstr ""
 msgid "Have your booking reference to hand."
 msgstr ""
 
-#: inc/contact.php:277
-msgid "WhatsApp"
-msgstr ""
-
 #: inc/contact.php:280 inc/customizer.php:455
 msgid "Best for a change to a stay that starts soon."
-msgstr ""
-
-#: inc/contact.php:289
-msgid "Email"
 msgstr ""
 
 #: inc/contact.php:292 inc/customizer.php:457
@@ -1438,14 +1908,6 @@ msgstr ""
 msgid "Instagram"
 msgstr ""
 
-#: inc/contact.php:413
-msgid "Facebook"
-msgstr ""
-
-#: inc/contact.php:414
-msgid "X"
-msgstr ""
-
 #: inc/contact.php:415
 msgid "TikTok"
 msgstr ""
@@ -1454,60 +1916,56 @@ msgstr ""
 msgid "YouTube"
 msgstr ""
 
-#: inc/contact.php:417
-msgid "LinkedIn"
-msgstr ""
-
-#: inc/contact.php:496 inc/customizer.php:286 inc/template-tags.php:1210
+#: inc/contact.php:500 inc/customizer.php:286 inc/template-tags.php:1210
 msgid "Global hotel booking"
 msgstr ""
 
-#: inc/contact.php:553 inc/customizer.php:451
+#: inc/contact.php:557 inc/customizer.php:451
 msgid "Talk to a real person about your stay"
 msgstr ""
 
-#: inc/contact.php:554 inc/customizer.php:476
+#: inc/contact.php:558 inc/customizer.php:476
 msgid "Our reservations desk handles booking changes, invoices, cashback and anything a hotel has not sorted out for you."
 msgstr ""
 
-#: inc/contact.php:599
+#: inc/contact.php:603
 msgid "Opening hours:"
 msgstr ""
 
-#: inc/contact.php:605
+#: inc/contact.php:609
 msgctxt "opening hours"
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: inc/contact.php:719
+#: inc/contact.php:723
 msgid "Visit us"
 msgstr ""
 
-#: inc/contact.php:721
+#: inc/contact.php:725
 msgid "Where to find us"
 msgstr ""
 
-#: inc/contact.php:762
+#: inc/contact.php:766
 msgid "Address copied"
 msgstr ""
 
-#: inc/contact.php:765
+#: inc/contact.php:769
 msgid "Copy address"
 msgstr ""
 
-#: inc/contact.php:786 inc/contact.php:827 inc/destination.php:978 inc/template-tags.php:1010 inc/template-tags.php:1018
+#: inc/contact.php:790 inc/contact.php:831 inc/destination.php:978 inc/template-tags.php:1010 inc/template-tags.php:1018
 msgid "Open in Google Maps"
 msgstr ""
 
-#: inc/contact.php:790
+#: inc/contact.php:794
 msgid "%s on Google Maps"
 msgstr ""
 
-#: inc/contact.php:854
+#: inc/contact.php:858
 msgid "Follow %s"
 msgstr ""
 
-#: inc/contact.php:859
+#: inc/contact.php:863
 msgid "Deals, new destinations and the quickest answers to short questions."
 msgstr ""
 
@@ -1571,7 +2029,7 @@ msgstr ""
 msgid "Selangor · KL · Lumut · Port Dickson · Cameron Highlands"
 msgstr ""
 
-#: inc/customizer.php:56 inc/customizer.php:451 inc/customizer.php:604
+#: inc/customizer.php:56 inc/customizer.php:451 inc/customizer.php:604 inc/customizer.php:663
 msgid "Headline"
 msgstr ""
 
@@ -1963,7 +2421,7 @@ msgstr ""
 msgid "The \"About us\" page. Clear a field to leave that line off the page."
 msgstr ""
 
-#: inc/customizer.php:605
+#: inc/customizer.php:605 inc/customizer.php:664
 msgid "Introduction"
 msgstr ""
 
@@ -2007,7 +2465,7 @@ msgstr ""
 msgid "Reasons to book direct"
 msgstr ""
 
-#: inc/customizer.php:614
+#: inc/customizer.php:614 inc/customizer.php:670
 msgid "One per line, as \"Title | text\". They are numbered for you."
 msgstr ""
 
@@ -2047,87 +2505,151 @@ msgstr ""
 msgid "Leave empty to use the Roova mark that ships with the theme."
 msgstr ""
 
-#: inc/customizer.php:651
+#: inc/customizer.php:655
+msgid "Join us page"
+msgstr ""
+
+#: inc/customizer.php:657
+msgid "The careers page. Add and edit the jobs under Careers in the dashboard; applications arrive there too."
+msgstr ""
+
+#: inc/customizer.php:665
+msgid "Benefits heading"
+msgstr ""
+
+#: inc/customizer.php:667
+msgid "Benefits"
+msgstr ""
+
+#: inc/customizer.php:667
+msgid "One per line, as \"icon | Title | text\". Icons: %s"
+msgstr ""
+
+#: inc/customizer.php:668
+msgid "Open roles heading"
+msgstr ""
+
+#: inc/customizer.php:669
+msgid "Hiring steps heading"
+msgstr ""
+
+#: inc/customizer.php:670
+msgid "Hiring steps"
+msgstr ""
+
+#: inc/customizer.php:671
+msgid "Reply within (working days)"
+msgstr ""
+
+#: inc/customizer.php:671
+msgid "Shown above the form, after sending it, and in the email the applicant gets."
+msgstr ""
+
+#: inc/customizer.php:672
+msgid "Consent checkbox text"
+msgstr ""
+
+#: inc/customizer.php:672
+msgid "Applications are deleted automatically after 12 months, to match the stock wording."
+msgstr ""
+
+#: inc/customizer.php:673
+msgid "Send applications to"
+msgstr ""
+
+#: inc/customizer.php:673
+msgid "Each application is emailed here with the CV attached. Empty: the site's admin email."
+msgstr ""
+
+#: inc/customizer.php:702
+msgid "Team photo"
+msgstr ""
+
+#: inc/customizer.php:703
+msgid "Beside the headline, and the picture a shared job link previews with. Empty: the reception photo that ships with the theme."
+msgstr ""
+
+#: inc/customizer.php:710
 msgid "Social links"
 msgstr ""
 
-#: inc/customizer.php:653
+#: inc/customizer.php:712
 msgid "Full links to your own accounts. An empty one is left off the page rather than pointing at a profile that is not yours."
 msgstr ""
 
-#: inc/customizer.php:673 inc/footer.php:251 inc/setup.php:195
+#: inc/customizer.php:732 inc/footer.php:254 inc/setup.php:195
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:675
+#: inc/customizer.php:734
 msgid "The phone, WhatsApp and email under Guest support are set under Contact page, and the round icons under Social links. Column links live under Appearance > Menus: a column with no menu assigned shows the theme's own pages. Clear a field to hide its line; a legal link with no URL is hidden."
 msgstr ""
 
-#: inc/customizer.php:683
+#: inc/customizer.php:742
 msgid "Logo (in the cream tile)"
 msgstr ""
 
-#: inc/customizer.php:684
+#: inc/customizer.php:743
 msgid "A square mark works best. Empty uses the bundled R mark."
 msgstr ""
 
-#: inc/customizer.php:707 inc/flash-sale.php:36 inc/admin/metabox-hotel-details.php:82 inc/booking/class-roova-cart.php:608 inc/booking/class-roova-cart.php:840
+#: inc/customizer.php:766 inc/flash-sale.php:36 inc/admin/metabox-hotel-details.php:82 inc/booking/class-roova-cart.php:608 inc/booking/class-roova-cart.php:840
 msgid "Flash sale"
 msgstr ""
 
-#: inc/customizer.php:709
+#: inc/customizer.php:768
 msgid "The band under the homepage search box. Every hour it shows four double rooms (any room with \"Double\" in its name) from four hotels, for one night tonight at a fixed price. Clear a field to hide its line."
 msgstr ""
 
-#: inc/customizer.php:717
+#: inc/customizer.php:776
 msgid "Show the flash sale"
 msgstr ""
 
-#: inc/customizer.php:739
+#: inc/customizer.php:798
 msgid "Featured resort"
 msgstr ""
 
-#: inc/customizer.php:741
+#: inc/customizer.php:800
 msgid "The resort section under \"Our hotels\" on the homepage, and the small card in the bottom-left corner of every page. The card opens on every page load, except on the resort's own page, checkout, My account and the sign-in pages. Clear a field to hide its line."
 msgstr ""
 
-#: inc/customizer.php:744
+#: inc/customizer.php:803
 msgid "— Any hotel with \"AVANI\" in its name —"
 msgstr ""
 
-#: inc/customizer.php:756 inc/admin/cashback-settings.php:153 inc/admin/metabox-room-details.php:46 inc/admin/order-metabox.php:51 inc/booking/class-roova-cart.php:600 inc/booking/class-roova-cart.php:849 inc/products/register.php:17
+#: inc/customizer.php:815 inc/admin/cashback-settings.php:153 inc/admin/metabox-room-details.php:46 inc/admin/order-metabox.php:51 inc/booking/class-roova-cart.php:600 inc/booking/class-roova-cart.php:849 inc/products/register.php:17
 msgid "Hotel"
 msgstr ""
 
-#: inc/customizer.php:763
+#: inc/customizer.php:822
 msgid "Show the homepage section"
 msgstr ""
 
-#: inc/customizer.php:764
+#: inc/customizer.php:823
 msgid "Show the corner popup"
 msgstr ""
 
-#: inc/customizer.php:783
+#: inc/customizer.php:842
 msgid "Photo"
 msgstr ""
 
-#: inc/customizer.php:825 inc/products/register.php:164
+#: inc/customizer.php:884 inc/products/register.php:164
 msgid "Searching…"
 msgstr ""
 
-#: inc/customizer.php:826
+#: inc/customizer.php:885
 msgid "Address, pin and zoom updated below."
 msgstr ""
 
-#: inc/customizer.php:827 inc/products/register.php:166
+#: inc/customizer.php:886 inc/products/register.php:166
 msgid "Google Maps found nothing for that. Try the street address, or drag the pin instead."
 msgstr ""
 
-#: inc/customizer.php:828
+#: inc/customizer.php:887
 msgid "No address at that point — the pin was still moved."
 msgstr ""
 
-#: inc/customizer.php:829 inc/products/register.php:168
+#: inc/customizer.php:888 inc/products/register.php:168
 msgid "The map could not load. Check the Google Maps API key and that Maps JavaScript and Geocoding are enabled for it."
 msgstr ""
 
@@ -2385,7 +2907,7 @@ msgstr ""
 msgid "AVANI Resort"
 msgstr ""
 
-#: inc/footer.php:116 inc/admin/vip-settings.php:31 inc/admin/vip-user-profile.php:50
+#: inc/footer.php:119 inc/admin/vip-settings.php:31 inc/admin/vip-user-profile.php:50
 msgid "RoovaVIP"
 msgstr ""
 
@@ -2701,10 +3223,6 @@ msgstr ""
 msgid "Dates"
 msgstr ""
 
-#: inc/icons.php:108 inc/reviews.php:43 inc/template-tags.php:915 inc/template-tags.php:978 inc/admin/metabox-hotel-details.php:108
-msgid "Location"
-msgstr ""
-
 #: inc/icons.php:112
 msgid "Expand"
 msgstr ""
@@ -2757,7 +3275,7 @@ msgstr ""
 msgid "Check in"
 msgstr ""
 
-#: inc/icons.php:136
+#: inc/icons.php:136 inc/admin/careers-admin.php:263
 msgid "Download"
 msgstr ""
 
@@ -2849,7 +3367,47 @@ msgstr ""
 msgid "Instant confirmation"
 msgstr ""
 
-#: inc/icons.php:298
+#: inc/icons.php:173
+msgid "Growth"
+msgstr ""
+
+#: inc/icons.php:174
+msgid "Training"
+msgstr ""
+
+#: inc/icons.php:175
+msgid "Meals"
+msgstr ""
+
+#: inc/icons.php:176
+msgid "Recognition"
+msgstr ""
+
+#: inc/icons.php:177
+msgid "Shift"
+msgstr ""
+
+#: inc/icons.php:179
+msgid "More ways to share"
+msgstr ""
+
+#: inc/icons.php:180
+msgid "Down"
+msgstr ""
+
+#: inc/icons.php:181
+msgid "Send"
+msgstr ""
+
+#: inc/icons.php:182
+msgid "Upload"
+msgstr ""
+
+#: inc/icons.php:183
+msgid "Link"
+msgstr ""
+
+#: inc/icons.php:311
 msgid "%d star hotel"
 msgid_plural "%d star hotel"
 msgstr[0] ""
@@ -2885,20 +3443,12 @@ msgid_plural "%s nights"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/order.php:263
-msgid "%1$s at %2$s"
-msgstr ""
-
 #: inc/order.php:299 inc/admin/bookings-page.php:237 inc/booking/class-roova-cart.php:617 inc/booking/class-roova-cart.php:844
 msgid "Check out"
 msgstr ""
 
 #: inc/order.php:307 inc/booking/class-roova-cart.php:621 inc/booking/class-roova-cart.php:845
 msgid "Nights"
-msgstr ""
-
-#: inc/order.php:341
-msgid "Full name"
 msgstr ""
 
 #: inc/order.php:396
@@ -3381,10 +3931,6 @@ msgstr ""
 msgid "View your booking"
 msgstr ""
 
-#: inc/template-tags.php:1305 woocommerce/checkout/form-coupon.php:33 woocommerce/checkout/form-coupon.php:34
-msgid "Apply"
-msgstr ""
-
 #: inc/template-tags.php:1475
 msgid "Front desk [24 hours]"
 msgstr ""
@@ -3405,10 +3951,6 @@ msgstr ""
 
 #: inc/verification.php:252
 msgid "Confirm your email address for %s"
-msgstr ""
-
-#: inc/verification.php:259 woocommerce/emails/roova-review-us.php:41 woocommerce/emails/plain/roova-review-us.php:25
-msgid "Hi %s,"
 msgstr ""
 
 #: inc/verification.php:265
@@ -3631,10 +4173,6 @@ msgstr ""
 msgid "The town this landmark is in. The list is your own destinations, edited under Products → Attributes → Destination."
 msgstr ""
 
-#: inc/admin/amenity-icons.php:423 inc/admin/amenity-icons.php:520 inc/admin/amenity-icons.php:646
-msgid "Category"
-msgstr ""
-
 #: inc/admin/amenity-icons.php:425 inc/admin/amenity-icons.php:523
 msgid "What kind of place this is — a cafe, a shopping mall, a restaurant. The list is yours to edit under Products → Attributes → Landmark category."
 msgstr ""
@@ -3759,7 +4297,7 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: inc/admin/bookings-page.php:242
+#: inc/admin/bookings-page.php:242 inc/admin/careers-admin.php:351
 msgid "Actions"
 msgstr ""
 
@@ -3787,10 +4325,6 @@ msgstr ""
 msgid "»"
 msgstr ""
 
-#: inc/admin/bookings-page.php:358
-msgid "Show"
-msgstr ""
-
 #: inc/admin/bookings-page.php:365
 msgid "Create a hotel first."
 msgstr ""
@@ -3811,6 +4345,108 @@ msgstr[1] ""
 
 #: inc/admin/bookings-page.php:436
 msgid "Each cell shows how many rooms of that type are still free that night."
+msgstr ""
+
+#: inc/admin/careers-admin.php:41
+msgid "Job details"
+msgstr ""
+
+#: inc/admin/careers-admin.php:70
+msgid "— Choose —"
+msgstr ""
+
+#: inc/admin/careers-admin.php:81
+msgid "The team chip the role is listed under. %s"
+msgstr ""
+
+#: inc/admin/careers-admin.php:82
+msgid "Manage categories"
+msgstr ""
+
+#: inc/admin/careers-admin.php:92
+msgid "Plain text. A blank line starts a new paragraph. The first paragraph is also the short line under the job in the list and in link previews."
+msgstr ""
+
+#: inc/admin/careers-admin.php:99
+msgid "— Choose a destination —"
+msgstr ""
+
+#: inc/admin/careers-admin.php:104
+msgid "From Products → Attributes → Destination."
+msgstr ""
+
+#: inc/admin/careers-admin.php:108
+msgid "Type"
+msgstr ""
+
+#: inc/admin/careers-admin.php:109
+msgid "(every role)"
+msgstr ""
+
+#: inc/admin/careers-admin.php:112 inc/admin/careers-admin.php:164
+msgid "Time"
+msgstr ""
+
+#: inc/admin/careers-admin.php:228
+msgid "Applicant"
+msgstr ""
+
+#: inc/admin/careers-admin.php:232 inc/admin/careers-admin.php:369
+msgid "CV"
+msgstr ""
+
+#: inc/admin/careers-admin.php:233 inc/admin/careers-admin.php:370
+msgid "Received"
+msgstr ""
+
+#: inc/admin/careers-admin.php:293 inc/admin/metabox-room-details.php:118
+msgid "View"
+msgstr ""
+
+#: inc/admin/careers-admin.php:320
+msgid "All jobs"
+msgstr ""
+
+#: inc/admin/careers-admin.php:365
+msgid "Name"
+msgstr ""
+
+#: inc/admin/careers-admin.php:369
+msgid "Download CV"
+msgstr ""
+
+#: inc/admin/careers-admin.php:385
+msgid "Agreed to"
+msgstr ""
+
+#: inc/admin/careers-admin.php:401
+msgid "Reply by email"
+msgstr ""
+
+#: inc/admin/careers-admin.php:403
+msgid "Delete this application and its CV for good?"
+msgstr ""
+
+#: inc/admin/careers-admin.php:403
+msgid "Delete for good"
+msgstr ""
+
+#: inc/admin/careers-admin.php:410
+msgid "Applications and their CVs are deleted automatically %d month after they arrive."
+msgid_plural "Applications and their CVs are deleted automatically %d months after they arrive."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/admin/careers-admin.php:424
+msgid "That link has expired."
+msgstr ""
+
+#: inc/admin/careers-admin.php:427
+msgid "You are not allowed to download this CV."
+msgstr ""
+
+#: inc/admin/careers-admin.php:434
+msgid "This CV is no longer on the server."
 msgstr ""
 
 #: inc/admin/cashback-settings.php:55
@@ -4125,10 +4761,6 @@ msgstr ""
 
 #: inc/admin/metabox-room-details.php:113
 msgid "1 single bed and 1 double bed"
-msgstr ""
-
-#: inc/admin/metabox-room-details.php:118
-msgid "View"
 msgstr ""
 
 #: inc/admin/metabox-room-details.php:125
@@ -4453,10 +5085,6 @@ msgstr ""
 
 #: woocommerce/checkout/form-shipping.php:29
 msgid "Delivery address"
-msgstr ""
-
-#: woocommerce/checkout/form-shipping.php:53
-msgid "(optional)"
 msgstr ""
 
 #: woocommerce/checkout/terms.php:25 woocommerce/checkout/terms.php:26

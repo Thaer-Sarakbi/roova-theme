@@ -646,6 +646,65 @@ function roova_customize_register( $wp_customize ) {
 		'mime_type'   => 'image',
 	) ) );
 
+	/*
+	 * The Join us page. The defaults come from roova_careers_defaults(), which
+	 * the page reads too. The jobs themselves are under Careers in the
+	 * dashboard, not here.
+	 */
+	$wp_customize->add_section( 'roova_careers', array(
+		'title'       => __( 'Join us page', 'roova' ),
+		'panel'       => 'roova_panel',
+		'description' => __( 'The careers page. Add and edit the jobs under Careers in the dashboard; applications arrive there too.', 'roova' ),
+	) );
+
+	$careers_defaults = function_exists( 'roova_careers_defaults' ) ? roova_careers_defaults() : array();
+
+	$careers_fields = array(
+		'careers_title'       => array( __( 'Headline', 'roova' ), 'text', '' ),
+		'careers_intro'       => array( __( 'Introduction', 'roova' ), 'textarea', '' ),
+		'careers_perks_title' => array( __( 'Benefits heading', 'roova' ), 'text', '' ),
+		/* translators: %s: comma-separated list of icon names. */
+		'careers_perks'       => array( __( 'Benefits', 'roova' ), 'textarea', sprintf( __( 'One per line, as "icon | Title | text". Icons: %s', 'roova' ), $about_icons ) ),
+		'careers_roles_title' => array( __( 'Open roles heading', 'roova' ), 'text', '' ),
+		'careers_steps_title' => array( __( 'Hiring steps heading', 'roova' ), 'text', '' ),
+		'careers_steps'       => array( __( 'Hiring steps', 'roova' ), 'textarea', __( 'One per line, as "Title | text". They are numbered for you.', 'roova' ) ),
+		'careers_reply_days'  => array( __( 'Reply within (working days)', 'roova' ), 'number', __( 'Shown above the form, after sending it, and in the email the applicant gets.', 'roova' ) ),
+		'careers_consent'     => array( __( 'Consent checkbox text', 'roova' ), 'textarea', __( 'Applications are deleted automatically after 12 months, to match the stock wording.', 'roova' ) ),
+		'careers_email'       => array( __( 'Send applications to', 'roova' ), 'email', __( 'Each application is emailed here with the CV attached. Empty: the site\'s admin email.', 'roova' ) ),
+	);
+
+	foreach ( $careers_fields as $key => $data ) {
+		$sanitize = 'sanitize_text_field';
+		if ( 'textarea' === $data[1] ) {
+			$sanitize = 'sanitize_textarea_field';
+		} elseif ( 'number' === $data[1] ) {
+			$sanitize = 'absint';
+		} elseif ( 'email' === $data[1] ) {
+			$sanitize = 'sanitize_email';
+		}
+		$wp_customize->add_setting( 'roova_' . $key, array(
+			'default'           => isset( $careers_defaults[ $key ] ) ? $careers_defaults[ $key ] : '',
+			'sanitize_callback' => $sanitize,
+		) );
+		$wp_customize->add_control( 'roova_' . $key, array(
+			'label'       => $data[0],
+			'description' => $data[2],
+			'section'     => 'roova_careers',
+			'type'        => $data[1],
+		) );
+	}
+
+	$wp_customize->add_setting( 'roova_careers_image', array(
+		'default'           => '',
+		'sanitize_callback' => 'absint',
+	) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'roova_careers_image', array(
+		'label'       => __( 'Team photo', 'roova' ),
+		'description' => __( 'Beside the headline, and the picture a shared job link previews with. Empty: the reception photo that ships with the theme.', 'roova' ),
+		'section'     => 'roova_careers',
+		'mime_type'   => 'image',
+	) ) );
+
 	/* ------------------------------------------------------ Social links */
 	$wp_customize->add_section( 'roova_social', array(
 		'title'       => __( 'Social links', 'roova' ),
